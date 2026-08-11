@@ -1,0 +1,24 @@
+class AssessmentError(Exception):
+    """Base class for all domain errors raised by the assessment pipeline."""
+
+    status_code: int = 400
+    error_code: str = "assessment_error"
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        self.message = message
+
+
+class InvalidImageError(AssessmentError):
+    status_code = 400
+    error_code = "invalid_image"
+
+
+class InvalidTextError(AssessmentError):
+    status_code = 400
+    error_code = "invalid_text"
+
+
+class ModelNotLoadedError(AssessmentError):
+    status_code = 503
+    error_code = "model_not_loaded"

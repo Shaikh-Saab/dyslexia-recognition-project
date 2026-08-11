@@ -1,0 +1,15 @@
+# Configures where training data lives and what the class labels are.
+# Nothing here is hard-coded into the model/training code — swap these values
+# to point at a real dataset once one is sourced, no code changes required.
+
+handwriting:
+  root_dir: "../data/raw/handwriting"   # expects train/val/test subfolders, each with one folder per class
+  class_names: ["low_risk", "moderate_risk", "high_risk"]
+  image_size: [224, 224]
+  split_ratios: { train: 0.7, val: 0.15, test: 0.15 }
+  batch_size: 32
+
+text:
+  samples_csv: "../data/raw/text/samples.csv"   # expected columns: text,label
+  class_names: ["low_risk", "moderate_risk", "high_risk"]
+  split_ratios: { train: 0.7, val: 0.15, test: 0.15 }

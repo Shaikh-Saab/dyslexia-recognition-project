@@ -1,0 +1,22 @@
+# Model architecture / inference tuning knobs. Kept separate from code so
+# thresholds and weights can be adjusted without touching pipeline logic.
+
+cnn:
+  backbone: "resnet18"        # imagenet-pretrained feature extractor
+  num_classes: 3
+  head_hidden_dim: 128
+  dropout: 0.3
+  image_size: [224, 224]
+
+nlp:
+  hf_model_name: "distilbert-base-uncased"
+  max_sequence_length: 256
+
+fusion:
+  # Weight given to each modality's normalized risk score when both are present.
+  cnn_weight: 0.5
+  nlp_weight: 0.5
+  # Continuous fused score (0-1) is bucketed into a discrete risk level at these cut points.
+  thresholds:
+    low_to_moderate: 0.33
+    moderate_to_high: 0.66

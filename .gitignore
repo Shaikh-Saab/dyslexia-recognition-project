@@ -20,8 +20,10 @@ frontend/dist/
 
 # Data & models (kept structurally via .gitkeep, contents ignored)
 data/raw/**
+!data/raw/**/
 !data/raw/**/.gitkeep
 data/processed/**
+!data/processed/**/
 !data/processed/**/.gitkeep
 models/**/*.pt
 models/**/*.pth

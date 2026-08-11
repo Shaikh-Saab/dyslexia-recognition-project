@@ -53,6 +53,9 @@ export function ResultsPage() {
             <span className="text-xs text-slate-400">{MODEL_STATUS_LABELS[result.handwriting.model_status]}</span>
           </div>
           <RiskLevelBadge level={result.handwriting.risk_level} />
+          <p className="mt-2 text-xs text-slate-500">
+            Model predicted class: <span className="font-mono">{result.handwriting.predicted_class}</span>
+          </p>
           <div className="mt-3">
             <ConfidenceMeter value={result.handwriting.confidence} />
           </div>

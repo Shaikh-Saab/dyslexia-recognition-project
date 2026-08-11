@@ -3,12 +3,19 @@ import pytest
 from ml.fusion.decision import combine_risk, cnn_probabilities_to_score, score_to_risk_level
 
 
-def test_cnn_probabilities_to_score_weights_high_risk_class_most():
-    score = cnn_probabilities_to_score({"low_risk": 0.0, "moderate_risk": 0.0, "high_risk": 1.0})
+def test_cnn_probabilities_to_score_weights_positive_class_most():
+    # Default class order comes from configs/dataset_config.yaml:
+    # ["low_potential_dysgraphia", "potential_dysgraphia"] -- the score is P(potential_dysgraphia).
+    score = cnn_probabilities_to_score({"low_potential_dysgraphia": 0.0, "potential_dysgraphia": 1.0})
     assert score == 1.0
 
-    score = cnn_probabilities_to_score({"low_risk": 1.0, "moderate_risk": 0.0, "high_risk": 0.0})
+    score = cnn_probabilities_to_score({"low_potential_dysgraphia": 1.0, "potential_dysgraphia": 0.0})
     assert score == 0.0
+
+
+def test_cnn_probabilities_to_score_accepts_explicit_class_order():
+    score = cnn_probabilities_to_score({"a": 0.0, "b": 0.5, "c": 1.0}, class_order=["a", "b", "c"])
+    assert score == pytest.approx(0.5 * 0.5 + 1.0 * 1.0)
 
 
 @pytest.mark.parametrize(

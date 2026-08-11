@@ -6,17 +6,28 @@ from ml.config_loader import load_model_config
 
 
 class HandwritingRiskCNN(nn.Module):
-    """ImageNet-pretrained ResNet18 backbone + a fresh classification head.
+    """ImageNet-pretrained ResNet18 backbone + a classification head.
 
     The backbone's convolutional weights are pretrained (real, meaningful
-    features), but the classification head below is randomly initialized
-    and has never been trained on handwriting data. Until `train.py` is run
-    against a real labeled dataset, predictions from this model are not
-    meaningful — callers must surface `model_status="untrained_backbone"`
-    alongside any output from this model.
+    features). By default (`freeze_backbone=True` in configs/model_config.yaml)
+    the backbone is frozen and only the head is trained -- the dataset this
+    project trains on (~250 images) is far too small to fully fine-tune all of
+    ResNet18 without overfitting, so the backbone is used purely as a fixed
+    feature extractor, per the project's transfer-learning requirement.
+
+    Before `train.py` has been run against a real labeled dataset, the head is
+    randomly initialized and predictions are not meaningful -- callers must
+    surface `model_status="untrained_backbone"` in that case. After training,
+    callers should surface `model_status="fine_tuned"`.
     """
 
-    def __init__(self, num_classes: int = 3, head_hidden_dim: int = 128, dropout: float = 0.3) -> None:
+    def __init__(
+        self,
+        num_classes: int = 2,
+        head_hidden_dim: int = 128,
+        dropout: float = 0.3,
+        freeze_backbone: bool = True,
+    ) -> None:
         super().__init__()
         backbone = resnet18(weights=ResNet18_Weights.DEFAULT)
         in_features = backbone.fc.in_features
@@ -29,9 +40,22 @@ class HandwritingRiskCNN(nn.Module):
             nn.Linear(head_hidden_dim, num_classes),
         )
 
+        self.freeze_backbone = freeze_backbone
+        if freeze_backbone:
+            for param in self.backbone.parameters():
+                param.requires_grad = False
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        features = self.backbone(x)
+        if self.freeze_backbone:
+            self.backbone.eval()  # keep frozen BatchNorm running stats fixed even if the head is in train mode
+            with torch.no_grad():
+                features = self.backbone(x)
+        else:
+            features = self.backbone(x)
         return self.head(features)
+
+    def trainable_parameters(self):
+        return (p for p in self.parameters() if p.requires_grad)
 
 
 def build_model(checkpoint_path: str | None = None) -> HandwritingRiskCNN:
@@ -41,6 +65,7 @@ def build_model(checkpoint_path: str | None = None) -> HandwritingRiskCNN:
         num_classes=cfg["num_classes"],
         head_hidden_dim=cfg["head_hidden_dim"],
         dropout=cfg["dropout"],
+        freeze_backbone=cfg.get("freeze_backbone", True),
     )
     if checkpoint_path:
         state_dict = torch.load(checkpoint_path, map_location="cpu")

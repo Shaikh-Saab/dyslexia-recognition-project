@@ -1,0 +1,26 @@
+{
+  "dataset": "Potential Dysgraphia Handwriting Dataset",
+  "task": "Potential dysgraphia vs low potential dysgraphia (binary, research classification -- not a medical diagnosis)",
+  "test_set_size": 38,
+  "class_names_index_order": [
+    "low_potential_dysgraphia",
+    "potential_dysgraphia"
+  ],
+  "accuracy": 0.7631578947368421,
+  "precision": 0.8333333333333334,
+  "recall": 0.5882352941176471,
+  "f1_score": 0.6896551724137931,
+  "roc_auc": 0.761904761904762,
+  "confusion_matrix": [
+    [
+      19,
+      2
+    ],
+    [
+      7,
+      10
+    ]
+  ],
+  "classification_report": "                          precision    recall  f1-score   support\n\nlow_potential_dysgraphia       0.73      0.90      0.81        21\n    potential_dysgraphia       0.83      0.59      0.69        17\n\n                accuracy                           0.76        38\n               macro avg       0.78      0.75      0.75        38\n            weighted avg       0.78      0.76      0.76        38\n",
+  "checkpoint_used": "models\\cnn\\handwriting_cnn_best.pt"
+}

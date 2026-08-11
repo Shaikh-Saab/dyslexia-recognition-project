@@ -1,10 +1,15 @@
 # Early Risk Assessment System for Learning Disabilities
 
 > **This is an AI-based preliminary risk screening tool, not a medical or clinical diagnosis.**
-> It flags potential indicators associated with dyslexia/ADHD from handwriting and writing
-> samples so a teacher or parent can decide whether to seek a **formal evaluation from a
-> qualified professional**. It does not diagnose, and its current models are untrained on
-> real data — see [Current Model Status](#current-model-status) below.
+> It flags potential indicators associated with learning-related difficulties from handwriting
+> and writing samples so a teacher or parent can decide whether to seek a **formal evaluation
+> from a qualified professional**. It does not diagnose. See
+> [Current Model Status](#current-model-status) for exactly what is and isn't trained today.
+>
+> The trained handwriting component specifically classifies **potential dysgraphia vs low
+> potential dysgraphia** — a handwriting-based research classification task. This is
+> deliberately not reframed as "dyslexia" or any other condition the underlying dataset does
+> not support.
 
 Solo undergraduate final year project (FYP), aligned with **UN SDG 4 — Quality Education**:
 supporting earlier identification of students who may benefit from additional educational
@@ -13,7 +18,8 @@ or professional support.
 ## Architecture
 
 - **Backend**: FastAPI (Python) — REST API, real-time inference, no persistence by default.
-- **Handwriting analysis**: PyTorch CNN (ImageNet-pretrained ResNet18 backbone).
+- **Handwriting analysis**: PyTorch CNN, transfer learning on a frozen ImageNet-pretrained
+  ResNet18 backbone, trained on the Potential Dysgraphia Handwriting Dataset (see below).
 - **Text analysis**: Hugging Face Transformers (pretrained DistilBERT embeddings) + rule-based linguistic heuristics.
 - **Fusion**: a simple, explicitly experimental weighted combination of both modalities.
 - **Frontend**: React + TypeScript (Vite), Tailwind CSS.
@@ -22,19 +28,97 @@ See [`docs/architecture.md`](docs/architecture.md) for the full breakdown.
 
 ## Current Model Status
 
-No labeled dataset exists yet in this project (see [`data/README.md`](data/README.md)).
-That means:
+- **Handwriting CNN: trained**, on the real Potential Dysgraphia Handwriting Dataset (249
+  images). See [Dataset](#dataset) and [Evaluation](#evaluation-results) below for exact,
+  unedited numbers — nothing here is assumed or rounded up.
+- **NLP pipeline: still untrained.** It uses off-the-shelf pretrained DistilBERT embeddings
+  plus hand-picked (not learned) heuristic weights over real linguistic features (spelling,
+  repetition, sentence structure). No text dataset has been sourced yet.
+- **Fusion of the two modalities: still a naive, untrained heuristic** (weighted average),
+  not a learned layer.
 
-- The CNN's convolutional backbone is genuinely pretrained (ImageNet), but its
-  classification head is randomly initialized and **has not been trained on handwriting
-  data** — its risk predictions are not yet meaningful.
-- The NLP pipeline uses off-the-shelf pretrained embeddings plus hand-picked (not learned)
-  heuristic weights over real linguistic features (spelling, repetition, sentence structure).
+Every API response includes a `model_status` field (`untrained_backbone` / `fine_tuned` /
+`pretrained_heuristic`) and a disclaimer so this is never silently hidden.
 
-Every API response includes a `model_status` field and a disclaimer so this is never
-silently hidden. The full pipeline — upload, preprocessing, inference, fusion, UI — is real
-and runs end-to-end today; only the *predictive accuracy* is a placeholder until a dataset
-is sourced and `backend/ml/cnn/train.py` / `backend/ml/nlp/train.py` are run.
+## Dataset
+
+**Source:** Potential Dysgraphia Handwriting Dataset (provided locally at
+`data/raw/Dataset_Dysgraphia_Handwriting/`). Full detail — inspection findings, the
+participant-ID limitation, preprocessing rationale, augmentation policy — is in
+[`DATASET.md`](DATASET.md).
+
+| | Low Potential Dysgraphia | Potential Dysgraphia | Total |
+|---|---|---|---|
+| Images | 135 | 114 | **249** |
+
+- **Classes:** `low_potential_dysgraphia` (index 0), `potential_dysgraphia` (index 1) — used
+  verbatim throughout the codebase, never renamed.
+- **Splitting:** stratified **image-level** split (70/15/15 → 174/37/38 images), fixed seed
+  42. Participant-level splitting was required by the project spec but filenames (`LPD (N).jpg`
+  / `PD (N).jpg`) carry no recoverable participant identity — no metadata file, no repeated or
+  shared key across files — so no participant IDs were invented; this limitation is documented
+  in `DATASET.md`. Leakage check (same file in >1 split): pass, none found.
+- **Class balance:** mild (54%/46%), handled with a class-weighted training loss; no
+  oversampling anywhere, no duplication of val/test samples.
+- **Preprocessing:** letterbox resize (aspect-ratio preserved, padded to 224×224 — the dataset
+  has extreme aspect-ratio variation, e.g. 396×59 up to 1377×360, so squashing would distort
+  stroke proportions) + ImageNet normalization. No denoising (images are already clean scans;
+  smoothing risks blurring the stroke irregularity that is the actual signal).
+- **Augmentation (train split only):** small rotation (±5°), translation (±3%), scale
+  (97–103%), brightness/contrast jitter (±15%). No flips — handwriting is not symmetric.
+  Validation, test, and live inference all use the identical non-augmented transform.
+
+## CNN architecture & transfer learning
+
+- Backbone: `torchvision.models.resnet18`, ImageNet-pretrained, **frozen** (only the head is
+  trained). With only ~250 total images, fully fine-tuning all of ResNet18 (~11.2M params)
+  would overfit badly; freezing it and training just the head (~66K params) is the defensible
+  choice for this dataset size, and matches the project's transfer-learning requirement — the
+  backbone acts purely as a fixed feature extractor.
+- Head: `Linear(512→128) → ReLU → Dropout(0.3) → Linear(128→2)`.
+- Defined in [`backend/ml/cnn/model.py`](backend/ml/cnn/model.py); architecture/hyperparameters
+  are configured in [`configs/model_config.yaml`](configs/model_config.yaml), not hard-coded.
+
+## Training configuration
+
+From the actual run (`results/training/training_config.json` — not hand-typed):
+
+| | |
+|---|---|
+| Seed | 42 |
+| Epochs run | 30 / 30 configured (early stopping did not trigger) |
+| Best epoch (by val loss) | 28 |
+| Optimizer | Adam, lr=0.001, weight_decay=0.0001 (head params only) |
+| Loss | Cross-entropy, class-weighted `[0.926, 1.087]` |
+| Early stopping | patience=7 on val loss |
+| Batch size | 16 |
+| Trained on | `data/processed/train/` (174 images) + `data/processed/val/` (37 images) only |
+
+`data/processed/test/` (38 images) was **never used** during training or model selection.
+
+## Evaluation results
+
+One-shot run on the held-out test set (`results/evaluation/test_metrics.json` +
+`results/evaluation/confusion_matrix.png` — exact output of `ml/cnn/evaluate.py`, not
+fabricated or rounded up):
+
+| Metric | Value |
+|---|---|
+| Accuracy | 0.7632 |
+| Precision | 0.8333 |
+| Recall | 0.5882 |
+| F1-score | 0.6897 |
+| ROC-AUC | 0.7619 |
+
+```
+                          precision    recall  f1-score   support
+low_potential_dysgraphia       0.73      0.90      0.81        21
+    potential_dysgraphia       0.83      0.59      0.69        17
+                accuracy                           0.76        38
+```
+
+These numbers reflect a small (38-image) test set and a frozen-backbone model trained on
+~250 images total — treat them as a first baseline, not a validated clinical tool.
 
 ## Setup
 
@@ -55,6 +139,9 @@ uvicorn app.main:app --reload
 ```
 
 Backend runs at `http://localhost:8000`. Interactive API docs at `http://localhost:8000/docs`.
+The trained CNN checkpoint is picked up automatically at startup if present (see
+[Inference](#running-inference--the-api) below) — the model is loaded once and reused, never
+retrained on server start.
 
 ### Frontend
 
@@ -67,6 +154,77 @@ npm run dev
 
 Frontend runs at `http://localhost:5173` and talks to the backend via `VITE_API_BASE_URL`.
 
+## Running dataset preparation
+
+Requires the dataset already placed at `data/raw/Dataset_Dysgraphia_Handwriting/` (never
+modified by these scripts — copy-only). From `backend/`, with the venv active:
+
+```bash
+# Inspect the raw dataset: counts, formats, dimensions, corruption, participant-ID check
+python -m ml.data_prep.inspect_dataset
+
+# Save a representative sample grid (no filenames/PII) for visual inspection
+python -m ml.data_prep.visualize_samples
+
+# Build the stratified train/val/test split into data/processed/ (copy-only, reproducible)
+python -m ml.data_prep.split_dataset
+```
+
+Outputs land in `results/dataset_inspection/` (`inspection_report.json`, `sample_grid.png`,
+`split_manifest.csv`) and `data/processed/{train,val,test}/<class>/`.
+
+## Running training
+
+```bash
+cd backend
+./.venv/Scripts/python.exe -m ml.cnn.train
+```
+
+Trains only on `data/processed/{train,val}/`. Saves the best checkpoint (by validation loss)
+to `models/cnn/handwriting_cnn_best.pt`, plus `results/training/training_history.json` and
+`training_config.json`.
+
+## Running evaluation
+
+```bash
+cd backend
+./.venv/Scripts/python.exe -m ml.cnn.evaluate
+```
+
+Run this **exactly once**, after training is fully finished — it evaluates
+`models/cnn/handwriting_cnn_best.pt` against the held-out `data/processed/test/` split (never
+seen during training) and writes `results/evaluation/test_metrics.json` +
+`results/evaluation/confusion_matrix.png`.
+
+## Running inference / the API
+
+```bash
+cd backend
+uvicorn app.main:app --reload
+```
+
+`POST /assess/handwriting` (multipart image upload) returns:
+
+```json
+{
+  "predicted_class": "potential_dysgraphia",
+  "risk_level": "high",
+  "confidence": 0.83,
+  "class_probabilities": { "low_potential_dysgraphia": 0.17, "potential_dysgraphia": 0.83 },
+  "indicators": [ ... ],
+  "model_status": "fine_tuned",
+  "disclaimer": { "text": "..." }
+}
+```
+
+`predicted_class` is the model's raw, unrenamed class label. `risk_level` is a derived
+low/moderate/high badge kept only for UI/multimodal-fusion compatibility — it is not a
+separate claim. Preprocessing at inference time uses the exact same transform as
+validation/test (`ml/cnn/preprocessing.py::build_eval_transform`), so served predictions are
+preprocessed identically to how the model was evaluated. The model is loaded once at FastAPI
+startup (auto-detecting `models/cnn/handwriting_cnn_best.pt` if present, otherwise falling
+back to the untrained backbone) and is never reloaded/retrained per-request.
+
 ## Running tests
 
 ```bash
@@ -77,31 +235,34 @@ cd backend
 ## Project layout
 
 ```
-backend/    FastAPI app, services, ml/ (CNN, NLP, fusion), tests
+backend/    FastAPI app, services, ml/ (CNN, NLP, fusion, data_prep), tests
 frontend/   React + TypeScript UI (Landing -> Disclaimer -> Input -> Analysis -> Results)
-data/       Dataset placeholder structure + candidate public datasets (see data/README.md)
-models/     Trained checkpoints go here (gitignored, empty until trained)
-configs/    dataset_config.yaml, model_config.yaml — swap paths/labels/thresholds without touching code
+data/       raw/ (source dataset, untouched) + processed/ (generated train/val/test split)
+models/     Trained checkpoints (gitignored) — models/cnn/handwriting_cnn_best.pt after training
+configs/    dataset_config.yaml, model_config.yaml — swap paths/labels/hyperparameters without touching code
+results/    dataset_inspection/, training/, evaluation/ — all generated, reproducible outputs
 docs/       Architecture notes
 notebooks/  Optional EDA/prototyping
+DATASET.md  Full dataset documentation (source, splitting methodology, preprocessing rationale)
 ```
 
 ## Ethics & privacy
 
 - Uploaded handwriting images and text samples are processed **entirely in memory** and are
   **not written to disk or a database** by default.
-- No PII is collected beyond the submitted sample itself.
+- No PII is collected beyond the submitted sample itself; dataset visualizations and logs
+  never include filenames or participant-identifying information.
 - Every result carries an explicit non-diagnostic disclaimer, both in the API response and
   the UI, and the frontend requires explicit consent acknowledgment before accepting a
   sample.
-- If a real dataset is collected for training, informed consent and anonymization are
-  required before samples are placed under `data/raw/` (see `data/README.md`).
+- `data/raw/` (the source dataset) is never modified, moved, or committed to version control.
 
 ## Roadmap
 
-- Source and validate a real handwriting + text dataset (see `data/README.md` for candidates).
-- Run `backend/ml/cnn/train.py` and `backend/ml/nlp/train.py` against real data; evaluate with
-  accuracy/precision/recall/F1/confusion matrix (already wired into the training scripts).
-- Replace hand-picked fusion weights with a learned fusion layer once per-modality models are
+- Source and validate a real **text** dataset for the NLP pipeline (still untrained) — see
+  `data/README.md` for candidates.
+- Consider whether more dysgraphia training data can be sourced to shrink the test-set
+  uncertainty (38 images is a small evaluation set).
+- Replace hand-picked fusion weights with a learned fusion layer once both modalities are
   trained and validated.
-- Update `model_status` reporting to `"fine_tuned"` once real weights are in place.
+- Revisit `freeze_backbone` (partial unfreezing) if a larger handwriting dataset becomes available.

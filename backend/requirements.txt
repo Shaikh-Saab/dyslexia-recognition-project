@@ -8,7 +8,6 @@ torchvision
 transformers
 datasets
 pillow
-opencv-python-headless
 numpy
 pandas
 scikit-learn

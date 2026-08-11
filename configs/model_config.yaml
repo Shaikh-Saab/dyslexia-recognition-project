@@ -3,10 +3,26 @@
 
 cnn:
   backbone: "resnet18"        # imagenet-pretrained feature extractor
-  num_classes: 3
+  num_classes: 2              # 0=low_potential_dysgraphia, 1=potential_dysgraphia (see configs/dataset_config.yaml)
   head_hidden_dim: 128
   dropout: 0.3
   image_size: [224, 224]
+  # Dataset is small (~250 images total). Fully fine-tuning all of ResNet18 would
+  # overfit badly, so the backbone is used purely as a frozen feature extractor
+  # (only the classification head is trained) -- matches the project requirement
+  # that the pretrained CNN "act as the feature extractor/backbone".
+  freeze_backbone: true
+  # Images in this dataset are inverted scans (white ink on black background),
+  # not typical black-on-white handwriting -- see DATASET.md.
+  invert_to_dark_on_light: false
+
+  training:
+    epochs: 30
+    lr: 0.001
+    weight_decay: 0.0001
+    early_stopping_patience: 7
+    early_stopping_metric: "val_loss"   # lower is better
+    seed: 42
 
 nlp:
   hf_model_name: "distilbert-base-uncased"

@@ -9,6 +9,7 @@ from app.api import routes_combined, routes_handwriting, routes_health, routes_t
 from app.config import get_settings
 from app.core.exceptions import AssessmentError
 from app.logging_config import configure_logging
+from app.services.handwriting_service import current_model_status, resolve_checkpoint_path
 from ml.cnn.inference import get_cnn_model
 from ml.nlp.model import get_nlp_model_and_tokenizer
 
@@ -20,10 +21,14 @@ async def lifespan(app: FastAPI):
     configure_logging()
     logger.info("Loading models...")
     try:
-        get_cnn_model()
+        checkpoint_path = resolve_checkpoint_path()
+        get_cnn_model(checkpoint_path)  # loads once here; reused (not retrained) for every request
         get_nlp_model_and_tokenizer()
         app.state.models_loaded = True
-        logger.info("Models loaded successfully.")
+        logger.info(
+            "Models loaded successfully. CNN model_status=%s checkpoint=%s",
+            current_model_status().value, checkpoint_path or "(none, untrained backbone)",
+        )
     except Exception:
         app.state.models_loaded = False
         logger.exception("Failed to load one or more models at startup.")

@@ -8,11 +8,7 @@ step just averages two already-computed scores and applies fixed thresholds.
 
 from dataclasses import dataclass
 
-from ml.config_loader import load_model_config
-
-# Class-probability -> continuous risk score mapping. "low_risk" contributes
-# nothing, "moderate_risk" half weight, "high_risk" full weight.
-_CLASS_RISK_WEIGHT = {"low_risk": 0.0, "moderate_risk": 0.5, "high_risk": 1.0}
+from ml.config_loader import load_dataset_config, load_model_config
 
 
 @dataclass
@@ -22,9 +18,20 @@ class FusedResult:
     explanation: str
 
 
-def cnn_probabilities_to_score(class_probabilities: dict[str, float]) -> float:
-    """Reduces a 3-way class-probability distribution to a single 0-1 risk score."""
-    return sum(_CLASS_RISK_WEIGHT.get(cls, 0.0) * prob for cls, prob in class_probabilities.items())
+def cnn_probabilities_to_score(class_probabilities: dict[str, float], class_order: list[str] | None = None) -> float:
+    """Reduces an ordered class-probability distribution to a single 0-1 score.
+
+    Weight is assigned by position in `class_order` (defaults to
+    configs/dataset_config.yaml's handwriting.class_names): the first class
+    contributes 0.0, the last contributes 1.0, evenly spaced in between. For
+    the project's binary dysgraphia classes this reduces to
+    P(potential_dysgraphia) -- this is an experimental fusion score only, not
+    a claim about the CNN's own (honest, per-class) output.
+    """
+    class_order = class_order or load_dataset_config()["handwriting"]["class_names"]
+    n = len(class_order)
+    weights = {cls: (idx / (n - 1) if n > 1 else 1.0) for idx, cls in enumerate(class_order)}
+    return sum(weights.get(cls, 0.0) * prob for cls, prob in class_probabilities.items())
 
 
 def score_to_risk_level(score: float, thresholds: dict[str, float] | None = None) -> str:

@@ -14,6 +14,7 @@ export interface DisclaimerBlock {
 }
 
 export interface HandwritingAssessmentResponse {
+  predicted_class: string;
   risk_level: RiskLevel;
   confidence: number;
   class_probabilities: Record<string, number>;

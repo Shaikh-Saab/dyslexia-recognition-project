@@ -1,0 +1,250 @@
+participant_id,filename,original_path,processed_path,class_label,split
+,PD (47).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (47).jpg,data\processed\train\potential_dysgraphia\PD (47).jpg,potential_dysgraphia,train
+,LPD (62).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (62).jpg,data\processed\train\low_potential_dysgraphia\LPD (62).jpg,low_potential_dysgraphia,train
+,PD (51).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (51).jpg,data\processed\train\potential_dysgraphia\PD (51).jpg,potential_dysgraphia,train
+,LPD (1).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (1).jpg,data\processed\train\low_potential_dysgraphia\LPD (1).jpg,low_potential_dysgraphia,train
+,LPD (72).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (72).jpg,data\processed\train\low_potential_dysgraphia\LPD (72).jpg,low_potential_dysgraphia,train
+,LPD (121).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (121).jpg,data\processed\train\low_potential_dysgraphia\LPD (121).jpg,low_potential_dysgraphia,train
+,PD (53).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (53).jpg,data\processed\train\potential_dysgraphia\PD (53).jpg,potential_dysgraphia,train
+,PD (99).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (99).jpg,data\processed\train\potential_dysgraphia\PD (99).jpg,potential_dysgraphia,train
+,LPD (98).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (98).jpg,data\processed\train\low_potential_dysgraphia\LPD (98).jpg,low_potential_dysgraphia,train
+,LPD (75).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (75).jpg,data\processed\train\low_potential_dysgraphia\LPD (75).jpg,low_potential_dysgraphia,train
+,LPD (71).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (71).jpg,data\processed\train\low_potential_dysgraphia\LPD (71).jpg,low_potential_dysgraphia,train
+,LPD (36).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (36).jpg,data\processed\train\low_potential_dysgraphia\LPD (36).jpg,low_potential_dysgraphia,train
+,PD (37).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (37).jpg,data\processed\train\potential_dysgraphia\PD (37).jpg,potential_dysgraphia,train
+,LPD (96).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (96).jpg,data\processed\train\low_potential_dysgraphia\LPD (96).jpg,low_potential_dysgraphia,train
+,LPD (76).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (76).jpg,data\processed\train\low_potential_dysgraphia\LPD (76).jpg,low_potential_dysgraphia,train
+,LPD (124).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (124).jpg,data\processed\train\low_potential_dysgraphia\LPD (124).jpg,low_potential_dysgraphia,train
+,LPD (112).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (112).jpg,data\processed\train\low_potential_dysgraphia\LPD (112).jpg,low_potential_dysgraphia,train
+,LPD (15).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (15).jpg,data\processed\train\low_potential_dysgraphia\LPD (15).jpg,low_potential_dysgraphia,train
+,PD (92).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (92).jpg,data\processed\train\potential_dysgraphia\PD (92).jpg,potential_dysgraphia,train
+,LPD (114).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (114).jpg,data\processed\train\low_potential_dysgraphia\LPD (114).jpg,low_potential_dysgraphia,train
+,PD (113).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (113).jpg,data\processed\train\potential_dysgraphia\PD (113).jpg,potential_dysgraphia,train
+,LPD (93).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (93).jpg,data\processed\train\low_potential_dysgraphia\LPD (93).jpg,low_potential_dysgraphia,train
+,LPD (46).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (46).jpg,data\processed\train\low_potential_dysgraphia\LPD (46).jpg,low_potential_dysgraphia,train
+,LPD (16).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (16).jpg,data\processed\train\low_potential_dysgraphia\LPD (16).jpg,low_potential_dysgraphia,train
+,LPD (103).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (103).jpg,data\processed\train\low_potential_dysgraphia\LPD (103).jpg,low_potential_dysgraphia,train
+,PD (13).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (13).jpg,data\processed\train\potential_dysgraphia\PD (13).jpg,potential_dysgraphia,train
+,LPD (22).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (22).jpg,data\processed\train\low_potential_dysgraphia\LPD (22).jpg,low_potential_dysgraphia,train
+,LPD (21).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (21).jpg,data\processed\train\low_potential_dysgraphia\LPD (21).jpg,low_potential_dysgraphia,train
+,PD (62).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (62).jpg,data\processed\train\potential_dysgraphia\PD (62).jpg,potential_dysgraphia,train
+,PD (69).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (69).jpg,data\processed\train\potential_dysgraphia\PD (69).jpg,potential_dysgraphia,train
+,LPD (40).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (40).jpg,data\processed\train\low_potential_dysgraphia\LPD (40).jpg,low_potential_dysgraphia,train
+,LPD (105).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (105).jpg,data\processed\train\low_potential_dysgraphia\LPD (105).jpg,low_potential_dysgraphia,train
+,LPD (101).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (101).jpg,data\processed\train\low_potential_dysgraphia\LPD (101).jpg,low_potential_dysgraphia,train
+,PD (70).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (70).jpg,data\processed\train\potential_dysgraphia\PD (70).jpg,potential_dysgraphia,train
+,LPD (85).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (85).jpg,data\processed\train\low_potential_dysgraphia\LPD (85).jpg,low_potential_dysgraphia,train
+,LPD (48).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (48).jpg,data\processed\train\low_potential_dysgraphia\LPD (48).jpg,low_potential_dysgraphia,train
+,LPD (135).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (135).jpg,data\processed\train\low_potential_dysgraphia\LPD (135).jpg,low_potential_dysgraphia,train
+,PD (5).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (5).jpg,data\processed\train\potential_dysgraphia\PD (5).jpg,potential_dysgraphia,train
+,LPD (127).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (127).jpg,data\processed\train\low_potential_dysgraphia\LPD (127).jpg,low_potential_dysgraphia,train
+,PD (60).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (60).jpg,data\processed\train\potential_dysgraphia\PD (60).jpg,potential_dysgraphia,train
+,LPD (66).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (66).jpg,data\processed\train\low_potential_dysgraphia\LPD (66).jpg,low_potential_dysgraphia,train
+,PD (19).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (19).jpg,data\processed\train\potential_dysgraphia\PD (19).jpg,potential_dysgraphia,train
+,LPD (28).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (28).jpg,data\processed\train\low_potential_dysgraphia\LPD (28).jpg,low_potential_dysgraphia,train
+,PD (79).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (79).jpg,data\processed\train\potential_dysgraphia\PD (79).jpg,potential_dysgraphia,train
+,LPD (123).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (123).jpg,data\processed\train\low_potential_dysgraphia\LPD (123).jpg,low_potential_dysgraphia,train
+,PD (88).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (88).jpg,data\processed\train\potential_dysgraphia\PD (88).jpg,potential_dysgraphia,train
+,LPD (47).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (47).jpg,data\processed\train\low_potential_dysgraphia\LPD (47).jpg,low_potential_dysgraphia,train
+,LPD (19).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (19).jpg,data\processed\train\low_potential_dysgraphia\LPD (19).jpg,low_potential_dysgraphia,train
+,PD (91).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (91).jpg,data\processed\train\potential_dysgraphia\PD (91).jpg,potential_dysgraphia,train
+,PD (73).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (73).jpg,data\processed\train\potential_dysgraphia\PD (73).jpg,potential_dysgraphia,train
+,LPD (89).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (89).jpg,data\processed\train\low_potential_dysgraphia\LPD (89).jpg,low_potential_dysgraphia,train
+,PD (35).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (35).jpg,data\processed\train\potential_dysgraphia\PD (35).jpg,potential_dysgraphia,train
+,LPD (97).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (97).jpg,data\processed\train\low_potential_dysgraphia\LPD (97).jpg,low_potential_dysgraphia,train
+,LPD (134).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (134).jpg,data\processed\train\low_potential_dysgraphia\LPD (134).jpg,low_potential_dysgraphia,train
+,PD (83).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (83).jpg,data\processed\train\potential_dysgraphia\PD (83).jpg,potential_dysgraphia,train
+,PD (30).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (30).jpg,data\processed\train\potential_dysgraphia\PD (30).jpg,potential_dysgraphia,train
+,LPD (27).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (27).jpg,data\processed\train\low_potential_dysgraphia\LPD (27).jpg,low_potential_dysgraphia,train
+,LPD (26).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (26).jpg,data\processed\train\low_potential_dysgraphia\LPD (26).jpg,low_potential_dysgraphia,train
+,LPD (78).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (78).jpg,data\processed\train\low_potential_dysgraphia\LPD (78).jpg,low_potential_dysgraphia,train
+,PD (29).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (29).jpg,data\processed\train\potential_dysgraphia\PD (29).jpg,potential_dysgraphia,train
+,PD (93).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (93).jpg,data\processed\train\potential_dysgraphia\PD (93).jpg,potential_dysgraphia,train
+,PD (80).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (80).jpg,data\processed\train\potential_dysgraphia\PD (80).jpg,potential_dysgraphia,train
+,LPD (63).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (63).jpg,data\processed\train\low_potential_dysgraphia\LPD (63).jpg,low_potential_dysgraphia,train
+,PD (61).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (61).jpg,data\processed\train\potential_dysgraphia\PD (61).jpg,potential_dysgraphia,train
+,LPD (113).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (113).jpg,data\processed\train\low_potential_dysgraphia\LPD (113).jpg,low_potential_dysgraphia,train
+,LPD (61).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (61).jpg,data\processed\train\low_potential_dysgraphia\LPD (61).jpg,low_potential_dysgraphia,train
+,LPD (110).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (110).jpg,data\processed\train\low_potential_dysgraphia\LPD (110).jpg,low_potential_dysgraphia,train
+,PD (56).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (56).jpg,data\processed\train\potential_dysgraphia\PD (56).jpg,potential_dysgraphia,train
+,LPD (133).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (133).jpg,data\processed\train\low_potential_dysgraphia\LPD (133).jpg,low_potential_dysgraphia,train
+,PD (44).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (44).jpg,data\processed\train\potential_dysgraphia\PD (44).jpg,potential_dysgraphia,train
+,LPD (31).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (31).jpg,data\processed\train\low_potential_dysgraphia\LPD (31).jpg,low_potential_dysgraphia,train
+,PD (23).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (23).jpg,data\processed\train\potential_dysgraphia\PD (23).jpg,potential_dysgraphia,train
+,LPD (108).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (108).jpg,data\processed\train\low_potential_dysgraphia\LPD (108).jpg,low_potential_dysgraphia,train
+,LPD (102).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (102).jpg,data\processed\train\low_potential_dysgraphia\LPD (102).jpg,low_potential_dysgraphia,train
+,PD (64).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (64).jpg,data\processed\train\potential_dysgraphia\PD (64).jpg,potential_dysgraphia,train
+,PD (8).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (8).jpg,data\processed\train\potential_dysgraphia\PD (8).jpg,potential_dysgraphia,train
+,LPD (52).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (52).jpg,data\processed\train\low_potential_dysgraphia\LPD (52).jpg,low_potential_dysgraphia,train
+,LPD (58).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (58).jpg,data\processed\train\low_potential_dysgraphia\LPD (58).jpg,low_potential_dysgraphia,train
+,PD (81).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (81).jpg,data\processed\train\potential_dysgraphia\PD (81).jpg,potential_dysgraphia,train
+,LPD (129).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (129).jpg,data\processed\train\low_potential_dysgraphia\LPD (129).jpg,low_potential_dysgraphia,train
+,LPD (69).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (69).jpg,data\processed\train\low_potential_dysgraphia\LPD (69).jpg,low_potential_dysgraphia,train
+,LPD (115).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (115).jpg,data\processed\train\low_potential_dysgraphia\LPD (115).jpg,low_potential_dysgraphia,train
+,PD (36).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (36).jpg,data\processed\train\potential_dysgraphia\PD (36).jpg,potential_dysgraphia,train
+,LPD (33).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (33).jpg,data\processed\train\low_potential_dysgraphia\LPD (33).jpg,low_potential_dysgraphia,train
+,LPD (4).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (4).jpg,data\processed\train\low_potential_dysgraphia\LPD (4).jpg,low_potential_dysgraphia,train
+,PD (107).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (107).jpg,data\processed\train\potential_dysgraphia\PD (107).jpg,potential_dysgraphia,train
+,LPD (119).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (119).jpg,data\processed\train\low_potential_dysgraphia\LPD (119).jpg,low_potential_dysgraphia,train
+,PD (108).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (108).jpg,data\processed\train\potential_dysgraphia\PD (108).jpg,potential_dysgraphia,train
+,LPD (126).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (126).jpg,data\processed\train\low_potential_dysgraphia\LPD (126).jpg,low_potential_dysgraphia,train
+,PD (98).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (98).jpg,data\processed\train\potential_dysgraphia\PD (98).jpg,potential_dysgraphia,train
+,LPD (39).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (39).jpg,data\processed\train\low_potential_dysgraphia\LPD (39).jpg,low_potential_dysgraphia,train
+,LPD (116).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (116).jpg,data\processed\train\low_potential_dysgraphia\LPD (116).jpg,low_potential_dysgraphia,train
+,LPD (53).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (53).jpg,data\processed\train\low_potential_dysgraphia\LPD (53).jpg,low_potential_dysgraphia,train
+,PD (76).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (76).jpg,data\processed\train\potential_dysgraphia\PD (76).jpg,potential_dysgraphia,train
+,LPD (25).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (25).jpg,data\processed\train\low_potential_dysgraphia\LPD (25).jpg,low_potential_dysgraphia,train
+,LPD (86).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (86).jpg,data\processed\train\low_potential_dysgraphia\LPD (86).jpg,low_potential_dysgraphia,train
+,PD (105).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (105).jpg,data\processed\train\potential_dysgraphia\PD (105).jpg,potential_dysgraphia,train
+,LPD (43).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (43).jpg,data\processed\train\low_potential_dysgraphia\LPD (43).jpg,low_potential_dysgraphia,train
+,LPD (109).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (109).jpg,data\processed\train\low_potential_dysgraphia\LPD (109).jpg,low_potential_dysgraphia,train
+,PD (3).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (3).jpg,data\processed\train\potential_dysgraphia\PD (3).jpg,potential_dysgraphia,train
+,PD (18).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (18).jpg,data\processed\train\potential_dysgraphia\PD (18).jpg,potential_dysgraphia,train
+,PD (14).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (14).jpg,data\processed\train\potential_dysgraphia\PD (14).jpg,potential_dysgraphia,train
+,PD (26).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (26).jpg,data\processed\train\potential_dysgraphia\PD (26).jpg,potential_dysgraphia,train
+,PD (114).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (114).jpg,data\processed\train\potential_dysgraphia\PD (114).jpg,potential_dysgraphia,train
+,LPD (18).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (18).jpg,data\processed\train\low_potential_dysgraphia\LPD (18).jpg,low_potential_dysgraphia,train
+,PD (95).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (95).jpg,data\processed\train\potential_dysgraphia\PD (95).jpg,potential_dysgraphia,train
+,PD (50).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (50).jpg,data\processed\train\potential_dysgraphia\PD (50).jpg,potential_dysgraphia,train
+,LPD (37).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (37).jpg,data\processed\train\low_potential_dysgraphia\LPD (37).jpg,low_potential_dysgraphia,train
+,PD (9).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (9).jpg,data\processed\train\potential_dysgraphia\PD (9).jpg,potential_dysgraphia,train
+,LPD (8).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (8).jpg,data\processed\train\low_potential_dysgraphia\LPD (8).jpg,low_potential_dysgraphia,train
+,LPD (5).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (5).jpg,data\processed\train\low_potential_dysgraphia\LPD (5).jpg,low_potential_dysgraphia,train
+,PD (48).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (48).jpg,data\processed\train\potential_dysgraphia\PD (48).jpg,potential_dysgraphia,train
+,LPD (122).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (122).jpg,data\processed\train\low_potential_dysgraphia\LPD (122).jpg,low_potential_dysgraphia,train
+,LPD (83).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (83).jpg,data\processed\train\low_potential_dysgraphia\LPD (83).jpg,low_potential_dysgraphia,train
+,LPD (35).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (35).jpg,data\processed\train\low_potential_dysgraphia\LPD (35).jpg,low_potential_dysgraphia,train
+,LPD (106).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (106).jpg,data\processed\train\low_potential_dysgraphia\LPD (106).jpg,low_potential_dysgraphia,train
+,PD (39).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (39).jpg,data\processed\train\potential_dysgraphia\PD (39).jpg,potential_dysgraphia,train
+,PD (78).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (78).jpg,data\processed\train\potential_dysgraphia\PD (78).jpg,potential_dysgraphia,train
+,LPD (23).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (23).jpg,data\processed\train\low_potential_dysgraphia\LPD (23).jpg,low_potential_dysgraphia,train
+,LPD (130).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (130).jpg,data\processed\train\low_potential_dysgraphia\LPD (130).jpg,low_potential_dysgraphia,train
+,PD (96).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (96).jpg,data\processed\train\potential_dysgraphia\PD (96).jpg,potential_dysgraphia,train
+,LPD (77).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (77).jpg,data\processed\train\low_potential_dysgraphia\LPD (77).jpg,low_potential_dysgraphia,train
+,PD (109).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (109).jpg,data\processed\train\potential_dysgraphia\PD (109).jpg,potential_dysgraphia,train
+,LPD (50).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (50).jpg,data\processed\train\low_potential_dysgraphia\LPD (50).jpg,low_potential_dysgraphia,train
+,PD (32).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (32).jpg,data\processed\train\potential_dysgraphia\PD (32).jpg,potential_dysgraphia,train
+,LPD (54).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (54).jpg,data\processed\train\low_potential_dysgraphia\LPD (54).jpg,low_potential_dysgraphia,train
+,LPD (68).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (68).jpg,data\processed\train\low_potential_dysgraphia\LPD (68).jpg,low_potential_dysgraphia,train
+,LPD (131).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (131).jpg,data\processed\train\low_potential_dysgraphia\LPD (131).jpg,low_potential_dysgraphia,train
+,LPD (13).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (13).jpg,data\processed\train\low_potential_dysgraphia\LPD (13).jpg,low_potential_dysgraphia,train
+,PD (40).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (40).jpg,data\processed\train\potential_dysgraphia\PD (40).jpg,potential_dysgraphia,train
+,PD (22).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (22).jpg,data\processed\train\potential_dysgraphia\PD (22).jpg,potential_dysgraphia,train
+,PD (46).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (46).jpg,data\processed\train\potential_dysgraphia\PD (46).jpg,potential_dysgraphia,train
+,PD (7).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (7).jpg,data\processed\train\potential_dysgraphia\PD (7).jpg,potential_dysgraphia,train
+,LPD (32).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (32).jpg,data\processed\train\low_potential_dysgraphia\LPD (32).jpg,low_potential_dysgraphia,train
+,PD (82).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (82).jpg,data\processed\train\potential_dysgraphia\PD (82).jpg,potential_dysgraphia,train
+,PD (25).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (25).jpg,data\processed\train\potential_dysgraphia\PD (25).jpg,potential_dysgraphia,train
+,LPD (104).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (104).jpg,data\processed\train\low_potential_dysgraphia\LPD (104).jpg,low_potential_dysgraphia,train
+,PD (94).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (94).jpg,data\processed\train\potential_dysgraphia\PD (94).jpg,potential_dysgraphia,train
+,PD (68).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (68).jpg,data\processed\train\potential_dysgraphia\PD (68).jpg,potential_dysgraphia,train
+,LPD (81).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (81).jpg,data\processed\train\low_potential_dysgraphia\LPD (81).jpg,low_potential_dysgraphia,train
+,PD (75).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (75).jpg,data\processed\train\potential_dysgraphia\PD (75).jpg,potential_dysgraphia,train
+,PD (31).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (31).jpg,data\processed\train\potential_dysgraphia\PD (31).jpg,potential_dysgraphia,train
+,LPD (95).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (95).jpg,data\processed\train\low_potential_dysgraphia\LPD (95).jpg,low_potential_dysgraphia,train
+,PD (43).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (43).jpg,data\processed\train\potential_dysgraphia\PD (43).jpg,potential_dysgraphia,train
+,PD (84).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (84).jpg,data\processed\train\potential_dysgraphia\PD (84).jpg,potential_dysgraphia,train
+,PD (103).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (103).jpg,data\processed\train\potential_dysgraphia\PD (103).jpg,potential_dysgraphia,train
+,LPD (90).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (90).jpg,data\processed\train\low_potential_dysgraphia\LPD (90).jpg,low_potential_dysgraphia,train
+,LPD (120).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (120).jpg,data\processed\train\low_potential_dysgraphia\LPD (120).jpg,low_potential_dysgraphia,train
+,PD (10).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (10).jpg,data\processed\train\potential_dysgraphia\PD (10).jpg,potential_dysgraphia,train
+,LPD (2).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (2).jpg,data\processed\train\low_potential_dysgraphia\LPD (2).jpg,low_potential_dysgraphia,train
+,PD (71).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (71).jpg,data\processed\train\potential_dysgraphia\PD (71).jpg,potential_dysgraphia,train
+,LPD (38).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (38).jpg,data\processed\train\low_potential_dysgraphia\LPD (38).jpg,low_potential_dysgraphia,train
+,PD (74).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (74).jpg,data\processed\train\potential_dysgraphia\PD (74).jpg,potential_dysgraphia,train
+,LPD (65).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (65).jpg,data\processed\train\low_potential_dysgraphia\LPD (65).jpg,low_potential_dysgraphia,train
+,PD (15).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (15).jpg,data\processed\train\potential_dysgraphia\PD (15).jpg,potential_dysgraphia,train
+,LPD (64).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (64).jpg,data\processed\train\low_potential_dysgraphia\LPD (64).jpg,low_potential_dysgraphia,train
+,PD (4).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (4).jpg,data\processed\train\potential_dysgraphia\PD (4).jpg,potential_dysgraphia,train
+,LPD (11).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (11).jpg,data\processed\train\low_potential_dysgraphia\LPD (11).jpg,low_potential_dysgraphia,train
+,PD (104).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (104).jpg,data\processed\train\potential_dysgraphia\PD (104).jpg,potential_dysgraphia,train
+,LPD (91).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (91).jpg,data\processed\train\low_potential_dysgraphia\LPD (91).jpg,low_potential_dysgraphia,train
+,PD (57).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (57).jpg,data\processed\train\potential_dysgraphia\PD (57).jpg,potential_dysgraphia,train
+,PD (17).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (17).jpg,data\processed\train\potential_dysgraphia\PD (17).jpg,potential_dysgraphia,train
+,LPD (17).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (17).jpg,data\processed\train\low_potential_dysgraphia\LPD (17).jpg,low_potential_dysgraphia,train
+,PD (58).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (58).jpg,data\processed\train\potential_dysgraphia\PD (58).jpg,potential_dysgraphia,train
+,PD (86).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (86).jpg,data\processed\train\potential_dysgraphia\PD (86).jpg,potential_dysgraphia,train
+,LPD (42).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (42).jpg,data\processed\train\low_potential_dysgraphia\LPD (42).jpg,low_potential_dysgraphia,train
+,LPD (84).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (84).jpg,data\processed\train\low_potential_dysgraphia\LPD (84).jpg,low_potential_dysgraphia,train
+,PD (12).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (12).jpg,data\processed\train\potential_dysgraphia\PD (12).jpg,potential_dysgraphia,train
+,PD (63).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (63).jpg,data\processed\train\potential_dysgraphia\PD (63).jpg,potential_dysgraphia,train
+,PD (59).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (59).jpg,data\processed\train\potential_dysgraphia\PD (59).jpg,potential_dysgraphia,train
+,LPD (107).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (107).jpg,data\processed\train\low_potential_dysgraphia\LPD (107).jpg,low_potential_dysgraphia,train
+,PD (112).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (112).jpg,data\processed\train\potential_dysgraphia\PD (112).jpg,potential_dysgraphia,train
+,PD (72).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (72).jpg,data\processed\train\potential_dysgraphia\PD (72).jpg,potential_dysgraphia,train
+,PD (45).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (45).jpg,data\processed\train\potential_dysgraphia\PD (45).jpg,potential_dysgraphia,train
+,LPD (100).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (100).jpg,data\processed\val\low_potential_dysgraphia\LPD (100).jpg,low_potential_dysgraphia,val
+,LPD (51).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (51).jpg,data\processed\val\low_potential_dysgraphia\LPD (51).jpg,low_potential_dysgraphia,val
+,LPD (9).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (9).jpg,data\processed\val\low_potential_dysgraphia\LPD (9).jpg,low_potential_dysgraphia,val
+,LPD (56).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (56).jpg,data\processed\val\low_potential_dysgraphia\LPD (56).jpg,low_potential_dysgraphia,val
+,LPD (24).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (24).jpg,data\processed\val\low_potential_dysgraphia\LPD (24).jpg,low_potential_dysgraphia,val
+,LPD (20).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (20).jpg,data\processed\val\low_potential_dysgraphia\LPD (20).jpg,low_potential_dysgraphia,val
+,LPD (94).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (94).jpg,data\processed\val\low_potential_dysgraphia\LPD (94).jpg,low_potential_dysgraphia,val
+,PD (85).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (85).jpg,data\processed\val\potential_dysgraphia\PD (85).jpg,potential_dysgraphia,val
+,PD (101).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (101).jpg,data\processed\val\potential_dysgraphia\PD (101).jpg,potential_dysgraphia,val
+,LPD (99).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (99).jpg,data\processed\val\low_potential_dysgraphia\LPD (99).jpg,low_potential_dysgraphia,val
+,PD (41).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (41).jpg,data\processed\val\potential_dysgraphia\PD (41).jpg,potential_dysgraphia,val
+,PD (97).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (97).jpg,data\processed\val\potential_dysgraphia\PD (97).jpg,potential_dysgraphia,val
+,PD (55).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (55).jpg,data\processed\val\potential_dysgraphia\PD (55).jpg,potential_dysgraphia,val
+,LPD (117).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (117).jpg,data\processed\val\low_potential_dysgraphia\LPD (117).jpg,low_potential_dysgraphia,val
+,LPD (49).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (49).jpg,data\processed\val\low_potential_dysgraphia\LPD (49).jpg,low_potential_dysgraphia,val
+,LPD (6).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (6).jpg,data\processed\val\low_potential_dysgraphia\LPD (6).jpg,low_potential_dysgraphia,val
+,LPD (34).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (34).jpg,data\processed\val\low_potential_dysgraphia\LPD (34).jpg,low_potential_dysgraphia,val
+,PD (28).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (28).jpg,data\processed\val\potential_dysgraphia\PD (28).jpg,potential_dysgraphia,val
+,LPD (80).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (80).jpg,data\processed\val\low_potential_dysgraphia\LPD (80).jpg,low_potential_dysgraphia,val
+,PD (24).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (24).jpg,data\processed\val\potential_dysgraphia\PD (24).jpg,potential_dysgraphia,val
+,PD (65).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (65).jpg,data\processed\val\potential_dysgraphia\PD (65).jpg,potential_dysgraphia,val
+,PD (42).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (42).jpg,data\processed\val\potential_dysgraphia\PD (42).jpg,potential_dysgraphia,val
+,LPD (128).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (128).jpg,data\processed\val\low_potential_dysgraphia\LPD (128).jpg,low_potential_dysgraphia,val
+,LPD (10).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (10).jpg,data\processed\val\low_potential_dysgraphia\LPD (10).jpg,low_potential_dysgraphia,val
+,LPD (55).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (55).jpg,data\processed\val\low_potential_dysgraphia\LPD (55).jpg,low_potential_dysgraphia,val
+,PD (106).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (106).jpg,data\processed\val\potential_dysgraphia\PD (106).jpg,potential_dysgraphia,val
+,PD (34).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (34).jpg,data\processed\val\potential_dysgraphia\PD (34).jpg,potential_dysgraphia,val
+,PD (21).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (21).jpg,data\processed\val\potential_dysgraphia\PD (21).jpg,potential_dysgraphia,val
+,PD (1).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (1).jpg,data\processed\val\potential_dysgraphia\PD (1).jpg,potential_dysgraphia,val
+,PD (52).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (52).jpg,data\processed\val\potential_dysgraphia\PD (52).jpg,potential_dysgraphia,val
+,PD (77).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (77).jpg,data\processed\val\potential_dysgraphia\PD (77).jpg,potential_dysgraphia,val
+,LPD (74).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (74).jpg,data\processed\val\low_potential_dysgraphia\LPD (74).jpg,low_potential_dysgraphia,val
+,LPD (14).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (14).jpg,data\processed\val\low_potential_dysgraphia\LPD (14).jpg,low_potential_dysgraphia,val
+,PD (100).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (100).jpg,data\processed\val\potential_dysgraphia\PD (100).jpg,potential_dysgraphia,val
+,LPD (7).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (7).jpg,data\processed\val\low_potential_dysgraphia\LPD (7).jpg,low_potential_dysgraphia,val
+,LPD (67).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (67).jpg,data\processed\val\low_potential_dysgraphia\LPD (67).jpg,low_potential_dysgraphia,val
+,PD (33).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (33).jpg,data\processed\val\potential_dysgraphia\PD (33).jpg,potential_dysgraphia,val
+,LPD (87).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (87).jpg,data\processed\test\low_potential_dysgraphia\LPD (87).jpg,low_potential_dysgraphia,test
+,LPD (82).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (82).jpg,data\processed\test\low_potential_dysgraphia\LPD (82).jpg,low_potential_dysgraphia,test
+,PD (111).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (111).jpg,data\processed\test\potential_dysgraphia\PD (111).jpg,potential_dysgraphia,test
+,LPD (45).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (45).jpg,data\processed\test\low_potential_dysgraphia\LPD (45).jpg,low_potential_dysgraphia,test
+,LPD (30).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (30).jpg,data\processed\test\low_potential_dysgraphia\LPD (30).jpg,low_potential_dysgraphia,test
+,PD (87).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (87).jpg,data\processed\test\potential_dysgraphia\PD (87).jpg,potential_dysgraphia,test
+,PD (6).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (6).jpg,data\processed\test\potential_dysgraphia\PD (6).jpg,potential_dysgraphia,test
+,PD (110).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (110).jpg,data\processed\test\potential_dysgraphia\PD (110).jpg,potential_dysgraphia,test
+,PD (66).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (66).jpg,data\processed\test\potential_dysgraphia\PD (66).jpg,potential_dysgraphia,test
+,LPD (92).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (92).jpg,data\processed\test\low_potential_dysgraphia\LPD (92).jpg,low_potential_dysgraphia,test
+,PD (11).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (11).jpg,data\processed\test\potential_dysgraphia\PD (11).jpg,potential_dysgraphia,test
+,LPD (59).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (59).jpg,data\processed\test\low_potential_dysgraphia\LPD (59).jpg,low_potential_dysgraphia,test
+,LPD (88).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (88).jpg,data\processed\test\low_potential_dysgraphia\LPD (88).jpg,low_potential_dysgraphia,test
+,LPD (111).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (111).jpg,data\processed\test\low_potential_dysgraphia\LPD (111).jpg,low_potential_dysgraphia,test
+,LPD (29).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (29).jpg,data\processed\test\low_potential_dysgraphia\LPD (29).jpg,low_potential_dysgraphia,test
+,LPD (57).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (57).jpg,data\processed\test\low_potential_dysgraphia\LPD (57).jpg,low_potential_dysgraphia,test
+,LPD (41).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (41).jpg,data\processed\test\low_potential_dysgraphia\LPD (41).jpg,low_potential_dysgraphia,test
+,PD (89).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (89).jpg,data\processed\test\potential_dysgraphia\PD (89).jpg,potential_dysgraphia,test
+,LPD (132).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (132).jpg,data\processed\test\low_potential_dysgraphia\LPD (132).jpg,low_potential_dysgraphia,test
+,PD (2).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (2).jpg,data\processed\test\potential_dysgraphia\PD (2).jpg,potential_dysgraphia,test
+,PD (27).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (27).jpg,data\processed\test\potential_dysgraphia\PD (27).jpg,potential_dysgraphia,test
+,PD (67).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (67).jpg,data\processed\test\potential_dysgraphia\PD (67).jpg,potential_dysgraphia,test
+,PD (54).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (54).jpg,data\processed\test\potential_dysgraphia\PD (54).jpg,potential_dysgraphia,test
+,LPD (79).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (79).jpg,data\processed\test\low_potential_dysgraphia\LPD (79).jpg,low_potential_dysgraphia,test
+,PD (90).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (90).jpg,data\processed\test\potential_dysgraphia\PD (90).jpg,potential_dysgraphia,test
+,PD (20).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (20).jpg,data\processed\test\potential_dysgraphia\PD (20).jpg,potential_dysgraphia,test
+,PD (38).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (38).jpg,data\processed\test\potential_dysgraphia\PD (38).jpg,potential_dysgraphia,test
+,PD (102).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (102).jpg,data\processed\test\potential_dysgraphia\PD (102).jpg,potential_dysgraphia,test
+,LPD (44).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (44).jpg,data\processed\test\low_potential_dysgraphia\LPD (44).jpg,low_potential_dysgraphia,test
+,LPD (3).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (3).jpg,data\processed\test\low_potential_dysgraphia\LPD (3).jpg,low_potential_dysgraphia,test
+,LPD (73).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (73).jpg,data\processed\test\low_potential_dysgraphia\LPD (73).jpg,low_potential_dysgraphia,test
+,LPD (70).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (70).jpg,data\processed\test\low_potential_dysgraphia\LPD (70).jpg,low_potential_dysgraphia,test
+,LPD (12).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (12).jpg,data\processed\test\low_potential_dysgraphia\LPD (12).jpg,low_potential_dysgraphia,test
+,LPD (118).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (118).jpg,data\processed\test\low_potential_dysgraphia\LPD (118).jpg,low_potential_dysgraphia,test
+,LPD (125).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (125).jpg,data\processed\test\low_potential_dysgraphia\LPD (125).jpg,low_potential_dysgraphia,test
+,PD (16).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (16).jpg,data\processed\test\potential_dysgraphia\PD (16).jpg,potential_dysgraphia,test
+,LPD (60).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Low Potential Dysgraphia\LPD (60).jpg,data\processed\test\low_potential_dysgraphia\LPD (60).jpg,low_potential_dysgraphia,test
+,PD (49).jpg,data\raw\Dataset_Dysgraphia_Handwriting\Potential Dysgraphia\PD (49).jpg,data\processed\test\potential_dysgraphia\PD (49).jpg,potential_dysgraphia,test

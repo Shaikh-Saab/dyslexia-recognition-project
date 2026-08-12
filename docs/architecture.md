@@ -30,9 +30,10 @@ frontend (React + TS)  --HTTP-->  backend (FastAPI)  -->  ml/ (PyTorch CNN, HF N
 
 ## Model status per modality
 
-- **CNN (handwriting): trained.** The Potential Dysgraphia Handwriting Dataset (249 images)
-  was sourced, inspected, split, and used to train the classification head on top of a frozen
-  ImageNet-pretrained ResNet18 backbone. See [`../DATASET.md`](../DATASET.md) and the root
+- **Vision model (handwriting): trained.** The Potential Dysgraphia Handwriting Dataset (249
+  images) was sourced, inspected, split, and used to train the classification head on top of a
+  frozen pretrained Swin-Tiny (`microsoft/swin-tiny-patch4-window7-224`) backbone. See
+  [`../DATASET.md`](../DATASET.md) and the root
   [`../README.md`](../README.md#evaluation-results) for the full methodology and real
   (unedited) evaluation numbers.
 - **NLP (text): still untrained.** A pretrained DistilBERT provides embeddings (real,

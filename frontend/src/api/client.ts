@@ -5,7 +5,9 @@ import type {
   TextAssessmentResponse,
 } from "../types/assessment";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
+// Falls back to whichever host served this page (localhost on the PC,
+// or a LAN IP when opened on a phone) so it works without extra config.
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? `http://${window.location.hostname}:8000`;
 
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {

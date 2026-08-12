@@ -2,8 +2,8 @@
   "seed": 42,
   "epochs_configured": 30,
   "epochs_run": 30,
-  "best_epoch": 28,
-  "best_val_loss": 0.35148315655218587,
+  "best_epoch": 30,
+  "best_val_loss": 0.4334578288568033,
   "learning_rate": 0.001,
   "weight_decay": 0.0001,
   "early_stopping_patience": 7,
@@ -12,7 +12,7 @@
     224,
     224
   ],
-  "backbone": "resnet18",
+  "hf_checkpoint": "microsoft/swin-tiny-patch4-window7-224",
   "freeze_backbone": true,
   "num_classes": 2,
   "class_names_index_order": [
@@ -28,5 +28,5 @@
     1.087499976158142
   ],
   "checkpoint_path": "models\\cnn\\handwriting_cnn_best.pt",
-  "elapsed_seconds": 99.5
+  "elapsed_seconds": 624.5
 }

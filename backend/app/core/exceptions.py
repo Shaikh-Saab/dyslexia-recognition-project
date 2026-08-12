@@ -14,6 +14,11 @@ class InvalidImageError(AssessmentError):
     error_code = "invalid_image"
 
 
+class NoTextDetectedError(AssessmentError):
+    status_code = 422
+    error_code = "no_text_detected"
+
+
 class InvalidTextError(AssessmentError):
     status_code = 400
     error_code = "invalid_text"

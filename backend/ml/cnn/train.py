@@ -186,7 +186,7 @@ def train() -> None:
         "early_stopping_patience": patience,
         "batch_size": batch_size,
         "image_size": list(image_size),
-        "backbone": model_cfg["backbone"],
+        "hf_checkpoint": model_cfg["hf_checkpoint"],
         "freeze_backbone": model_cfg.get("freeze_backbone", True),
         "num_classes": model_cfg["num_classes"],
         "class_names_index_order": resolved_classes,

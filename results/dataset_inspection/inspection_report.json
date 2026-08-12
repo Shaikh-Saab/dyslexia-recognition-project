@@ -1,5 +1,5 @@
 {
-  "dataset_root": "D:\\FYP\\Dylexia_Recognition_Project\\data\\raw\\Dataset_Dysgraphia_Handwriting",
+  "dataset_root": "C:\\Suhayb PC\\Dylexia_Recognition_Project\\data\\raw\\Dataset_Dysgraphia_Handwriting",
   "classes": {
     "low_potential_dysgraphia": {
       "folder_name": "Low Potential Dysgraphia",

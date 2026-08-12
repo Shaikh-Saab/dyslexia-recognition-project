@@ -8,6 +8,8 @@ torchvision
 transformers
 datasets
 pillow
+pillow-heif
+easyocr
 numpy
 pandas
 scikit-learn

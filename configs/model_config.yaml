@@ -2,15 +2,13 @@
 # thresholds and weights can be adjusted without touching pipeline logic.
 
 cnn:
-  backbone: "resnet18"        # imagenet-pretrained feature extractor
+  hf_checkpoint: "microsoft/swin-tiny-patch4-window7-224"   # pretrained vision classifier backbone
   num_classes: 2              # 0=low_potential_dysgraphia, 1=potential_dysgraphia (see configs/dataset_config.yaml)
-  head_hidden_dim: 128
-  dropout: 0.3
   image_size: [224, 224]
-  # Dataset is small (~250 images total). Fully fine-tuning all of ResNet18 would
-  # overfit badly, so the backbone is used purely as a frozen feature extractor
+  # Dataset is small (~250 images total). Fully fine-tuning the whole backbone would
+  # overfit badly, so it is used purely as a frozen feature extractor
   # (only the classification head is trained) -- matches the project requirement
-  # that the pretrained CNN "act as the feature extractor/backbone".
+  # that the pretrained vision model "act as the feature extractor/backbone".
   freeze_backbone: true
   # Images in this dataset are inverted scans (white ink on black background),
   # not typical black-on-white handwriting -- see DATASET.md.

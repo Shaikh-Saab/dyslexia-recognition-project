@@ -1,12 +1,16 @@
+import io
 import logging
 from functools import lru_cache
 from pathlib import Path
 
+from PIL import Image
+
 from app.config import get_settings
-from app.core.exceptions import InvalidImageError
+from app.core.exceptions import InvalidImageError, NoTextDetectedError
 from app.schemas.common import IndicatorDetail, ModelStatus, RiskLevel
 from app.schemas.handwriting import HandwritingAssessmentResponse
 from ml.cnn.inference import CNNOutput, predict_image
+from ml.ocr.detection import has_detectable_text
 
 logger = logging.getLogger(__name__)
 
@@ -72,7 +76,24 @@ def run_cnn_inference(image_bytes: bytes) -> CNNOutput:
         raise InvalidImageError(str(exc)) from exc
 
 
+def _ensure_text_detected(image_bytes: bytes) -> None:
+    """Rejects uploads with no text/handwriting-shaped regions at all (a
+    photo of a random object, a blank page) before spending a CNN call on
+    content it was never going to meaningfully assess."""
+    try:
+        image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    except Exception as exc:
+        raise InvalidImageError(f"Could not decode image: {exc}") from exc
+
+    if not has_detectable_text(image):
+        raise NoTextDetectedError(
+            "We couldn't detect any handwriting or text in this image. "
+            "Please try again with a clearer photo of handwritten text."
+        )
+
+
 def assess_handwriting(image_bytes: bytes) -> HandwritingAssessmentResponse:
+    _ensure_text_detected(image_bytes)
     cnn_output = run_cnn_inference(image_bytes)
     model_status = current_model_status()
     logger.info(

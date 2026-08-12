@@ -12,6 +12,7 @@ from app.logging_config import configure_logging
 from app.services.handwriting_service import current_model_status, resolve_checkpoint_path
 from ml.cnn.inference import get_cnn_model
 from ml.nlp.model import get_nlp_model_and_tokenizer
+from ml.ocr.detection import get_ocr_reader
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +25,7 @@ async def lifespan(app: FastAPI):
         checkpoint_path = resolve_checkpoint_path()
         get_cnn_model(checkpoint_path)  # loads once here; reused (not retrained) for every request
         get_nlp_model_and_tokenizer()
+        get_ocr_reader()  # warms the no-text-detected gate's OCR model too
         app.state.models_loaded = True
         logger.info(
             "Models loaded successfully. CNN model_status=%s checkpoint=%s",
@@ -52,6 +54,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
+        allow_origin_regex=settings.cors_origin_regex,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -62,6 +65,20 @@ def create_app() -> FastAPI:
         return JSONResponse(
             status_code=exc.status_code,
             content={"detail": exc.message, "error_code": exc.error_code},
+        )
+
+    @app.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+        # Handlers registered this way run inside Starlette's ExceptionMiddleware,
+        # which sits INSIDE CORSMiddleware -- so this response still gets CORS
+        # headers attached. An exception that instead falls through uncaught
+        # hits the outer ServerErrorMiddleware, whose response has no CORS
+        # headers; on a cross-origin request the browser reports that as a
+        # generic, undiagnosable "Failed to fetch" instead of a real error.
+        logger.exception("Unhandled exception processing %s %s", request.method, request.url.path)
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "Internal server error", "error_code": "internal_error"},
         )
 
     app.include_router(routes_health.router)

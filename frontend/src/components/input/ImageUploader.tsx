@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { CameraCapture } from "./CameraCapture";
 
 interface ImageUploaderProps {
   file: File | null;
@@ -8,6 +9,7 @@ interface ImageUploaderProps {
 export function ImageUploader({ file, onChange }: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [showCamera, setShowCamera] = useState(false);
   const previewUrl = file ? URL.createObjectURL(file) : null;
 
   const handleFiles = (files: FileList | null) => {
@@ -26,6 +28,15 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     handleFiles(event.target.files);
   };
+
+  const handleCapture = (captured: File) => {
+    onChange(captured);
+    setShowCamera(false);
+  };
+
+  if (showCamera) {
+    return <CameraCapture onCapture={handleCapture} onCancel={() => setShowCamera(false)} />;
+  }
 
   return (
     <div>
@@ -50,15 +61,33 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
         )}
         <input ref={inputRef} type="file" accept="image/*" onChange={handleInputChange} className="hidden" />
       </div>
-      {file && (
+
+      <div className="mt-2 flex items-center gap-3">
         <button
           type="button"
-          onClick={() => onChange(null)}
-          className="mt-2 text-xs text-slate-500 underline hover:no-underline"
+          onClick={(e) => {
+            e.stopPropagation();
+            setShowCamera(true);
+          }}
+          className="text-xs font-medium text-indigo-600 underline hover:no-underline"
         >
-          Remove image
+          Take photo with camera
         </button>
-      )}
+        {file && (
+          <button
+            type="button"
+            onClick={() => onChange(null)}
+            className="text-xs text-slate-500 underline hover:no-underline"
+          >
+            Remove image
+          </button>
+        )}
+      </div>
+
+      <p className="mt-2 text-xs text-slate-400">
+        For the most reliable result, photograph a single line of handwriting with even lighting. This is a
+        research prototype, not a diagnostic tool.
+      </p>
     </div>
   );
 }

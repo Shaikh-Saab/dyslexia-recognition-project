@@ -91,14 +91,22 @@ and regenerates it deterministically from `data/raw/` + the fixed seed.
 
 Shared by training (val/test), evaluation, and live inference (`ml/cnn/preprocessing.py`):
 
-1. Decode, convert to RGB (3-channel, required by the ImageNet-pretrained backbone).
-2. **Letterbox resize**: resize preserving aspect ratio, then pad to a square
+1. Decode, convert to RGB (3-channel, required by the pretrained backbone).
+2. **Polarity normalization**: auto-inverts images whose background looks light (mean
+   brightness > 127) so real-world photos (dark ink on light paper) reach the model in the
+   same polarity as the training scans (light ink on a dark background), instead of assuming
+   every upload already matches the training convention.
+3. **Autocrop to content**: crops to the bounding box of non-background pixels, trimming empty
+   page margins/background from a full-page or paragraph photo closer to the tight line-crop
+   framing of the training images (not a full fix for multi-line photos, just a reduction in
+   the composition gap).
+4. **Letterbox resize**: resize preserving aspect ratio, then pad to a square
    canvas (224×224) with black padding — chosen instead of a naive squash-resize
    specifically because of the extreme aspect-ratio variation noted above;
    squashing would distort stroke proportions, which are meaningful for this task.
-3. Normalize using ImageNet mean/std (`[0.485,0.456,0.406]` / `[0.229,0.224,0.225]`),
-   since the backbone is ImageNet-pretrained.
-4. No denoising — the source images are already clean digital scans (confirmed
+5. Normalize using the configured backbone's own mean/std (sourced from its Hugging Face
+   `AutoImageProcessor`, not hardcoded — see `configs/model_config.yaml`'s `cnn.hf_checkpoint`).
+6. No denoising — the source images are already clean digital scans (confirmed
    during inspection), and smoothing risks blurring the stroke-level
    irregularity that is the actual classification signal.
 

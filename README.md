@@ -18,8 +18,9 @@ or professional support.
 ## Architecture
 
 - **Backend**: FastAPI (Python) — REST API, real-time inference, no persistence by default.
-- **Handwriting analysis**: PyTorch CNN, transfer learning on a frozen ImageNet-pretrained
-  ResNet18 backbone, trained on the Potential Dysgraphia Handwriting Dataset (see below).
+- **Handwriting analysis**: PyTorch, transfer learning on a frozen pretrained Swin-Tiny
+  (Hugging Face `microsoft/swin-tiny-patch4-window7-224`) vision backbone, trained on the
+  Potential Dysgraphia Handwriting Dataset (see below).
 - **Text analysis**: Hugging Face Transformers (pretrained DistilBERT embeddings) + rule-based linguistic heuristics.
 - **Fusion**: a simple, explicitly experimental weighted combination of both modalities.
 - **Frontend**: React + TypeScript (Vite), Tailwind CSS.
@@ -68,16 +69,26 @@ participant-ID limitation, preprocessing rationale, augmentation policy — is i
   (97–103%), brightness/contrast jitter (±15%). No flips — handwriting is not symmetric.
   Validation, test, and live inference all use the identical non-augmented transform.
 
-## CNN architecture & transfer learning
+## Vision model architecture & transfer learning
 
-- Backbone: `torchvision.models.resnet18`, ImageNet-pretrained, **frozen** (only the head is
-  trained). With only ~250 total images, fully fine-tuning all of ResNet18 (~11.2M params)
-  would overfit badly; freezing it and training just the head (~66K params) is the defensible
-  choice for this dataset size, and matches the project's transfer-learning requirement — the
-  backbone acts purely as a fixed feature extractor.
-- Head: `Linear(512→128) → ReLU → Dropout(0.3) → Linear(128→2)`.
+- Backbone: Hugging Face `microsoft/swin-tiny-patch4-window7-224` (a hierarchical Swin
+  Transformer, ImageNet-pretrained), **frozen** (only the classification head is trained). With
+  only ~250 total images, fully fine-tuning the ~27.5M-parameter backbone would overfit badly;
+  freezing it and training just its head (~1.5K params) is the defensible choice for this
+  dataset size, and matches the project's transfer-learning requirement — the backbone acts
+  purely as a fixed feature extractor.
+- Head: the model's own built-in classifier, `Linear(768→2)`, re-initialized via
+  `AutoModelForImageClassification(..., num_labels=2, ignore_mismatched_sizes=True)`.
 - Defined in [`backend/ml/cnn/model.py`](backend/ml/cnn/model.py); architecture/hyperparameters
   are configured in [`configs/model_config.yaml`](configs/model_config.yaml), not hard-coded.
+- Normalization stats (mean/std) are read from the checkpoint's own
+  `transformers.AutoImageProcessor` rather than assumed, so preprocessing always matches
+  whichever backbone is configured (see [`backend/ml/cnn/preprocessing.py`](backend/ml/cnn/preprocessing.py)).
+- Considered and rejected `naver-clova-ix/donut-base` (an OCR/document-understanding
+  sequence-to-sequence model, ~200M params) for this role — its pretraining objective (reading
+  document text/layout) is a weaker prior for graphomotor/stroke-quality assessment than a
+  general vision backbone, and its size relative to ~250 training images would overfit far more
+  severely than even the already-constrained setup above.
 
 ## Training configuration
 
@@ -87,7 +98,7 @@ From the actual run (`results/training/training_config.json` — not hand-typed)
 |---|---|
 | Seed | 42 |
 | Epochs run | 30 / 30 configured (early stopping did not trigger) |
-| Best epoch (by val loss) | 28 |
+| Best epoch (by val loss) | 30 |
 | Optimizer | Adam, lr=0.001, weight_decay=0.0001 (head params only) |
 | Loss | Cross-entropy, class-weighted `[0.926, 1.087]` |
 | Early stopping | patience=7 on val loss |
@@ -108,7 +119,7 @@ fabricated or rounded up):
 | Precision | 0.8333 |
 | Recall | 0.5882 |
 | F1-score | 0.6897 |
-| ROC-AUC | 0.7619 |
+| ROC-AUC | 0.8459 |
 
 ```
                           precision    recall  f1-score   support
@@ -116,6 +127,11 @@ low_potential_dysgraphia       0.73      0.90      0.81        21
     potential_dysgraphia       0.83      0.59      0.69        17
                 accuracy                           0.76        38
 ```
+
+These numbers are close to (and, on ROC-AUC, slightly better than) the prior ResNet18 backbone's
+results on the same test set — swapping backbones did not meaningfully change in-distribution
+performance, which is expected: the dataset size and domain (see caveat below) were always the
+binding constraint, not the choice of pretrained backbone.
 
 These numbers reflect a small (38-image) test set and a frozen-backbone model trained on
 ~250 images total — treat them as a first baseline, not a validated clinical tool.

@@ -12,6 +12,7 @@ Outputs (results/evaluation/):
     confusion_matrix.png
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -45,8 +46,8 @@ def _resolve(relative_to_configs: str) -> Path:
     return (_REPO_ROOT / "configs" / relative_to_configs).resolve()
 
 
-def evaluate() -> dict:
-    dataset_cfg = load_dataset_config()["handwriting"]
+def evaluate(dataset_key: str = "handwriting") -> dict:
+    dataset_cfg = load_dataset_config()[dataset_key]
     model_cfg = load_model_config()["cnn"]
 
     processed_root = _resolve(dataset_cfg["processed_root"])
@@ -59,7 +60,7 @@ def evaluate() -> dict:
         )
         sys.exit(1)
 
-    checkpoint_path = _REPO_ROOT / "models" / "cnn" / "handwriting_cnn_best.pt"
+    checkpoint_path = _REPO_ROOT / "models" / "cnn" / dataset_cfg.get("checkpoint_filename", "handwriting_cnn_best.pt")
     if not checkpoint_path.exists():
         print(
             f"No trained checkpoint found at {checkpoint_path}. Run `python -m ml.cnn.train` first.",
@@ -100,7 +101,7 @@ def evaluate() -> dict:
     if len(set(all_labels)) == 2:
         roc_auc = roc_auc_score(all_labels, all_probs_positive)
 
-    results_dir = _REPO_ROOT / "results" / "evaluation"
+    results_dir = _resolve(dataset_cfg.get("evaluation_results_dir", "../results/evaluation"))
     results_dir.mkdir(parents=True, exist_ok=True)
 
     fig, ax = plt.subplots(figsize=(6, 5))
@@ -144,4 +145,7 @@ def evaluate() -> dict:
 
 
 if __name__ == "__main__":
-    evaluate()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset-key", default="handwriting", help="Top-level key in configs/dataset_config.yaml")
+    args = parser.parse_args()
+    evaluate(dataset_key=args.dataset_key)

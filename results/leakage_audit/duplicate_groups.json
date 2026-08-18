@@ -1,0 +1,2155 @@
+{
+  "n_images": 249,
+  "n_groups": 230,
+  "n_confirmed_duplicate_groups": 5,
+  "n_images_in_confirmed_groups": 24,
+  "n_singletons": 225,
+  "confirmed_false_positives_excluded": [
+    {
+      "file_a": "LPD (122).jpg",
+      "file_b": "LPD (87).jpg",
+      "reason": "distance 0; Burung content vs Basikal content"
+    },
+    {
+      "file_a": "LPD (100).jpg",
+      "file_b": "LPD (113).jpg",
+      "reason": "distance 1; Baju content vs Burung content"
+    },
+    {
+      "file_a": "LPD (46).jpg",
+      "file_b": "LPD (59).jpg",
+      "reason": "distance 2; Baju content vs Burung content"
+    },
+    {
+      "file_a": "LPD (55).jpg",
+      "file_b": "LPD (59).jpg",
+      "reason": "distance 2; Baju content vs Burung content"
+    }
+  ],
+  "cross_class_content_matches_excluded": [
+    {
+      "file_a": "LPD (53).jpg",
+      "file_b": "PD (97).jpg",
+      "reason": "both 'Burung...' content, but different class labels"
+    }
+  ],
+  "likely_but_unconfirmed": {
+    "LPD (46).jpg": "Baju content, resembles group_baju_01, no confirmed edge",
+    "LPD (55).jpg": "Baju content, resembles group_baju_01, no confirmed edge",
+    "LPD (113).jpg": "Burung content, resembles group_burung_01, no confirmed edge",
+    "LPD (59).jpg": "Burung content, resembles group_burung_01, no confirmed edge",
+    "LPD (53).jpg": "Burung content, resembles group_burung_01; also cross-class match with PD (97).jpg"
+  },
+  "groups": {
+    "group_baju_01": {
+      "members": [
+        "LPD (100).jpg",
+        "LPD (112).jpg",
+        "LPD (103).jpg",
+        "LPD (118).jpg",
+        "LPD (130).jpg",
+        "LPD (91).jpg",
+        "LPD (94).jpg",
+        "LPD (19).jpg",
+        "LPD (7).jpg",
+        "LPD (67).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 10,
+      "category": "confirmed_visual_duplicate"
+    },
+    "group_burung_01": {
+      "members": [
+        "LPD (131).jpg",
+        "LPD (41).jpg",
+        "LPD (110).jpg",
+        "LPD (68).jpg",
+        "LPD (122).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 5,
+      "category": "confirmed_visual_duplicate"
+    },
+    "group_basikal_01": {
+      "members": [
+        "LPD (12).jpg",
+        "LPD (42).jpg",
+        "LPD (30).jpg",
+        "LPD (87).jpg",
+        "LPD (54).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 5,
+      "category": "confirmed_visual_duplicate"
+    },
+    "group_basikal_02": {
+      "members": [
+        "LPD (111).jpg",
+        "LPD (33).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 2,
+      "category": "confirmed_visual_duplicate"
+    },
+    "group_basikal_03": {
+      "members": [
+        "LPD (132).jpg",
+        "LPD (36).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 2,
+      "category": "confirmed_visual_duplicate"
+    },
+    "singleton_001": {
+      "members": [
+        "LPD (1).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_002": {
+      "members": [
+        "LPD (10).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_003": {
+      "members": [
+        "LPD (101).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_004": {
+      "members": [
+        "LPD (102).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_005": {
+      "members": [
+        "LPD (104).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_006": {
+      "members": [
+        "LPD (105).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_007": {
+      "members": [
+        "LPD (106).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_008": {
+      "members": [
+        "LPD (107).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_009": {
+      "members": [
+        "LPD (108).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_010": {
+      "members": [
+        "LPD (109).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_011": {
+      "members": [
+        "LPD (11).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_012": {
+      "members": [
+        "LPD (113).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_013": {
+      "members": [
+        "LPD (114).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_014": {
+      "members": [
+        "LPD (115).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_015": {
+      "members": [
+        "LPD (116).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_016": {
+      "members": [
+        "LPD (117).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_017": {
+      "members": [
+        "LPD (119).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_018": {
+      "members": [
+        "LPD (120).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_019": {
+      "members": [
+        "LPD (121).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_020": {
+      "members": [
+        "LPD (123).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_021": {
+      "members": [
+        "LPD (124).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_022": {
+      "members": [
+        "LPD (125).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_023": {
+      "members": [
+        "LPD (126).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_024": {
+      "members": [
+        "LPD (127).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_025": {
+      "members": [
+        "LPD (128).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_026": {
+      "members": [
+        "LPD (129).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_027": {
+      "members": [
+        "LPD (13).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_028": {
+      "members": [
+        "LPD (133).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_029": {
+      "members": [
+        "LPD (134).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_030": {
+      "members": [
+        "LPD (135).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_031": {
+      "members": [
+        "LPD (14).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_032": {
+      "members": [
+        "LPD (15).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_033": {
+      "members": [
+        "LPD (16).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_034": {
+      "members": [
+        "LPD (17).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_035": {
+      "members": [
+        "LPD (18).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_036": {
+      "members": [
+        "LPD (2).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_037": {
+      "members": [
+        "LPD (20).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_038": {
+      "members": [
+        "LPD (21).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_039": {
+      "members": [
+        "LPD (22).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_040": {
+      "members": [
+        "LPD (23).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_041": {
+      "members": [
+        "LPD (24).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_042": {
+      "members": [
+        "LPD (25).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_043": {
+      "members": [
+        "LPD (26).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_044": {
+      "members": [
+        "LPD (27).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_045": {
+      "members": [
+        "LPD (28).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_046": {
+      "members": [
+        "LPD (29).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_047": {
+      "members": [
+        "LPD (3).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_048": {
+      "members": [
+        "LPD (31).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_049": {
+      "members": [
+        "LPD (32).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_050": {
+      "members": [
+        "LPD (34).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_051": {
+      "members": [
+        "LPD (35).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_052": {
+      "members": [
+        "LPD (37).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_053": {
+      "members": [
+        "LPD (38).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_054": {
+      "members": [
+        "LPD (39).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_055": {
+      "members": [
+        "LPD (4).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_056": {
+      "members": [
+        "LPD (40).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_057": {
+      "members": [
+        "LPD (43).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_058": {
+      "members": [
+        "LPD (44).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_059": {
+      "members": [
+        "LPD (45).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_060": {
+      "members": [
+        "LPD (46).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_061": {
+      "members": [
+        "LPD (47).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_062": {
+      "members": [
+        "LPD (48).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_063": {
+      "members": [
+        "LPD (49).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_064": {
+      "members": [
+        "LPD (5).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_065": {
+      "members": [
+        "LPD (50).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_066": {
+      "members": [
+        "LPD (51).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_067": {
+      "members": [
+        "LPD (52).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_068": {
+      "members": [
+        "LPD (53).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_069": {
+      "members": [
+        "LPD (55).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_070": {
+      "members": [
+        "LPD (56).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_071": {
+      "members": [
+        "LPD (57).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_072": {
+      "members": [
+        "LPD (58).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_073": {
+      "members": [
+        "LPD (59).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_074": {
+      "members": [
+        "LPD (6).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_075": {
+      "members": [
+        "LPD (60).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_076": {
+      "members": [
+        "LPD (61).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_077": {
+      "members": [
+        "LPD (62).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_078": {
+      "members": [
+        "LPD (63).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_079": {
+      "members": [
+        "LPD (64).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_080": {
+      "members": [
+        "LPD (65).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_081": {
+      "members": [
+        "LPD (66).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_082": {
+      "members": [
+        "LPD (69).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_083": {
+      "members": [
+        "LPD (70).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_084": {
+      "members": [
+        "LPD (71).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_085": {
+      "members": [
+        "LPD (72).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_086": {
+      "members": [
+        "LPD (73).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_087": {
+      "members": [
+        "LPD (74).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_088": {
+      "members": [
+        "LPD (75).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_089": {
+      "members": [
+        "LPD (76).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_090": {
+      "members": [
+        "LPD (77).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_091": {
+      "members": [
+        "LPD (78).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_092": {
+      "members": [
+        "LPD (79).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_093": {
+      "members": [
+        "LPD (8).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_094": {
+      "members": [
+        "LPD (80).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_095": {
+      "members": [
+        "LPD (81).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_096": {
+      "members": [
+        "LPD (82).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_097": {
+      "members": [
+        "LPD (83).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_098": {
+      "members": [
+        "LPD (84).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_099": {
+      "members": [
+        "LPD (85).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_100": {
+      "members": [
+        "LPD (86).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_101": {
+      "members": [
+        "LPD (88).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_102": {
+      "members": [
+        "LPD (89).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_103": {
+      "members": [
+        "LPD (9).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_104": {
+      "members": [
+        "LPD (90).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_105": {
+      "members": [
+        "LPD (92).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_106": {
+      "members": [
+        "LPD (93).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_107": {
+      "members": [
+        "LPD (95).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_108": {
+      "members": [
+        "LPD (96).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_109": {
+      "members": [
+        "LPD (97).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_110": {
+      "members": [
+        "LPD (98).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_111": {
+      "members": [
+        "LPD (99).jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_112": {
+      "members": [
+        "PD (1).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_113": {
+      "members": [
+        "PD (10).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_114": {
+      "members": [
+        "PD (100).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_115": {
+      "members": [
+        "PD (101).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_116": {
+      "members": [
+        "PD (102).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_117": {
+      "members": [
+        "PD (103).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_118": {
+      "members": [
+        "PD (104).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_119": {
+      "members": [
+        "PD (105).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_120": {
+      "members": [
+        "PD (106).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_121": {
+      "members": [
+        "PD (107).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_122": {
+      "members": [
+        "PD (108).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_123": {
+      "members": [
+        "PD (109).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_124": {
+      "members": [
+        "PD (11).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_125": {
+      "members": [
+        "PD (110).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_126": {
+      "members": [
+        "PD (111).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_127": {
+      "members": [
+        "PD (112).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_128": {
+      "members": [
+        "PD (113).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_129": {
+      "members": [
+        "PD (114).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_130": {
+      "members": [
+        "PD (12).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_131": {
+      "members": [
+        "PD (13).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_132": {
+      "members": [
+        "PD (14).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_133": {
+      "members": [
+        "PD (15).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_134": {
+      "members": [
+        "PD (16).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_135": {
+      "members": [
+        "PD (17).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_136": {
+      "members": [
+        "PD (18).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_137": {
+      "members": [
+        "PD (19).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_138": {
+      "members": [
+        "PD (2).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_139": {
+      "members": [
+        "PD (20).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_140": {
+      "members": [
+        "PD (21).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_141": {
+      "members": [
+        "PD (22).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_142": {
+      "members": [
+        "PD (23).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_143": {
+      "members": [
+        "PD (24).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_144": {
+      "members": [
+        "PD (25).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_145": {
+      "members": [
+        "PD (26).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_146": {
+      "members": [
+        "PD (27).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_147": {
+      "members": [
+        "PD (28).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_148": {
+      "members": [
+        "PD (29).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_149": {
+      "members": [
+        "PD (3).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_150": {
+      "members": [
+        "PD (30).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_151": {
+      "members": [
+        "PD (31).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_152": {
+      "members": [
+        "PD (32).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_153": {
+      "members": [
+        "PD (33).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_154": {
+      "members": [
+        "PD (34).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_155": {
+      "members": [
+        "PD (35).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_156": {
+      "members": [
+        "PD (36).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_157": {
+      "members": [
+        "PD (37).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_158": {
+      "members": [
+        "PD (38).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_159": {
+      "members": [
+        "PD (39).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_160": {
+      "members": [
+        "PD (4).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_161": {
+      "members": [
+        "PD (40).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_162": {
+      "members": [
+        "PD (41).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_163": {
+      "members": [
+        "PD (42).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_164": {
+      "members": [
+        "PD (43).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_165": {
+      "members": [
+        "PD (44).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_166": {
+      "members": [
+        "PD (45).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_167": {
+      "members": [
+        "PD (46).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_168": {
+      "members": [
+        "PD (47).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_169": {
+      "members": [
+        "PD (48).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_170": {
+      "members": [
+        "PD (49).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_171": {
+      "members": [
+        "PD (5).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_172": {
+      "members": [
+        "PD (50).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_173": {
+      "members": [
+        "PD (51).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_174": {
+      "members": [
+        "PD (52).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_175": {
+      "members": [
+        "PD (53).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_176": {
+      "members": [
+        "PD (54).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_177": {
+      "members": [
+        "PD (55).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_178": {
+      "members": [
+        "PD (56).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_179": {
+      "members": [
+        "PD (57).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_180": {
+      "members": [
+        "PD (58).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_181": {
+      "members": [
+        "PD (59).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_182": {
+      "members": [
+        "PD (6).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_183": {
+      "members": [
+        "PD (60).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_184": {
+      "members": [
+        "PD (61).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_185": {
+      "members": [
+        "PD (62).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_186": {
+      "members": [
+        "PD (63).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_187": {
+      "members": [
+        "PD (64).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_188": {
+      "members": [
+        "PD (65).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_189": {
+      "members": [
+        "PD (66).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_190": {
+      "members": [
+        "PD (67).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_191": {
+      "members": [
+        "PD (68).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_192": {
+      "members": [
+        "PD (69).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_193": {
+      "members": [
+        "PD (7).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_194": {
+      "members": [
+        "PD (70).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_195": {
+      "members": [
+        "PD (71).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_196": {
+      "members": [
+        "PD (72).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_197": {
+      "members": [
+        "PD (73).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_198": {
+      "members": [
+        "PD (74).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_199": {
+      "members": [
+        "PD (75).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_200": {
+      "members": [
+        "PD (76).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_201": {
+      "members": [
+        "PD (77).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_202": {
+      "members": [
+        "PD (78).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_203": {
+      "members": [
+        "PD (79).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_204": {
+      "members": [
+        "PD (8).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_205": {
+      "members": [
+        "PD (80).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_206": {
+      "members": [
+        "PD (81).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_207": {
+      "members": [
+        "PD (82).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_208": {
+      "members": [
+        "PD (83).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_209": {
+      "members": [
+        "PD (84).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_210": {
+      "members": [
+        "PD (85).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_211": {
+      "members": [
+        "PD (86).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_212": {
+      "members": [
+        "PD (87).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_213": {
+      "members": [
+        "PD (88).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_214": {
+      "members": [
+        "PD (89).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_215": {
+      "members": [
+        "PD (9).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_216": {
+      "members": [
+        "PD (90).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_217": {
+      "members": [
+        "PD (91).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_218": {
+      "members": [
+        "PD (92).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_219": {
+      "members": [
+        "PD (93).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_220": {
+      "members": [
+        "PD (94).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_221": {
+      "members": [
+        "PD (95).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_222": {
+      "members": [
+        "PD (96).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_223": {
+      "members": [
+        "PD (97).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_224": {
+      "members": [
+        "PD (98).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_225": {
+      "members": [
+        "PD (99).jpg"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    }
+  },
+  "filename_to_group": {
+    "LPD (100).jpg": "group_baju_01",
+    "LPD (112).jpg": "group_baju_01",
+    "LPD (103).jpg": "group_baju_01",
+    "LPD (118).jpg": "group_baju_01",
+    "LPD (130).jpg": "group_baju_01",
+    "LPD (91).jpg": "group_baju_01",
+    "LPD (94).jpg": "group_baju_01",
+    "LPD (19).jpg": "group_baju_01",
+    "LPD (7).jpg": "group_baju_01",
+    "LPD (67).jpg": "group_baju_01",
+    "LPD (131).jpg": "group_burung_01",
+    "LPD (41).jpg": "group_burung_01",
+    "LPD (110).jpg": "group_burung_01",
+    "LPD (68).jpg": "group_burung_01",
+    "LPD (122).jpg": "group_burung_01",
+    "LPD (12).jpg": "group_basikal_01",
+    "LPD (42).jpg": "group_basikal_01",
+    "LPD (30).jpg": "group_basikal_01",
+    "LPD (87).jpg": "group_basikal_01",
+    "LPD (54).jpg": "group_basikal_01",
+    "LPD (111).jpg": "group_basikal_02",
+    "LPD (33).jpg": "group_basikal_02",
+    "LPD (132).jpg": "group_basikal_03",
+    "LPD (36).jpg": "group_basikal_03",
+    "LPD (1).jpg": "singleton_001",
+    "LPD (10).jpg": "singleton_002",
+    "LPD (101).jpg": "singleton_003",
+    "LPD (102).jpg": "singleton_004",
+    "LPD (104).jpg": "singleton_005",
+    "LPD (105).jpg": "singleton_006",
+    "LPD (106).jpg": "singleton_007",
+    "LPD (107).jpg": "singleton_008",
+    "LPD (108).jpg": "singleton_009",
+    "LPD (109).jpg": "singleton_010",
+    "LPD (11).jpg": "singleton_011",
+    "LPD (113).jpg": "singleton_012",
+    "LPD (114).jpg": "singleton_013",
+    "LPD (115).jpg": "singleton_014",
+    "LPD (116).jpg": "singleton_015",
+    "LPD (117).jpg": "singleton_016",
+    "LPD (119).jpg": "singleton_017",
+    "LPD (120).jpg": "singleton_018",
+    "LPD (121).jpg": "singleton_019",
+    "LPD (123).jpg": "singleton_020",
+    "LPD (124).jpg": "singleton_021",
+    "LPD (125).jpg": "singleton_022",
+    "LPD (126).jpg": "singleton_023",
+    "LPD (127).jpg": "singleton_024",
+    "LPD (128).jpg": "singleton_025",
+    "LPD (129).jpg": "singleton_026",
+    "LPD (13).jpg": "singleton_027",
+    "LPD (133).jpg": "singleton_028",
+    "LPD (134).jpg": "singleton_029",
+    "LPD (135).jpg": "singleton_030",
+    "LPD (14).jpg": "singleton_031",
+    "LPD (15).jpg": "singleton_032",
+    "LPD (16).jpg": "singleton_033",
+    "LPD (17).jpg": "singleton_034",
+    "LPD (18).jpg": "singleton_035",
+    "LPD (2).jpg": "singleton_036",
+    "LPD (20).jpg": "singleton_037",
+    "LPD (21).jpg": "singleton_038",
+    "LPD (22).jpg": "singleton_039",
+    "LPD (23).jpg": "singleton_040",
+    "LPD (24).jpg": "singleton_041",
+    "LPD (25).jpg": "singleton_042",
+    "LPD (26).jpg": "singleton_043",
+    "LPD (27).jpg": "singleton_044",
+    "LPD (28).jpg": "singleton_045",
+    "LPD (29).jpg": "singleton_046",
+    "LPD (3).jpg": "singleton_047",
+    "LPD (31).jpg": "singleton_048",
+    "LPD (32).jpg": "singleton_049",
+    "LPD (34).jpg": "singleton_050",
+    "LPD (35).jpg": "singleton_051",
+    "LPD (37).jpg": "singleton_052",
+    "LPD (38).jpg": "singleton_053",
+    "LPD (39).jpg": "singleton_054",
+    "LPD (4).jpg": "singleton_055",
+    "LPD (40).jpg": "singleton_056",
+    "LPD (43).jpg": "singleton_057",
+    "LPD (44).jpg": "singleton_058",
+    "LPD (45).jpg": "singleton_059",
+    "LPD (46).jpg": "singleton_060",
+    "LPD (47).jpg": "singleton_061",
+    "LPD (48).jpg": "singleton_062",
+    "LPD (49).jpg": "singleton_063",
+    "LPD (5).jpg": "singleton_064",
+    "LPD (50).jpg": "singleton_065",
+    "LPD (51).jpg": "singleton_066",
+    "LPD (52).jpg": "singleton_067",
+    "LPD (53).jpg": "singleton_068",
+    "LPD (55).jpg": "singleton_069",
+    "LPD (56).jpg": "singleton_070",
+    "LPD (57).jpg": "singleton_071",
+    "LPD (58).jpg": "singleton_072",
+    "LPD (59).jpg": "singleton_073",
+    "LPD (6).jpg": "singleton_074",
+    "LPD (60).jpg": "singleton_075",
+    "LPD (61).jpg": "singleton_076",
+    "LPD (62).jpg": "singleton_077",
+    "LPD (63).jpg": "singleton_078",
+    "LPD (64).jpg": "singleton_079",
+    "LPD (65).jpg": "singleton_080",
+    "LPD (66).jpg": "singleton_081",
+    "LPD (69).jpg": "singleton_082",
+    "LPD (70).jpg": "singleton_083",
+    "LPD (71).jpg": "singleton_084",
+    "LPD (72).jpg": "singleton_085",
+    "LPD (73).jpg": "singleton_086",
+    "LPD (74).jpg": "singleton_087",
+    "LPD (75).jpg": "singleton_088",
+    "LPD (76).jpg": "singleton_089",
+    "LPD (77).jpg": "singleton_090",
+    "LPD (78).jpg": "singleton_091",
+    "LPD (79).jpg": "singleton_092",
+    "LPD (8).jpg": "singleton_093",
+    "LPD (80).jpg": "singleton_094",
+    "LPD (81).jpg": "singleton_095",
+    "LPD (82).jpg": "singleton_096",
+    "LPD (83).jpg": "singleton_097",
+    "LPD (84).jpg": "singleton_098",
+    "LPD (85).jpg": "singleton_099",
+    "LPD (86).jpg": "singleton_100",
+    "LPD (88).jpg": "singleton_101",
+    "LPD (89).jpg": "singleton_102",
+    "LPD (9).jpg": "singleton_103",
+    "LPD (90).jpg": "singleton_104",
+    "LPD (92).jpg": "singleton_105",
+    "LPD (93).jpg": "singleton_106",
+    "LPD (95).jpg": "singleton_107",
+    "LPD (96).jpg": "singleton_108",
+    "LPD (97).jpg": "singleton_109",
+    "LPD (98).jpg": "singleton_110",
+    "LPD (99).jpg": "singleton_111",
+    "PD (1).jpg": "singleton_112",
+    "PD (10).jpg": "singleton_113",
+    "PD (100).jpg": "singleton_114",
+    "PD (101).jpg": "singleton_115",
+    "PD (102).jpg": "singleton_116",
+    "PD (103).jpg": "singleton_117",
+    "PD (104).jpg": "singleton_118",
+    "PD (105).jpg": "singleton_119",
+    "PD (106).jpg": "singleton_120",
+    "PD (107).jpg": "singleton_121",
+    "PD (108).jpg": "singleton_122",
+    "PD (109).jpg": "singleton_123",
+    "PD (11).jpg": "singleton_124",
+    "PD (110).jpg": "singleton_125",
+    "PD (111).jpg": "singleton_126",
+    "PD (112).jpg": "singleton_127",
+    "PD (113).jpg": "singleton_128",
+    "PD (114).jpg": "singleton_129",
+    "PD (12).jpg": "singleton_130",
+    "PD (13).jpg": "singleton_131",
+    "PD (14).jpg": "singleton_132",
+    "PD (15).jpg": "singleton_133",
+    "PD (16).jpg": "singleton_134",
+    "PD (17).jpg": "singleton_135",
+    "PD (18).jpg": "singleton_136",
+    "PD (19).jpg": "singleton_137",
+    "PD (2).jpg": "singleton_138",
+    "PD (20).jpg": "singleton_139",
+    "PD (21).jpg": "singleton_140",
+    "PD (22).jpg": "singleton_141",
+    "PD (23).jpg": "singleton_142",
+    "PD (24).jpg": "singleton_143",
+    "PD (25).jpg": "singleton_144",
+    "PD (26).jpg": "singleton_145",
+    "PD (27).jpg": "singleton_146",
+    "PD (28).jpg": "singleton_147",
+    "PD (29).jpg": "singleton_148",
+    "PD (3).jpg": "singleton_149",
+    "PD (30).jpg": "singleton_150",
+    "PD (31).jpg": "singleton_151",
+    "PD (32).jpg": "singleton_152",
+    "PD (33).jpg": "singleton_153",
+    "PD (34).jpg": "singleton_154",
+    "PD (35).jpg": "singleton_155",
+    "PD (36).jpg": "singleton_156",
+    "PD (37).jpg": "singleton_157",
+    "PD (38).jpg": "singleton_158",
+    "PD (39).jpg": "singleton_159",
+    "PD (4).jpg": "singleton_160",
+    "PD (40).jpg": "singleton_161",
+    "PD (41).jpg": "singleton_162",
+    "PD (42).jpg": "singleton_163",
+    "PD (43).jpg": "singleton_164",
+    "PD (44).jpg": "singleton_165",
+    "PD (45).jpg": "singleton_166",
+    "PD (46).jpg": "singleton_167",
+    "PD (47).jpg": "singleton_168",
+    "PD (48).jpg": "singleton_169",
+    "PD (49).jpg": "singleton_170",
+    "PD (5).jpg": "singleton_171",
+    "PD (50).jpg": "singleton_172",
+    "PD (51).jpg": "singleton_173",
+    "PD (52).jpg": "singleton_174",
+    "PD (53).jpg": "singleton_175",
+    "PD (54).jpg": "singleton_176",
+    "PD (55).jpg": "singleton_177",
+    "PD (56).jpg": "singleton_178",
+    "PD (57).jpg": "singleton_179",
+    "PD (58).jpg": "singleton_180",
+    "PD (59).jpg": "singleton_181",
+    "PD (6).jpg": "singleton_182",
+    "PD (60).jpg": "singleton_183",
+    "PD (61).jpg": "singleton_184",
+    "PD (62).jpg": "singleton_185",
+    "PD (63).jpg": "singleton_186",
+    "PD (64).jpg": "singleton_187",
+    "PD (65).jpg": "singleton_188",
+    "PD (66).jpg": "singleton_189",
+    "PD (67).jpg": "singleton_190",
+    "PD (68).jpg": "singleton_191",
+    "PD (69).jpg": "singleton_192",
+    "PD (7).jpg": "singleton_193",
+    "PD (70).jpg": "singleton_194",
+    "PD (71).jpg": "singleton_195",
+    "PD (72).jpg": "singleton_196",
+    "PD (73).jpg": "singleton_197",
+    "PD (74).jpg": "singleton_198",
+    "PD (75).jpg": "singleton_199",
+    "PD (76).jpg": "singleton_200",
+    "PD (77).jpg": "singleton_201",
+    "PD (78).jpg": "singleton_202",
+    "PD (79).jpg": "singleton_203",
+    "PD (8).jpg": "singleton_204",
+    "PD (80).jpg": "singleton_205",
+    "PD (81).jpg": "singleton_206",
+    "PD (82).jpg": "singleton_207",
+    "PD (83).jpg": "singleton_208",
+    "PD (84).jpg": "singleton_209",
+    "PD (85).jpg": "singleton_210",
+    "PD (86).jpg": "singleton_211",
+    "PD (87).jpg": "singleton_212",
+    "PD (88).jpg": "singleton_213",
+    "PD (89).jpg": "singleton_214",
+    "PD (9).jpg": "singleton_215",
+    "PD (90).jpg": "singleton_216",
+    "PD (91).jpg": "singleton_217",
+    "PD (92).jpg": "singleton_218",
+    "PD (93).jpg": "singleton_219",
+    "PD (94).jpg": "singleton_220",
+    "PD (95).jpg": "singleton_221",
+    "PD (96).jpg": "singleton_222",
+    "PD (97).jpg": "singleton_223",
+    "PD (98).jpg": "singleton_224",
+    "PD (99).jpg": "singleton_225"
+  }
+}

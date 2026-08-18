@@ -1,0 +1,29 @@
+{
+  "original_split": {
+    "label": "Original split -- potentially affected by cross-split near-duplicate leakage",
+    "checkpoint": "models\\cnn\\handwriting_cnn_best.pt",
+    "test_set_size": 38,
+    "accuracy": 0.8421052631578947,
+    "precision": 0.9230769230769231,
+    "recall": 0.7058823529411765,
+    "f1_score": 0.8,
+    "roc_auc": 0.803921568627451
+  },
+  "leakage_controlled_split": {
+    "label": "Leakage-controlled split",
+    "checkpoint": "models\\cnn\\handwriting_cnn_leakage_free_best.pt",
+    "test_set_size": 37,
+    "accuracy": 0.8648648648648649,
+    "precision": 0.875,
+    "recall": 0.8235294117647058,
+    "f1_score": 0.8484848484848485,
+    "roc_auc": 0.9529411764705882
+  },
+  "delta": {
+    "accuracy": 0.022759601706970223,
+    "precision": -0.04807692307692313,
+    "recall": 0.11764705882352933,
+    "f1_score": 0.048484848484848464,
+    "roc_auc": 0.14901960784313717
+  }
+}

@@ -1,0 +1,968 @@
+[
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (112).jpg",
+    "hamming_distance": 0,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (122).jpg",
+    "file_b": "LPD (87).jpg",
+    "hamming_distance": 0,
+    "category": "D_possible_false_positive",
+    "rationale": "visually inspected -- distance 0; Burung content vs Basikal content"
+  },
+  {
+    "file_a": "LPD (131).jpg",
+    "file_b": "LPD (41).jpg",
+    "hamming_distance": 0,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (113).jpg",
+    "hamming_distance": 1,
+    "category": "D_possible_false_positive",
+    "rationale": "visually inspected -- distance 1; Baju content vs Burung content"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (19).jpg",
+    "hamming_distance": 1,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (42).jpg",
+    "file_b": "LPD (87).jpg",
+    "hamming_distance": 1,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (103).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (130).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (91).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (103).jpg",
+    "file_b": "LPD (118).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (103).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (110).jpg",
+    "file_b": "LPD (41).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (111).jpg",
+    "file_b": "LPD (33).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (130).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (91).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (12).jpg",
+    "file_b": "LPD (42).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (132).jpg",
+    "file_b": "LPD (36).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (19).jpg",
+    "file_b": "LPD (7).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (30).jpg",
+    "file_b": "LPD (42).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (41).jpg",
+    "file_b": "LPD (68).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (46).jpg",
+    "file_b": "LPD (59).jpg",
+    "hamming_distance": 2,
+    "category": "D_possible_false_positive",
+    "rationale": "visually inspected -- distance 2; Baju content vs Burung content"
+  },
+  {
+    "file_a": "LPD (53).jpg",
+    "file_b": "PD (97).jpg",
+    "hamming_distance": 2,
+    "category": "D_possible_false_positive",
+    "rationale": "both 'Burung...' content, but different class labels"
+  },
+  {
+    "file_a": "LPD (54).jpg",
+    "file_b": "LPD (87).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (55).jpg",
+    "file_b": "LPD (59).jpg",
+    "hamming_distance": 2,
+    "category": "D_possible_false_positive",
+    "rationale": "visually inspected -- distance 2; Baju content vs Burung content"
+  },
+  {
+    "file_a": "LPD (67).jpg",
+    "file_b": "LPD (91).jpg",
+    "hamming_distance": 2,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (19).jpg",
+    "hamming_distance": 3,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (38).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (64).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (103).jpg",
+    "file_b": "LPD (7).jpg",
+    "hamming_distance": 3,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (107).jpg",
+    "file_b": "LPD (132).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (11).jpg",
+    "file_b": "PD (89).jpg",
+    "hamming_distance": 3,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (118).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (55).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (59).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (114).jpg",
+    "file_b": "LPD (12).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (114).jpg",
+    "file_b": "LPD (30).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (38).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (7).jpg",
+    "hamming_distance": 3,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (12).jpg",
+    "file_b": "LPD (122).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (12).jpg",
+    "file_b": "LPD (54).jpg",
+    "hamming_distance": 3,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (122).jpg",
+    "file_b": "LPD (30).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (79).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (132).jpg",
+    "file_b": "LPD (83).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (19).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 3,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (19).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 3,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (25).jpg",
+    "file_b": "LPD (73).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (38).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (39).jpg",
+    "file_b": "LPD (41).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (39).jpg",
+    "file_b": "LPD (80).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (45).jpg",
+    "file_b": "LPD (93).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (65).jpg",
+    "file_b": "PD (89).jpg",
+    "hamming_distance": 3,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (7).jpg",
+    "file_b": "LPD (91).jpg",
+    "hamming_distance": 3,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (82).jpg",
+    "file_b": "LPD (85).jpg",
+    "hamming_distance": 3,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (109).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (115).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (118).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (59).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (103).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (11).jpg",
+    "file_b": "LPD (92).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (111).jpg",
+    "file_b": "LPD (48).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (111).jpg",
+    "file_b": "LPD (69).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (112).jpg",
+    "file_b": "LPD (118).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (112).jpg",
+    "file_b": "LPD (55).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (112).jpg",
+    "file_b": "LPD (59).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (112).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (112).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (79).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (114).jpg",
+    "file_b": "LPD (87).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (115).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (25).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (37).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (122).jpg",
+    "file_b": "LPD (125).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (125).jpg",
+    "file_b": "PD (15).jpg",
+    "hamming_distance": 4,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (55).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (59).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (82).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (131).jpg",
+    "file_b": "LPD (74).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (131).jpg",
+    "file_b": "LPD (80).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (132).jpg",
+    "file_b": "LPD (21).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (3).jpg",
+    "file_b": "LPD (69).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (37).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (38).jpg",
+    "file_b": "LPD (79).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (39).jpg",
+    "file_b": "LPD (87).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (41).jpg",
+    "file_b": "LPD (74).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (41).jpg",
+    "file_b": "LPD (80).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (45).jpg",
+    "file_b": "LPD (84).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (46).jpg",
+    "file_b": "LPD (55).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (46).jpg",
+    "file_b": "LPD (82).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (65).jpg",
+    "file_b": "LPD (92).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (68).jpg",
+    "file_b": "LPD (80).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (85).jpg",
+    "file_b": "PD (49).jpg",
+    "hamming_distance": 4,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (87).jpg",
+    "file_b": "PD (15).jpg",
+    "hamming_distance": 4,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (91).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 4,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "PD (111).jpg",
+    "file_b": "PD (57).jpg",
+    "hamming_distance": 4,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (10).jpg",
+    "file_b": "LPD (85).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (10).jpg",
+    "file_b": "PD (88).jpg",
+    "hamming_distance": 5,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (100).jpg",
+    "file_b": "LPD (79).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (101).jpg",
+    "file_b": "LPD (92).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (103).jpg",
+    "file_b": "LPD (79).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (106).jpg",
+    "file_b": "LPD (128).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (112).jpg",
+    "file_b": "LPD (7).jpg",
+    "hamming_distance": 5,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (112).jpg",
+    "file_b": "LPD (79).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (82).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (113).jpg",
+    "file_b": "LPD (88).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (118).jpg",
+    "file_b": "LPD (64).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (12).jpg",
+    "file_b": "LPD (39).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (125).jpg",
+    "file_b": "LPD (42).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (7).jpg",
+    "hamming_distance": 5,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (130).jpg",
+    "file_b": "LPD (73).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (18).jpg",
+    "file_b": "LPD (57).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (20).jpg",
+    "file_b": "LPD (83).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (25).jpg",
+    "file_b": "LPD (79).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (27).jpg",
+    "file_b": "LPD (6).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (30).jpg",
+    "file_b": "LPD (39).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (30).jpg",
+    "file_b": "LPD (54).jpg",
+    "hamming_distance": 5,
+    "category": "A_confirmed_duplicate",
+    "rationale": "both files are members of a visually-confirmed duplicate group"
+  },
+  {
+    "file_a": "LPD (32).jpg",
+    "file_b": "LPD (44).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (34).jpg",
+    "file_b": "LPD (85).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (34).jpg",
+    "file_b": "PD (88).jpg",
+    "hamming_distance": 5,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (36).jpg",
+    "file_b": "PD (111).jpg",
+    "hamming_distance": 5,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (38).jpg",
+    "file_b": "LPD (55).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (38).jpg",
+    "file_b": "LPD (59).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (38).jpg",
+    "file_b": "LPD (67).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (38).jpg",
+    "file_b": "LPD (82).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (45).jpg",
+    "file_b": "PD (99).jpg",
+    "hamming_distance": 5,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (51).jpg",
+    "file_b": "PD (111).jpg",
+    "hamming_distance": 5,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (51).jpg",
+    "file_b": "PD (57).jpg",
+    "hamming_distance": 5,
+    "category": "D_possible_false_positive",
+    "rationale": "cross-class pair -- cannot be the same physical sample"
+  },
+  {
+    "file_a": "LPD (55).jpg",
+    "file_b": "LPD (64).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (59).jpg",
+    "file_b": "LPD (64).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (59).jpg",
+    "file_b": "LPD (85).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (64).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (79).jpg",
+    "file_b": "LPD (91).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  },
+  {
+    "file_a": "LPD (79).jpg",
+    "file_b": "LPD (94).jpg",
+    "hamming_distance": 5,
+    "category": "C_likely_unverified",
+    "rationale": "same-class, hash-flagged, not individually visually inspected"
+  }
+]

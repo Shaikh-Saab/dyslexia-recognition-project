@@ -24,6 +24,35 @@ handwriting:
   participant_level_split_used: false
   batch_size: 16
   split_manifest_path: "../results/dataset_inspection/split_manifest.csv"
+  checkpoint_filename: "handwriting_cnn_best.pt"
+  training_results_dir: "../results/training"
+  evaluation_results_dir: "../results/evaluation"
+
+# Leakage-controlled variant of the `handwriting` dataset above (see
+# results/leakage_free_evaluation/LEAKAGE_AUDIT_AND_REBASELINE.md). Same raw
+# source and classes; the split is group-aware (built by
+# ml/data_prep/split_dataset_leakage_free.py) so visually-confirmed
+# near-duplicate handwriting samples never cross a train/val/test boundary.
+# Selected via `python -m ml.cnn.train --dataset-key handwriting_leakage_free`.
+handwriting_leakage_free:
+  raw_dataset_root: "../data/raw/Dataset_Dysgraphia_Handwriting"
+  raw_class_folders:
+    low_potential_dysgraphia: "Low Potential Dysgraphia"
+    potential_dysgraphia: "Potential Dysgraphia"
+  processed_root: "../data/processed_leakage_free"
+  class_names: ["low_potential_dysgraphia", "potential_dysgraphia"]
+  image_size: [224, 224]
+  split_ratios: { train: 0.70, val: 0.15, test: 0.15 }
+  split_seed: 42
+  participant_level_split_used: false
+  # Groups built from visually-confirmed near-duplicates are kept intact
+  # within a single split -- see ml/data_prep/build_leakage_groups.py.
+  group_level_split_used: true
+  batch_size: 16
+  split_manifest_path: "../results/dataset_inspection/leakage_free_split_manifest.csv"
+  checkpoint_filename: "handwriting_cnn_leakage_free_best.pt"
+  training_results_dir: "../results/leakage_free_evaluation"
+  evaluation_results_dir: "../results/leakage_free_evaluation"
 
 text:
   samples_csv: "../data/raw/text/samples.csv"   # expected columns: text,label

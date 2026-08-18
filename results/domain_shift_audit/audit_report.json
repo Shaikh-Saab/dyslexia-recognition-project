@@ -1,0 +1,559 @@
+{
+  "checkpoint_used": "models\\cnn\\handwriting_cnn_leakage_free_best.pt",
+  "baseline": {
+    "metrics": {
+      "accuracy": 0.8648648648648649,
+      "precision": 0.875,
+      "recall": 0.8235294117647058,
+      "f1_score": 0.8484848484848485,
+      "roc_auc": 0.9529411764705882,
+      "test_set_size": 37
+    },
+    "per_image": [
+      {
+        "filename": "LPD (10).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 1,
+        "positive_class_probability": 0.5686782598495483,
+        "confidence": 0.5686782598495483,
+        "correct": false
+      },
+      {
+        "filename": "LPD (105).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.18004722893238068,
+        "confidence": 0.8199527859687805,
+        "correct": true
+      },
+      {
+        "filename": "LPD (106).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.46863362193107605,
+        "confidence": 0.5313663482666016,
+        "correct": true
+      },
+      {
+        "filename": "LPD (116).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.25565364956855774,
+        "confidence": 0.7443463802337646,
+        "correct": true
+      },
+      {
+        "filename": "LPD (121).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4270162284374237,
+        "confidence": 0.5729837417602539,
+        "correct": true
+      },
+      {
+        "filename": "LPD (124).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.2757376730442047,
+        "confidence": 0.7242623567581177,
+        "correct": true
+      },
+      {
+        "filename": "LPD (125).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.13252705335617065,
+        "confidence": 0.8674729466438293,
+        "correct": true
+      },
+      {
+        "filename": "LPD (18).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.08283288776874542,
+        "confidence": 0.9171671271324158,
+        "correct": true
+      },
+      {
+        "filename": "LPD (3).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.23198087513446808,
+        "confidence": 0.7680191397666931,
+        "correct": true
+      },
+      {
+        "filename": "LPD (34).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.45427486300468445,
+        "confidence": 0.5457251071929932,
+        "correct": true
+      },
+      {
+        "filename": "LPD (37).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.38266080617904663,
+        "confidence": 0.6173391938209534,
+        "correct": true
+      },
+      {
+        "filename": "LPD (38).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4128994345664978,
+        "confidence": 0.5871005654335022,
+        "correct": true
+      },
+      {
+        "filename": "LPD (4).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.35983139276504517,
+        "confidence": 0.6401686072349548,
+        "correct": true
+      },
+      {
+        "filename": "LPD (49).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 1,
+        "positive_class_probability": 0.6194183826446533,
+        "confidence": 0.6194183826446533,
+        "correct": false
+      },
+      {
+        "filename": "LPD (5).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.13472512364387512,
+        "confidence": 0.8652749061584473,
+        "correct": true
+      },
+      {
+        "filename": "LPD (50).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.32585564255714417,
+        "confidence": 0.6741443872451782,
+        "correct": true
+      },
+      {
+        "filename": "LPD (57).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.14361906051635742,
+        "confidence": 0.8563809394836426,
+        "correct": true
+      },
+      {
+        "filename": "LPD (61).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4564253091812134,
+        "confidence": 0.5435746908187866,
+        "correct": true
+      },
+      {
+        "filename": "LPD (63).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.13290731608867645,
+        "confidence": 0.8670926690101624,
+        "correct": true
+      },
+      {
+        "filename": "LPD (77).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.3011075556278229,
+        "confidence": 0.6988924741744995,
+        "correct": true
+      },
+      {
+        "filename": "PD (1).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7493472099304199,
+        "confidence": 0.7493472099304199,
+        "correct": true
+      },
+      {
+        "filename": "PD (109).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.599675178527832,
+        "confidence": 0.599675178527832,
+        "correct": true
+      },
+      {
+        "filename": "PD (110).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7596750855445862,
+        "confidence": 0.7596750855445862,
+        "correct": true
+      },
+      {
+        "filename": "PD (19).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.6094931364059448,
+        "confidence": 0.6094931364059448,
+        "correct": true
+      },
+      {
+        "filename": "PD (20).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7134186625480652,
+        "confidence": 0.7134186625480652,
+        "correct": true
+      },
+      {
+        "filename": "PD (24).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.5409243106842041,
+        "confidence": 0.5409243106842041,
+        "correct": true
+      },
+      {
+        "filename": "PD (25).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4037599265575409,
+        "confidence": 0.5962400436401367,
+        "correct": false
+      },
+      {
+        "filename": "PD (26).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4676434397697449,
+        "confidence": 0.5323565602302551,
+        "correct": false
+      },
+      {
+        "filename": "PD (3).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.9798056483268738,
+        "confidence": 0.9798056483268738,
+        "correct": true
+      },
+      {
+        "filename": "PD (52).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.6861918568611145,
+        "confidence": 0.6861918568611145,
+        "correct": true
+      },
+      {
+        "filename": "PD (53).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.8127948045730591,
+        "confidence": 0.8127948045730591,
+        "correct": true
+      },
+      {
+        "filename": "PD (62).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 0,
+        "positive_class_probability": 0.47545674443244934,
+        "confidence": 0.524543285369873,
+        "correct": false
+      },
+      {
+        "filename": "PD (70).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.711459219455719,
+        "confidence": 0.711459219455719,
+        "correct": true
+      },
+      {
+        "filename": "PD (79).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7833954095840454,
+        "confidence": 0.7833954095840454,
+        "correct": true
+      },
+      {
+        "filename": "PD (80).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.8373593091964722,
+        "confidence": 0.8373593091964722,
+        "correct": true
+      },
+      {
+        "filename": "PD (81).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.972085177898407,
+        "confidence": 0.972085177898407,
+        "correct": true
+      },
+      {
+        "filename": "PD (96).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.9507752060890198,
+        "confidence": 0.9507752060890198,
+        "correct": true
+      }
+    ],
+    "reproduces_phase2_reported_metrics": true,
+    "max_metric_diff_vs_reported": 0.0
+  },
+  "website_pipeline": {
+    "resolved_checkpoint_path": "C:\\Suhayb PC\\Dylexia_Recognition_Project\\models\\cnn\\handwriting_cnn_leakage_free_best.pt",
+    "resolved_checkpoint_filename": "handwriting_cnn_leakage_free_best.pt",
+    "resolved_checkpoint_is_leakage_controlled": true,
+    "live_vs_offline_preprocessing_tensor_identical": true,
+    "max_abs_tensor_diff_live_vs_offline": 0.0,
+    "notes": [
+      "Live path: routes_handwriting.py -> handwriting_service.assess_handwriting -> handwriting_service.run_cnn_inference -> ml.cnn.inference.predict_image -> ml.cnn.preprocessing.load_and_transform.",
+      "Offline path (evaluate.py, and this audit's own baseline/perturbation experiments): ml.cnn.preprocessing.build_eval_transform, called directly on a PIL image instead of raw upload bytes.",
+      "load_and_transform() is a thin wrapper around build_eval_transform() (decodes bytes -> PIL, applies the same transform, adds a batch dimension) -- confirmed empirically above to produce identical tensors for the same input image.",
+      "No EXIF-orientation handling exists in either path (frontend or backend) -- a phone photo's rotation metadata is not corrected anywhere, but identically so in both live and offline paths, so this is a shared limitation, not a live/offline mismatch.",
+      "Frontend file-picker/drag-drop path sends the original file bytes unmodified. The separate camera-capture path re-encodes to JPEG quality 0.92 at native camera resolution via canvas, but does not resize.",
+      "CNN_MODEL_PATH fix applied in backend/.env this phase: live app now resolves to handwriting_cnn_leakage_free_best.pt."
+    ]
+  },
+  "polarity": {
+    "full_pipeline_inverted_input": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "normalizer_bypassed_worst_case": {
+      "flip_rate": 0.1891891891891892,
+      "mean_abs_prob_delta": 0.10085150599479675,
+      "median_abs_prob_delta": 0.06570664048194885,
+      "max_abs_prob_delta": 0.39547067880630493,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.7297297297297297,
+      "accuracy_delta": -0.1351351351351352
+    }
+  },
+  "background_presentation": {
+    "note": "C is a SYNTHETIC simulation (lighting gradient + grain noise), not a real photograph.",
+    "inverted_plus_synthetic_paper_simulation": {
+      "flip_rate": 0.02702702702702703,
+      "mean_abs_prob_delta": 0.02621236816048622,
+      "median_abs_prob_delta": 0.008411169052124023,
+      "max_abs_prob_delta": 0.11963126063346863,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8918918918918919,
+      "accuracy_delta": 0.027027027027026973
+    }
+  },
+  "brightness": {
+    "factor_0.7": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0010289837373420596,
+      "median_abs_prob_delta": 0.0006233453750610352,
+      "max_abs_prob_delta": 0.010761857032775879,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "factor_1.0": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "factor_1.3": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0010225718142464757,
+      "median_abs_prob_delta": 0.00043022632598876953,
+      "max_abs_prob_delta": 0.003892570734024048,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    }
+  },
+  "contrast": {
+    "factor_0.7": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.000834361300803721,
+      "median_abs_prob_delta": 0.00041496753692626953,
+      "max_abs_prob_delta": 0.003984779119491577,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "factor_1.0": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "factor_1.3": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0018571695545688272,
+      "median_abs_prob_delta": 0.001133561134338379,
+      "max_abs_prob_delta": 0.017825037240982056,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    }
+  },
+  "letterbox": {
+    "fill_fraction_0.7": {
+      "flip_rate": 0.05405405405405406,
+      "mean_abs_prob_delta": 0.10670633614063263,
+      "median_abs_prob_delta": 0.09758514165878296,
+      "max_abs_prob_delta": 0.3452247977256775,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "fill_fraction_0.85": {
+      "flip_rate": 0.05405405405405406,
+      "mean_abs_prob_delta": 0.08112400770187378,
+      "median_abs_prob_delta": 0.06413134932518005,
+      "max_abs_prob_delta": 0.24864542484283447,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.918918918918919,
+      "accuracy_delta": 0.05405405405405406
+    },
+    "fill_fraction_1.0": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    }
+  },
+  "cropping": {
+    "extra_margin_30pct": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "trim_right_bottom_5pct": {
+      "flip_rate": 0.10810810810810811,
+      "mean_abs_prob_delta": 0.06791980564594269,
+      "median_abs_prob_delta": 0.05611294507980347,
+      "max_abs_prob_delta": 0.1819722056388855,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "trim_left_top_5pct": {
+      "flip_rate": 0.10810810810810811,
+      "mean_abs_prob_delta": 0.053540874272584915,
+      "median_abs_prob_delta": 0.04877585172653198,
+      "max_abs_prob_delta": 0.20230600237846375,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8108108108108109,
+      "accuracy_delta": -0.05405405405405406
+    },
+    "tighter_framing_5pct_all_sides": {
+      "flip_rate": 0.16216216216216217,
+      "mean_abs_prob_delta": 0.09409020841121674,
+      "median_abs_prob_delta": 0.09398436546325684,
+      "max_abs_prob_delta": 0.24305880069732666,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    }
+  },
+  "resolution": {
+    "scale_0.5": {
+      "flip_rate": 0.05405405405405406,
+      "mean_abs_prob_delta": 0.032849013805389404,
+      "median_abs_prob_delta": 0.024430155754089355,
+      "max_abs_prob_delta": 0.12623578310012817,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8648648648648649,
+      "accuracy_delta": 0.0
+    },
+    "scale_2.0": {
+      "flip_rate": 0.02702702702702703,
+      "mean_abs_prob_delta": 0.018277563154697418,
+      "median_abs_prob_delta": 0.00936858355998993,
+      "max_abs_prob_delta": 0.15868481993675232,
+      "baseline_accuracy": 0.8648648648648649,
+      "variant_accuracy": 0.8918918918918919,
+      "accuracy_delta": 0.027027027027026973
+    }
+  },
+  "external_dataset": {
+    "n_external_images": 0,
+    "labels_available": false,
+    "accuracy_calculated": false,
+    "note": "No genuine external validation has occurred yet -- data/external_eval/ currently contains no images (tooling is ready; see data/external_eval/README.md for the expected format). External accuracy was not calculated because no images -- and therefore no ground-truth labels -- were available.",
+    "per_image": [],
+    "image_stats": null
+  },
+  "dataset_test_image_stats": {
+    "width": {
+      "mean": 1044.7837837837837,
+      "std": 285.6607452182675
+    },
+    "height": {
+      "mean": 162.8918918918919,
+      "std": 89.16301008092434
+    },
+    "aspect_ratio": {
+      "mean": 7.443302167401621,
+      "std": 2.5692365293124872
+    },
+    "mean_brightness": {
+      "mean": 23.968581642347825,
+      "std": 7.414646617185405
+    },
+    "contrast_std": {
+      "mean": 72.98500214179971,
+      "std": 10.282505533833794
+    },
+    "content_fraction": {
+      "mean": 0.8316242139054222,
+      "std": 0.11270257384213508
+    }
+  },
+  "distribution_shift": {
+    "dataset_test": {
+      "mean_probability": 0.49729982018470764,
+      "median_probability": 0.4676434397697449,
+      "std_probability": 0.2528560161590576,
+      "fraction_predicted_potential_dysgraphia": 0.43243243243243246
+    },
+    "external": null,
+    "note": "External distribution is None if no external images were available -- not computed, not assumed."
+  },
+  "confidence_analysis": {
+    "dataset_test": {
+      "high_confidence_ge_0.80": 11,
+      "moderate_confidence_0.60_to_0.80": 15,
+      "borderline_below_0.60": 11,
+      "mean_confidence": 0.7132135436341569,
+      "n": 37
+    },
+    "external": null
+  }
+}

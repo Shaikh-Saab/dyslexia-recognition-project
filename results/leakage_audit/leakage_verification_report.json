@@ -1,0 +1,10 @@
+{
+  "exact_duplicate_violations": 0,
+  "confirmed_duplicate_group_violations": 0,
+  "near_duplicate_group_violations": 0,
+  "offending_groups": {
+    "exact_duplicate": [],
+    "confirmed_group": [],
+    "near_duplicate_group": []
+  }
+}

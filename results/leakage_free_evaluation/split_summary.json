@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "target_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "actual_split": {
+    "train": {
+      "count": 175,
+      "percentage": 70.28112449799197,
+      "class_counts": {
+        "low_potential_dysgraphia": 95,
+        "potential_dysgraphia": 80
+      }
+    },
+    "val": {
+      "count": 37,
+      "percentage": 14.859437751004014,
+      "class_counts": {
+        "low_potential_dysgraphia": 20,
+        "potential_dysgraphia": 17
+      }
+    },
+    "test": {
+      "count": 37,
+      "percentage": 14.859437751004014,
+      "class_counts": {
+        "low_potential_dysgraphia": 20,
+        "potential_dysgraphia": 17
+      }
+    }
+  },
+  "n_groups_total": 230,
+  "n_confirmed_duplicate_groups": 5,
+  "n_images_in_confirmed_groups": 24,
+  "n_singletons": 225,
+  "leakage_verification": {
+    "exact_duplicate_violations": 0,
+    "confirmed_duplicate_group_violations": 0,
+    "near_duplicate_group_violations": 0,
+    "offending_groups": {
+      "exact_duplicate": [],
+      "confirmed_group": [],
+      "near_duplicate_group": []
+    }
+  },
+  "grouping_method": "Participant-level metadata was unavailable; visual near-duplicate grouping was therefore used as a conservative proxy. See ml/data_prep/build_leakage_groups.py module docstring for the full method."
+}

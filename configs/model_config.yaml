@@ -34,3 +34,25 @@ fusion:
   thresholds:
     low_to_moderate: 0.33
     moderate_to_high: 0.66
+
+# Phase 5 (ml/analysis/content_scale_experiments.py) -- experimental only,
+# never read by the production pipeline or training code. Investigates
+# whether region/window/scale-based inference improves prediction stability
+# on external images without touching production preprocessing.
+content_scale_experiments:
+  line_band_threshold_fraction: 0.15
+  case_a_lines_per_region: [2, 3, 4]
+  case_b_window_height_lines: [3, 4]
+  case_b_overlap_fractions: [0.25, 0.5]
+  # Case C1: naive whole-image pre-resize -- expected to be neutralized by
+  # the existing autocrop+letterbox pipeline (verified empirically, not
+  # assumed; see PHASE5_CONTENT_SCALE_REPORT.md).
+  case_c1_naive_scale_factors: [1.0, 1.5, 2.0, 3.0]
+  # Case C2: sweeps the one lever (letterbox fill_fraction) already
+  # confirmed in Phase 3/4 to actually change final content occupancy.
+  case_c2_fill_fractions: [0.5, 0.7, 0.85, 1.0]
+  aggregation_methods: ["mean", "median", "majority", "max"]
+  max_regions_per_image: 12
+  external_eval_path: "../data/external_eval/white_background_black_ink"
+  internal_dataset_key: "handwriting_leakage_free"
+  seed: 42

@@ -1,0 +1,979 @@
+{
+  "checkpoint_used": "C:\\Suhayb PC\\Dylexia_Recognition_Project\\models\\cnn\\handwriting_cnn_leakage_free_best.pt",
+  "dataset_inventory_summary": {
+    "n_images": 60,
+    "n_by_folder": {
+      "normal": 30,
+      "potential_dysgraphia": 30
+    },
+    "content_type_counts_proposed": {
+      "printed_or_typeset": 3,
+      "genuine_handwriting": 55,
+      "font_rendered_placeholder": 1,
+      "unclear": 1
+    },
+    "exact_duplicate_pairs_detected": [
+      {
+        "file_a": "Normal_28.png",
+        "file_b": "Normal_4.jpg",
+        "hamming_distance": 0
+      },
+      {
+        "file_a": "Normal_30.png",
+        "file_b": "Normal_7.jpg",
+        "hamming_distance": 0
+      }
+    ],
+    "excluded_from_aggregate_stats": [
+      {
+        "excluded_filename": "Normal_28.png",
+        "kept_filename": "Normal_4.jpg",
+        "reason": "Exact duplicate (Hamming distance 0) of Normal_4.jpg -- same physical image saved twice under different filenames."
+      },
+      {
+        "excluded_filename": "Normal_30.png",
+        "kept_filename": "Normal_7.jpg",
+        "reason": "Exact duplicate (Hamming distance 0) of Normal_7.jpg -- same physical image saved twice under different filenames."
+      }
+    ]
+  },
+  "internal_baseline": {
+    "metrics": {
+      "accuracy": 0.8648648648648649,
+      "precision": 0.875,
+      "recall": 0.8235294117647058,
+      "f1_score": 0.8484848484848485,
+      "roc_auc": 0.9529411764705882,
+      "test_set_size": 37
+    },
+    "reproduces_phase2_reported_metrics": true
+  },
+  "website_pipeline_verification": {
+    "resolved_checkpoint_path": "C:\\Suhayb PC\\Dylexia_Recognition_Project\\models\\cnn\\handwriting_cnn_leakage_free_best.pt",
+    "resolved_checkpoint_filename": "handwriting_cnn_leakage_free_best.pt",
+    "resolved_checkpoint_is_leakage_controlled": true,
+    "sample_comparisons": [
+      {
+        "filename": "Normal_1.jpg",
+        "http_status": 200,
+        "direct_predicted_class": "potential_dysgraphia",
+        "direct_confidence": 0.9316509962081909,
+        "http_predicted_class": "potential_dysgraphia",
+        "http_confidence": 0.9316509962081909,
+        "direct_and_http_match": true
+      },
+      {
+        "filename": "Normal_10.jpg",
+        "http_status": 200,
+        "direct_predicted_class": "potential_dysgraphia",
+        "direct_confidence": 0.6574293375015259,
+        "http_predicted_class": "potential_dysgraphia",
+        "http_confidence": 0.6574293375015259,
+        "direct_and_http_match": true
+      },
+      {
+        "filename": "Normal_11.jpg",
+        "http_status": 200,
+        "direct_predicted_class": "low_potential_dysgraphia",
+        "direct_confidence": 0.5139210224151611,
+        "http_predicted_class": "low_potential_dysgraphia",
+        "http_confidence": 0.5139210224151611,
+        "direct_and_http_match": true
+      },
+      {
+        "filename": "Normal_12.jpg",
+        "http_status": 200,
+        "direct_predicted_class": "potential_dysgraphia",
+        "direct_confidence": 0.9181466102600098,
+        "http_predicted_class": "potential_dysgraphia",
+        "http_confidence": 0.9181466102600098,
+        "direct_and_http_match": true
+      },
+      {
+        "filename": "Normal_13.jpg",
+        "http_status": 200,
+        "direct_predicted_class": "potential_dysgraphia",
+        "direct_confidence": 0.8640845417976379,
+        "http_predicted_class": "potential_dysgraphia",
+        "http_confidence": 0.8640845417976379,
+        "direct_and_http_match": true
+      }
+    ],
+    "all_sampled_predictions_match": true
+  },
+  "external_group_comparison": {
+    "note": "Descriptive comparison by folder placement -- NOT a validated accuracy measure. Folder labels are self-declared with no documented labeling protocol (see dataset_inventory.json); accuracy/precision/recall/F1/ROC-AUC were deliberately not computed. 'normal'-folder here maps to the low_potential_dysgraphia class label for probability purposes only.",
+    "normal_folder": {
+      "n": 28,
+      "mean_probability": 0.727496611220496,
+      "median_probability": 0.7784667611122131,
+      "std_probability": 0.17781054160172743,
+      "fraction_predicted_potential_dysgraphia": 0.8571428571428571
+    },
+    "potential_dysgraphia_folder": {
+      "n": 30,
+      "mean_probability": 0.8759336690107982,
+      "median_probability": 0.9250088930130005,
+      "std_probability": 0.11291790551245282,
+      "fraction_predicted_potential_dysgraphia": 1.0
+    },
+    "n_excluded_as_duplicates": 2
+  },
+  "external_performance": {
+    "computed": false,
+    "reason": "Folder labels treated as uncertain per the label-integrity rule and explicit user decision; see dataset_inventory_summary and EXTERNAL_EVALUATION_REPORT.md Section 2."
+  },
+  "image_statistics": {
+    "internal_test": {
+      "width": {
+        "mean": 1044.7837837837837,
+        "std": 285.6607452182675
+      },
+      "height": {
+        "mean": 162.8918918918919,
+        "std": 89.16301008092434
+      },
+      "aspect_ratio": {
+        "mean": 7.443302167401621,
+        "std": 2.5692365293124872
+      },
+      "mean_brightness": {
+        "mean": 23.968581642347825,
+        "std": 7.414646617185405
+      },
+      "contrast_std": {
+        "mean": 72.98500214179971,
+        "std": 10.282505533833794
+      },
+      "content_fraction": {
+        "mean": 0.8316242139054222,
+        "std": 0.11270257384213508
+      }
+    },
+    "external": {
+      "width": {
+        "mean": 966.7241379310345,
+        "std": 730.7318200719304
+      },
+      "height": {
+        "mean": 964.448275862069,
+        "std": 866.8924121372648
+      },
+      "aspect_ratio": {
+        "mean": 1.2743403093617096,
+        "std": 0.6392828116936746
+      },
+      "mean_brightness": {
+        "mean": 194.55717906935845,
+        "std": 27.8965384008356
+      },
+      "contrast_std": {
+        "mean": 38.79766994679636,
+        "std": 12.244160031616165
+      },
+      "content_fraction": {
+        "mean": 0.9993737254356694,
+        "std": 0.004592298750944541
+      }
+    }
+  },
+  "prediction_distribution_and_confidence": {
+    "internal_test": {
+      "high_confidence_ge_0.80": 11,
+      "moderate_confidence_0.60_to_0.80": 15,
+      "borderline_below_0.60": 11,
+      "mean_confidence": 0.7132135436341569,
+      "n": 37
+    },
+    "external_normal_folder": {
+      "high_confidence_ge_0.80": 13,
+      "moderate_confidence_0.60_to_0.80": 10,
+      "borderline_below_0.60": 5,
+      "mean_confidence": 0.7533590091126305,
+      "n": 28
+    },
+    "external_dysgraphia_folder": {
+      "high_confidence_ge_0.80": 23,
+      "moderate_confidence_0.60_to_0.80": 7,
+      "borderline_below_0.60": 0,
+      "mean_confidence": 0.8759336690107982,
+      "n": 30
+    }
+  },
+  "framing_sensitivity": {
+    "extra_margin_30pct": {
+      "flip_rate": 0.05172413793103448,
+      "mean_abs_prob_delta": 0.058610111474990845,
+      "median_abs_prob_delta": 0.026698648929595947,
+      "max_abs_prob_delta": 0.3321797847747803
+    },
+    "trim_right_bottom_5pct": {
+      "flip_rate": 0.034482758620689655,
+      "mean_abs_prob_delta": 0.05794958770275116,
+      "median_abs_prob_delta": 0.03706836700439453,
+      "max_abs_prob_delta": 0.2660859227180481
+    },
+    "trim_left_top_5pct": {
+      "flip_rate": 0.05172413793103448,
+      "mean_abs_prob_delta": 0.050870418548583984,
+      "median_abs_prob_delta": 0.035166025161743164,
+      "max_abs_prob_delta": 0.1876833736896515
+    },
+    "tighter_framing_5pct_all_sides": {
+      "flip_rate": 0.05172413793103448,
+      "mean_abs_prob_delta": 0.07286900281906128,
+      "median_abs_prob_delta": 0.04559412598609924,
+      "max_abs_prob_delta": 0.3972454071044922
+    }
+  },
+  "letterbox_sensitivity": {
+    "fill_fraction_0.7": {
+      "flip_rate": 0.15517241379310345,
+      "mean_abs_prob_delta": 0.11665255576372147,
+      "median_abs_prob_delta": 0.07897678017616272,
+      "max_abs_prob_delta": 0.4694615304470062
+    },
+    "fill_fraction_0.85": {
+      "flip_rate": 0.034482758620689655,
+      "mean_abs_prob_delta": 0.0697210282087326,
+      "median_abs_prob_delta": 0.05249074101448059,
+      "max_abs_prob_delta": 0.40522587299346924
+    },
+    "fill_fraction_1.0": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0
+    }
+  },
+  "content_scale": {
+    "internal_estimated_line_count": {
+      "mean": 3.6216216216216215,
+      "std": 2.340609199417402
+    },
+    "external_estimated_line_count": {
+      "mean": 16.948275862068964,
+      "std": 12.10788061096645
+    },
+    "method": "Row-wise ink-density projection banding after autocrop; no OCR used."
+  },
+  "ink_color_analysis": {
+    "per_image_ink_color": [
+      {
+        "filename": "Normal_1.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          79.62934307536091,
+          78.28047326828838,
+          80.86647388636263
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 1.9115657145379856
+      },
+      {
+        "filename": "Normal_10.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          102.72511673305722,
+          109.18579681852955,
+          121.16084100561902
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 15.20538422982564
+      },
+      {
+        "filename": "Normal_11.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          122.92126306344348,
+          120.4636730708329,
+          144.38179562968438
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 22.689327562546197
+      },
+      {
+        "filename": "Normal_12.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          111.26879677186785,
+          98.05633582410704,
+          76.73589229126962
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -27.926674006717818
+      },
+      {
+        "filename": "Normal_13.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          85.42156140151944,
+          79.99821408322939,
+          149.31539857126657
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 66.60551082889216
+      },
+      {
+        "filename": "Normal_14.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          108.4494745173915,
+          95.34903918033508,
+          92.73108042742184
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -9.168176421441444
+      },
+      {
+        "filename": "Normal_15.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          112.30620676680849,
+          108.15349049231571,
+          99.9623744609418
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -10.267474168620296
+      },
+      {
+        "filename": "Normal_16.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          99.2049479766612,
+          93.93932569478073,
+          88.16727865985246
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -8.404858175868512
+      },
+      {
+        "filename": "Normal_17.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          53.93995111407389,
+          52.539470335131206,
+          64.82817607013716
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 11.588465345534615
+      },
+      {
+        "filename": "Normal_18.jpeg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          122.46457112860892,
+          113.21723044619422,
+          123.75758110236221
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": 5.9166803149606295
+      },
+      {
+        "filename": "Normal_19.jpeg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          151.19005852480336,
+          142.3097943890506,
+          131.81215550876323
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -14.937770948163745
+      },
+      {
+        "filename": "Normal_2.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          73.7643174355191,
+          63.93397127110185,
+          59.577196256274505
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -9.271948097035974
+      },
+      {
+        "filename": "Normal_20.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          103.23077137194646,
+          110.8454695259091,
+          195.24847740886722
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 88.21035695993945
+      },
+      {
+        "filename": "Normal_21.png",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          133.14769999039663,
+          131.73994045904158,
+          123.16220109478536
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -9.281619129933745
+      },
+      {
+        "filename": "Normal_22.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          111.72409531396643,
+          116.68099995634807,
+          197.07949833031407
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 82.87695069515681
+      },
+      {
+        "filename": "Normal_23.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          107.92995944358543,
+          117.0333368583212,
+          180.32327092199392
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 67.8416227710406
+      },
+      {
+        "filename": "Normal_24.png",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          48.99991555570253,
+          39.23656863254566,
+          32.647419075199124
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -11.470823018924975
+      },
+      {
+        "filename": "Normal_25.png",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          97.0663271527454,
+          93.22829681167737,
+          91.4569953017968
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -3.690316680414597
+      },
+      {
+        "filename": "Normal_26.png",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          91.14103303480785,
+          71.65506722781197,
+          44.445722061494024
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -36.95232806981588
+      },
+      {
+        "filename": "Normal_27.png",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          114.8764577715817,
+          98.51739308283732,
+          71.7883612017798
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -34.908564225429714
+      },
+      {
+        "filename": "Normal_29.png",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          90.26747779175179,
+          93.09191170193999,
+          141.8000887760851
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 50.12039402923921
+      },
+      {
+        "filename": "Normal_3.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          76.46523655493549,
+          76.71017132904419,
+          90.79169480681051
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 14.203990864820668
+      },
+      {
+        "filename": "Normal_4.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          117.63317222341944,
+          115.02464879064947,
+          126.44731090108672
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 10.118400394052273
+      },
+      {
+        "filename": "Normal_5.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          69.80948330852647,
+          71.7995407186902,
+          92.65354029342973
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 21.849028279821397
+      },
+      {
+        "filename": "Normal_6.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          91.21674497191385,
+          104.33787849594641,
+          134.0699708022706
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 36.29265906834047
+      },
+      {
+        "filename": "Normal_7.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          78.60727755833548,
+          88.57874510713044,
+          92.52239351600046
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 8.929382183267492
+      },
+      {
+        "filename": "Normal_8.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          82.47242710561882,
+          69.15630397759986,
+          62.121340129334115
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -13.693025412275219
+      },
+      {
+        "filename": "Normal_9.jpg",
+        "folder": "normal",
+        "mean_ink_rgb": [
+          139.44390625155566,
+          115.88903214886648,
+          96.31229402921176
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -31.354175170999312
+      },
+      {
+        "filename": "dysgraphia_1.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          144.24491040276413,
+          152.92647606788387,
+          157.64704786423223
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 9.06135462890822
+      },
+      {
+        "filename": "dysgraphia_10.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          123.91655096821337,
+          122.81972963098283,
+          121.20474972597735
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -2.1633905736207595
+      },
+      {
+        "filename": "dysgraphia_11.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          182.19405922877337,
+          165.9496436133727,
+          139.9482717485312
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -34.12357967254184
+      },
+      {
+        "filename": "dysgraphia_12.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          133.14905026376726,
+          133.14562041889374,
+          132.4112157668402
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.7361195744903171
+      },
+      {
+        "filename": "dysgraphia_13.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          123.13925094868833,
+          128.80498267612606,
+          131.55650882692626
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 5.584392014519068
+      },
+      {
+        "filename": "dysgraphia_14.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          106.46719236055849,
+          103.87882514649498,
+          105.1659552919048
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.007053461621936208
+      },
+      {
+        "filename": "dysgraphia_15.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          105.09211072377158,
+          102.47449784196547,
+          96.27122758964144
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -7.512076693227087
+      },
+      {
+        "filename": "dysgraphia_16.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          133.7790603810139,
+          130.8559896674201,
+          125.52930255085566
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -6.78822247336133
+      },
+      {
+        "filename": "dysgraphia_17.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          185.43612732832915,
+          182.2800250208507,
+          180.6295871559633
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -3.2284890186266466
+      },
+      {
+        "filename": "dysgraphia_18.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          177.5726732999835,
+          179.5726732999835,
+          178.5726732999835
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.0
+      },
+      {
+        "filename": "dysgraphia_19.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          84.32230752826969,
+          82.28055080568114,
+          79.82673344333307
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -3.4746957236423555
+      },
+      {
+        "filename": "dysgraphia_2.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          86.89161337096398,
+          88.28267004997281,
+          87.96276637062738
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.37562466015899076
+      },
+      {
+        "filename": "dysgraphia_20.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          201.9193926645874,
+          207.1337612726965,
+          209.1940475326999
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 4.667470564057936
+      },
+      {
+        "filename": "dysgraphia_21.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          103.97428538670103,
+          104.46557567125447,
+          98.92235587831105
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -5.297574650666704
+      },
+      {
+        "filename": "dysgraphia_22.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          173.29979888072754,
+          161.86780779993003,
+          154.78375306051066
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -12.800050279818123
+      },
+      {
+        "filename": "dysgraphia_23.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          188.7286800352578,
+          172.99614367562802,
+          149.57327016306743
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -31.289141692375495
+      },
+      {
+        "filename": "dysgraphia_24.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          130.71659197526012,
+          131.40802473989046,
+          122.73703383389679
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -8.325274523678502
+      },
+      {
+        "filename": "dysgraphia_25.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          160.17442906574394,
+          153.33121107266436,
+          149.18432525951556
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -7.568494809688588
+      },
+      {
+        "filename": "dysgraphia_26.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          158.20851312196444,
+          156.22435536656036,
+          150.31565672357368
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -6.9007775206887345
+      },
+      {
+        "filename": "dysgraphia_27.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          81.99610250209703,
+          78.69436649130786,
+          69.61740282716399
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -10.72783166953846
+      },
+      {
+        "filename": "dysgraphia_28.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          116.53371989434693,
+          116.72656799462357,
+          113.76304643420909
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -2.867097510276153
+      },
+      {
+        "filename": "dysgraphia_29.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          151.43535125367066,
+          150.2187335291017,
+          169.1480310217604
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 18.320988630374217
+      },
+      {
+        "filename": "dysgraphia_3.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          132.40661729486754,
+          126.13580929221473,
+          133.02293577981652
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 3.7517224862753835
+      },
+      {
+        "filename": "dysgraphia_30.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          155.90426959941595,
+          155.90426959941595,
+          155.90426959941595
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.0
+      },
+      {
+        "filename": "dysgraphia_4.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          67.00803234795913,
+          67.16503196546637,
+          67.08402546308945
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.0025066936233031356
+      },
+      {
+        "filename": "dysgraphia_5.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          157.0704601746839,
+          156.86188241428758,
+          156.92001415349088
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.046157140994836254
+      },
+      {
+        "filename": "dysgraphia_6.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          175.05774430281963,
+          173.87675881476576,
+          172.54146664459526
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -1.9257849141974361
+      },
+      {
+        "filename": "dysgraphia_7.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          95.17838473274806,
+          95.17838473274806,
+          95.17838473274806
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.0
+      },
+      {
+        "filename": "dysgraphia_8.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          149.84127952584328,
+          154.28196635579187,
+          168.32476248583632
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 16.26313954501873
+      },
+      {
+        "filename": "dysgraphia_9.png",
+        "folder": "potential_dysgraphia",
+        "mean_ink_rgb": [
+          150.40289277635975,
+          148.29554462636702,
+          150.6077113034095
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 1.2584926020461182
+      }
+    ],
+    "class_by_ink_color_balance": {
+      "normal": {
+        "black_or_gray": 3,
+        "blue": 13,
+        "other": 12
+      },
+      "potential_dysgraphia": {
+        "blue": 3,
+        "black_or_gray": 22,
+        "other": 5
+      }
+    },
+    "preprocessing_color_neutralization_verified": {
+      "Normal_1.jpg": true,
+      "Normal_10.jpg": true
+    },
+    "controlled_experiment": {
+      "note": "A=original color, B=explicit grayscale, C=grayscale+autocontrast. All run through the full production pipeline.",
+      "B_grayscale_vs_A_original_flip_rate": {
+        "flip_rate": 0.0,
+        "mean_abs_prob_delta": 0.0,
+        "median_abs_prob_delta": 0.0,
+        "max_abs_prob_delta": 0.0
+      },
+      "C_color_normalized_vs_A_original_flip_rate": {
+        "flip_rate": 0.0,
+        "mean_abs_prob_delta": 0.007362212985754013,
+        "median_abs_prob_delta": 0.0012187063694000244,
+        "max_abs_prob_delta": 0.1863132119178772
+      }
+    }
+  },
+  "individual_case_analysis": {
+    "highest_confidence_potential_dysgraphia_folder": {
+      "filename": "dysgraphia_26.png",
+      "folder": "potential_dysgraphia",
+      "predicted_class": "potential_dysgraphia",
+      "positive_class_probability": 0.9961353540420532,
+      "confidence": 0.9961353540420532,
+      "width": 714,
+      "height": 372,
+      "aspect_ratio": 1.9193548387096775,
+      "preprocessing_success": true
+    },
+    "highest_confidence_normal_folder": {
+      "filename": "Normal_3.jpg",
+      "folder": "normal",
+      "predicted_class": "low_potential_dysgraphia",
+      "positive_class_probability": 0.3107350170612335,
+      "confidence": 0.6892649531364441,
+      "width": 736,
+      "height": 992,
+      "aspect_ratio": 0.7419354838709677,
+      "preprocessing_success": true
+    },
+    "most_borderline": {
+      "filename": "Normal_11.jpg",
+      "folder": "normal",
+      "predicted_class": "low_potential_dysgraphia",
+      "positive_class_probability": 0.48607897758483887,
+      "confidence": 0.5139210224151611,
+      "width": 736,
+      "height": 1104,
+      "aspect_ratio": 0.6666666666666666,
+      "preprocessing_success": true
+    },
+    "flagged_non_handwriting_example": {
+      "filename": "Normal_1.jpg",
+      "folder": "normal",
+      "predicted_class": "potential_dysgraphia",
+      "positive_class_probability": 0.9316509962081909,
+      "confidence": 0.9316509962081909,
+      "width": 704,
+      "height": 832,
+      "aspect_ratio": 0.8461538461538461,
+      "preprocessing_success": true
+    }
+  }
+}

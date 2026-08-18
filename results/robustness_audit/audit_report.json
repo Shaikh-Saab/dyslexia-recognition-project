@@ -1,0 +1,1232 @@
+{
+  "test_set_size": 38,
+  "checkpoint_used": "models\\cnn\\handwriting_cnn_best.pt",
+  "polarity_audit": {
+    "full_pipeline_inverted_input": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8421052631578947,
+      "variant_accuracy": 0.8421052631578947,
+      "accuracy_delta": 0.0
+    },
+    "normalizer_bypassed_worst_case": {
+      "flip_rate": 0.13157894736842105,
+      "mean_abs_prob_delta": 0.13461948931217194,
+      "median_abs_prob_delta": 0.12251126021146774,
+      "max_abs_prob_delta": 0.3744996190071106,
+      "baseline_accuracy": 0.8421052631578947,
+      "variant_accuracy": 0.7631578947368421,
+      "accuracy_delta": -0.07894736842105254
+    }
+  },
+  "crop_letterbox_audit": {
+    "loose_framing_padding_30pct": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8421052631578947,
+      "variant_accuracy": 0.8421052631578947,
+      "accuracy_delta": 0.0
+    },
+    "fill_fraction_0.7": {
+      "flip_rate": 0.15789473684210525,
+      "mean_abs_prob_delta": 0.13189224898815155,
+      "median_abs_prob_delta": 0.10600949823856354,
+      "max_abs_prob_delta": 0.6494686603546143,
+      "baseline_accuracy": 0.8421052631578947,
+      "variant_accuracy": 0.6842105263157895,
+      "accuracy_delta": -0.1578947368421052
+    },
+    "fill_fraction_0.85": {
+      "flip_rate": 0.10526315789473684,
+      "mean_abs_prob_delta": 0.10713107883930206,
+      "median_abs_prob_delta": 0.08999034762382507,
+      "max_abs_prob_delta": 0.28349214792251587,
+      "baseline_accuracy": 0.8421052631578947,
+      "variant_accuracy": 0.7368421052631579,
+      "accuracy_delta": -0.10526315789473684
+    },
+    "fill_fraction_1.0": {
+      "flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0,
+      "median_abs_prob_delta": 0.0,
+      "max_abs_prob_delta": 0.0,
+      "baseline_accuracy": 0.8421052631578947,
+      "variant_accuracy": 0.8421052631578947,
+      "accuracy_delta": 0.0
+    },
+    "asymmetric_edge_trim_5pct": {
+      "flip_rate": 0.05263157894736842,
+      "mean_abs_prob_delta": 0.07262802869081497,
+      "median_abs_prob_delta": 0.041960328817367554,
+      "max_abs_prob_delta": 0.33900707960128784,
+      "baseline_accuracy": 0.8421052631578947,
+      "variant_accuracy": 0.7894736842105263,
+      "accuracy_delta": -0.05263157894736836
+    }
+  },
+  "class_confound_audit": {
+    "n_images": 249,
+    "roc_auc_single_feature": {
+      "width": 0.6579922027290449,
+      "height": 0.6420077972709551,
+      "aspect_ratio": 0.5382066276803119,
+      "file_size_bytes": 0.703183885640026,
+      "mean_brightness": 0.8114359974009095,
+      "contrast_std": 0.812280701754386
+    },
+    "per_class_stats": {
+      "width": {
+        "low_potential_dysgraphia": {
+          "mean": 1020.2222222222222,
+          "std": 274.21717985639606
+        },
+        "potential_dysgraphia": {
+          "mean": 1173.9122807017543,
+          "std": 168.20901583172972
+        }
+      },
+      "height": {
+        "low_potential_dysgraphia": {
+          "mean": 156.0222222222222,
+          "std": 69.09193731883002
+        },
+        "potential_dysgraphia": {
+          "mean": 195.1578947368421,
+          "std": 83.94584500625079
+        }
+      },
+      "aspect_ratio": {
+        "low_potential_dysgraphia": {
+          "mean": 7.148205924917239,
+          "std": 1.9738923114500444
+        },
+        "potential_dysgraphia": {
+          "mean": 6.915990563513672,
+          "std": 2.399733729595507
+        }
+      },
+      "file_size_bytes": {
+        "low_potential_dysgraphia": {
+          "mean": 47717.53333333333,
+          "std": 30906.711996132035
+        },
+        "potential_dysgraphia": {
+          "mean": 74262.90350877192,
+          "std": 42007.5051164042
+        }
+      },
+      "mean_brightness": {
+        "low_potential_dysgraphia": {
+          "mean": 19.8458514665306,
+          "std": 5.070314944475037
+        },
+        "potential_dysgraphia": {
+          "mean": 27.19314672907695,
+          "std": 6.534640648133758
+        }
+      },
+      "contrast_std": {
+        "low_potential_dysgraphia": {
+          "mean": 67.36357634075186,
+          "std": 7.601070703294328
+        },
+        "potential_dysgraphia": {
+          "mean": 77.64608703722256,
+          "std": 8.509496010804297
+        }
+      }
+    }
+  },
+  "leakage_audit": {
+    "n_images": 249,
+    "hash_bits": 64,
+    "hamming_distance_threshold_for_suspected_duplicate": 5,
+    "pairwise_distance_distribution_all_pairs": {
+      "min": 0,
+      "p1": 6.0,
+      "p5": 12.0,
+      "mean": 29.743619639849722
+    },
+    "closest_cross_split_pairs": [
+      {
+        "hamming_distance": 0,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (112).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 0,
+        "file_a": "LPD (122).jpg",
+        "file_b": "LPD (87).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 0,
+        "file_a": "LPD (131).jpg",
+        "file_b": "LPD (41).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 1,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (113).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 1,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (19).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 1,
+        "file_a": "LPD (42).jpg",
+        "file_b": "LPD (87).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (103).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (130).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (91).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (103).jpg",
+        "file_b": "LPD (118).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (103).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (110).jpg",
+        "file_b": "LPD (41).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (111).jpg",
+        "file_b": "LPD (33).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (130).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (91).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      }
+    ],
+    "suspected_cross_split_duplicates_count": 138,
+    "suspected_cross_split_duplicates": [
+      {
+        "hamming_distance": 0,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (112).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 0,
+        "file_a": "LPD (122).jpg",
+        "file_b": "LPD (87).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 0,
+        "file_a": "LPD (131).jpg",
+        "file_b": "LPD (41).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 1,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (113).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 1,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (19).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 1,
+        "file_a": "LPD (42).jpg",
+        "file_b": "LPD (87).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (103).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (130).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (91).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (103).jpg",
+        "file_b": "LPD (118).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (103).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (110).jpg",
+        "file_b": "LPD (41).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (111).jpg",
+        "file_b": "LPD (33).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (130).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (91).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "test",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (12).jpg",
+        "file_b": "LPD (42).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (132).jpg",
+        "file_b": "LPD (36).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (19).jpg",
+        "file_b": "LPD (7).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (30).jpg",
+        "file_b": "LPD (42).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (41).jpg",
+        "file_b": "LPD (68).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (46).jpg",
+        "file_b": "LPD (59).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (53).jpg",
+        "file_b": "PD (97).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (54).jpg",
+        "file_b": "LPD (87).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (55).jpg",
+        "file_b": "LPD (59).jpg",
+        "split_a": "val",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 2,
+        "file_a": "LPD (67).jpg",
+        "file_b": "LPD (91).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (19).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (38).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (64).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (103).jpg",
+        "file_b": "LPD (7).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (107).jpg",
+        "file_b": "LPD (132).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (11).jpg",
+        "file_b": "PD (89).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (118).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (55).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (59).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (114).jpg",
+        "file_b": "LPD (12).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (114).jpg",
+        "file_b": "LPD (30).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (38).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (7).jpg",
+        "split_a": "test",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (12).jpg",
+        "file_b": "LPD (122).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (12).jpg",
+        "file_b": "LPD (54).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (122).jpg",
+        "file_b": "LPD (30).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (79).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (132).jpg",
+        "file_b": "LPD (83).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (19).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (19).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (25).jpg",
+        "file_b": "LPD (73).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (38).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (39).jpg",
+        "file_b": "LPD (41).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (39).jpg",
+        "file_b": "LPD (80).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (45).jpg",
+        "file_b": "LPD (93).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (65).jpg",
+        "file_b": "PD (89).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (7).jpg",
+        "file_b": "LPD (91).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 3,
+        "file_a": "LPD (82).jpg",
+        "file_b": "LPD (85).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (109).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (115).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (118).jpg",
+        "split_a": "val",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (59).jpg",
+        "split_a": "val",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (103).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (11).jpg",
+        "file_b": "LPD (92).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (111).jpg",
+        "file_b": "LPD (48).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (111).jpg",
+        "file_b": "LPD (69).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (112).jpg",
+        "file_b": "LPD (118).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (112).jpg",
+        "file_b": "LPD (55).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (112).jpg",
+        "file_b": "LPD (59).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (112).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (112).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (79).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (114).jpg",
+        "file_b": "LPD (87).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (115).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (25).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (37).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "test",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (122).jpg",
+        "file_b": "LPD (125).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (125).jpg",
+        "file_b": "PD (15).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (55).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (59).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (82).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (131).jpg",
+        "file_b": "LPD (74).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (131).jpg",
+        "file_b": "LPD (80).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (132).jpg",
+        "file_b": "LPD (21).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (3).jpg",
+        "file_b": "LPD (69).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (37).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (38).jpg",
+        "file_b": "LPD (79).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (39).jpg",
+        "file_b": "LPD (87).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (41).jpg",
+        "file_b": "LPD (74).jpg",
+        "split_a": "test",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (41).jpg",
+        "file_b": "LPD (80).jpg",
+        "split_a": "test",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (45).jpg",
+        "file_b": "LPD (84).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (46).jpg",
+        "file_b": "LPD (55).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (46).jpg",
+        "file_b": "LPD (82).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (65).jpg",
+        "file_b": "LPD (92).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (68).jpg",
+        "file_b": "LPD (80).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (85).jpg",
+        "file_b": "PD (49).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (87).jpg",
+        "file_b": "PD (15).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "LPD (91).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 4,
+        "file_a": "PD (111).jpg",
+        "file_b": "PD (57).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (10).jpg",
+        "file_b": "LPD (85).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (10).jpg",
+        "file_b": "PD (88).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (100).jpg",
+        "file_b": "LPD (79).jpg",
+        "split_a": "val",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (101).jpg",
+        "file_b": "LPD (92).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (103).jpg",
+        "file_b": "LPD (79).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (106).jpg",
+        "file_b": "LPD (128).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (112).jpg",
+        "file_b": "LPD (7).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (112).jpg",
+        "file_b": "LPD (79).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (82).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (113).jpg",
+        "file_b": "LPD (88).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (118).jpg",
+        "file_b": "LPD (64).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (12).jpg",
+        "file_b": "LPD (39).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (125).jpg",
+        "file_b": "LPD (42).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (7).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (130).jpg",
+        "file_b": "LPD (73).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (18).jpg",
+        "file_b": "LPD (57).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (20).jpg",
+        "file_b": "LPD (83).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (25).jpg",
+        "file_b": "LPD (79).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (27).jpg",
+        "file_b": "LPD (6).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (30).jpg",
+        "file_b": "LPD (39).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (30).jpg",
+        "file_b": "LPD (54).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (32).jpg",
+        "file_b": "LPD (44).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (34).jpg",
+        "file_b": "LPD (85).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (34).jpg",
+        "file_b": "PD (88).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (36).jpg",
+        "file_b": "PD (111).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (38).jpg",
+        "file_b": "LPD (55).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (38).jpg",
+        "file_b": "LPD (59).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (38).jpg",
+        "file_b": "LPD (67).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (38).jpg",
+        "file_b": "LPD (82).jpg",
+        "split_a": "train",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (45).jpg",
+        "file_b": "PD (99).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (51).jpg",
+        "file_b": "PD (111).jpg",
+        "split_a": "val",
+        "split_b": "test"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (51).jpg",
+        "file_b": "PD (57).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (55).jpg",
+        "file_b": "LPD (64).jpg",
+        "split_a": "val",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (59).jpg",
+        "file_b": "LPD (64).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (59).jpg",
+        "file_b": "LPD (85).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (64).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "train",
+        "split_b": "val"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (79).jpg",
+        "file_b": "LPD (91).jpg",
+        "split_a": "test",
+        "split_b": "train"
+      },
+      {
+        "hamming_distance": 5,
+        "file_a": "LPD (79).jpg",
+        "file_b": "LPD (94).jpg",
+        "split_a": "test",
+        "split_b": "val"
+      }
+    ],
+    "filename_level_duplicate_check": "PASS -- no identical filename appears in more than one split (see DATASET.md / results/dataset_inspection/split_manifest.csv)"
+  }
+}

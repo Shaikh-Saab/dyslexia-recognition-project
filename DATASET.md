@@ -123,6 +123,19 @@ Validation, test, and live inference use the **same non-augmented transform**
 (`build_eval_transform`), so a served prediction is preprocessed identically
 to how the model was evaluated.
 
+## Leakage audit and leakage-controlled split
+
+A later perceptual-hash audit (`ml/analysis/robustness_audit.py`) found 138
+cross-split image pairs at Hamming distance ≤5, indicating the image-level
+split above may place near-identical handwriting samples in different splits
+despite passing the filename-level check. A group-aware, visually-verified
+leakage-controlled split was subsequently built
+(`ml/data_prep/split_dataset_leakage_free.py`) and a new baseline model
+retrained and evaluated on it. See
+`results/leakage_free_evaluation/LEAKAGE_AUDIT_AND_REBASELINE.md` for the full
+findings, method, and before/after comparison. The original split above and
+`handwriting_cnn_best.pt` remain unmodified for reproducibility.
+
 ## Candidate public datasets (for future/comparative work — not fetched)
 
 Documented in `data/README.md` for literature-review purposes; not used for

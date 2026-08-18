@@ -1,0 +1,662 @@
+{
+  "internal": {
+    "metrics": {
+      "accuracy": 0.8648648648648649,
+      "precision": 0.875,
+      "recall": 0.8235294117647058,
+      "f1_score": 0.8484848484848485,
+      "roc_auc": 0.9529411764705882,
+      "test_set_size": 37
+    },
+    "per_image": [
+      {
+        "filename": "LPD (10).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 1,
+        "positive_class_probability": 0.5686782598495483,
+        "confidence": 0.5686782598495483,
+        "correct": false
+      },
+      {
+        "filename": "LPD (105).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.18004722893238068,
+        "confidence": 0.8199527859687805,
+        "correct": true
+      },
+      {
+        "filename": "LPD (106).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.46863362193107605,
+        "confidence": 0.5313663482666016,
+        "correct": true
+      },
+      {
+        "filename": "LPD (116).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.25565364956855774,
+        "confidence": 0.7443463802337646,
+        "correct": true
+      },
+      {
+        "filename": "LPD (121).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4270162284374237,
+        "confidence": 0.5729837417602539,
+        "correct": true
+      },
+      {
+        "filename": "LPD (124).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.2757376730442047,
+        "confidence": 0.7242623567581177,
+        "correct": true
+      },
+      {
+        "filename": "LPD (125).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.13252705335617065,
+        "confidence": 0.8674729466438293,
+        "correct": true
+      },
+      {
+        "filename": "LPD (18).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.08283288776874542,
+        "confidence": 0.9171671271324158,
+        "correct": true
+      },
+      {
+        "filename": "LPD (3).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.23198087513446808,
+        "confidence": 0.7680191397666931,
+        "correct": true
+      },
+      {
+        "filename": "LPD (34).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.45427486300468445,
+        "confidence": 0.5457251071929932,
+        "correct": true
+      },
+      {
+        "filename": "LPD (37).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.38266080617904663,
+        "confidence": 0.6173391938209534,
+        "correct": true
+      },
+      {
+        "filename": "LPD (38).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4128994345664978,
+        "confidence": 0.5871005654335022,
+        "correct": true
+      },
+      {
+        "filename": "LPD (4).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.35983139276504517,
+        "confidence": 0.6401686072349548,
+        "correct": true
+      },
+      {
+        "filename": "LPD (49).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 1,
+        "positive_class_probability": 0.6194183826446533,
+        "confidence": 0.6194183826446533,
+        "correct": false
+      },
+      {
+        "filename": "LPD (5).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.13472512364387512,
+        "confidence": 0.8652749061584473,
+        "correct": true
+      },
+      {
+        "filename": "LPD (50).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.32585564255714417,
+        "confidence": 0.6741443872451782,
+        "correct": true
+      },
+      {
+        "filename": "LPD (57).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.14361906051635742,
+        "confidence": 0.8563809394836426,
+        "correct": true
+      },
+      {
+        "filename": "LPD (61).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4564253091812134,
+        "confidence": 0.5435746908187866,
+        "correct": true
+      },
+      {
+        "filename": "LPD (63).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.13290731608867645,
+        "confidence": 0.8670926690101624,
+        "correct": true
+      },
+      {
+        "filename": "LPD (77).jpg",
+        "ground_truth_label": 0,
+        "predicted_label": 0,
+        "positive_class_probability": 0.3011075556278229,
+        "confidence": 0.6988924741744995,
+        "correct": true
+      },
+      {
+        "filename": "PD (1).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7493472099304199,
+        "confidence": 0.7493472099304199,
+        "correct": true
+      },
+      {
+        "filename": "PD (109).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.599675178527832,
+        "confidence": 0.599675178527832,
+        "correct": true
+      },
+      {
+        "filename": "PD (110).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7596750855445862,
+        "confidence": 0.7596750855445862,
+        "correct": true
+      },
+      {
+        "filename": "PD (19).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.6094931364059448,
+        "confidence": 0.6094931364059448,
+        "correct": true
+      },
+      {
+        "filename": "PD (20).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7134186625480652,
+        "confidence": 0.7134186625480652,
+        "correct": true
+      },
+      {
+        "filename": "PD (24).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.5409243106842041,
+        "confidence": 0.5409243106842041,
+        "correct": true
+      },
+      {
+        "filename": "PD (25).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4037599265575409,
+        "confidence": 0.5962400436401367,
+        "correct": false
+      },
+      {
+        "filename": "PD (26).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 0,
+        "positive_class_probability": 0.4676434397697449,
+        "confidence": 0.5323565602302551,
+        "correct": false
+      },
+      {
+        "filename": "PD (3).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.9798056483268738,
+        "confidence": 0.9798056483268738,
+        "correct": true
+      },
+      {
+        "filename": "PD (52).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.6861918568611145,
+        "confidence": 0.6861918568611145,
+        "correct": true
+      },
+      {
+        "filename": "PD (53).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.8127948045730591,
+        "confidence": 0.8127948045730591,
+        "correct": true
+      },
+      {
+        "filename": "PD (62).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 0,
+        "positive_class_probability": 0.47545674443244934,
+        "confidence": 0.524543285369873,
+        "correct": false
+      },
+      {
+        "filename": "PD (70).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.711459219455719,
+        "confidence": 0.711459219455719,
+        "correct": true
+      },
+      {
+        "filename": "PD (79).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.7833954095840454,
+        "confidence": 0.7833954095840454,
+        "correct": true
+      },
+      {
+        "filename": "PD (80).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.8373593091964722,
+        "confidence": 0.8373593091964722,
+        "correct": true
+      },
+      {
+        "filename": "PD (81).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.972085177898407,
+        "confidence": 0.972085177898407,
+        "correct": true
+      },
+      {
+        "filename": "PD (96).jpg",
+        "ground_truth_label": 1,
+        "predicted_label": 1,
+        "positive_class_probability": 0.9507752060890198,
+        "confidence": 0.9507752060890198,
+        "correct": true
+      }
+    ]
+  },
+  "external": {
+    "per_image": [
+      {
+        "filename": "Normal_1.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9316509962081909
+      },
+      {
+        "filename": "Normal_10.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.6574293375015259
+      },
+      {
+        "filename": "Normal_11.jpg",
+        "folder": "normal",
+        "predicted_label": 0,
+        "positive_class_probability": 0.48607897758483887
+      },
+      {
+        "filename": "Normal_12.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9181466102600098
+      },
+      {
+        "filename": "Normal_13.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8640845417976379
+      },
+      {
+        "filename": "Normal_14.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.5536201596260071
+      },
+      {
+        "filename": "Normal_15.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8247413039207458
+      },
+      {
+        "filename": "Normal_16.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8199350833892822
+      },
+      {
+        "filename": "Normal_17.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8517159223556519
+      },
+      {
+        "filename": "Normal_18.jpeg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.7975357174873352
+      },
+      {
+        "filename": "Normal_19.jpeg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.74952632188797
+      },
+      {
+        "filename": "Normal_2.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9037062525749207
+      },
+      {
+        "filename": "Normal_20.jpg",
+        "folder": "normal",
+        "predicted_label": 0,
+        "positive_class_probability": 0.44123178720474243
+      },
+      {
+        "filename": "Normal_21.png",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9516488909721375
+      },
+      {
+        "filename": "Normal_22.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.6714478135108948
+      },
+      {
+        "filename": "Normal_23.jpg",
+        "folder": "normal",
+        "predicted_label": 0,
+        "positive_class_probability": 0.39988067746162415
+      },
+      {
+        "filename": "Normal_24.png",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.928844690322876
+      },
+      {
+        "filename": "Normal_25.png",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8044642210006714
+      },
+      {
+        "filename": "Normal_26.png",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.6124212145805359
+      },
+      {
+        "filename": "Normal_27.png",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8325487375259399
+      },
+      {
+        "filename": "Normal_29.png",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.7315934300422668
+      },
+      {
+        "filename": "Normal_3.jpg",
+        "folder": "normal",
+        "predicted_label": 0,
+        "positive_class_probability": 0.3107350170612335
+      },
+      {
+        "filename": "Normal_4.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.923256516456604
+      },
+      {
+        "filename": "Normal_5.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8825069665908813
+      },
+      {
+        "filename": "Normal_6.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.7593978047370911
+      },
+      {
+        "filename": "Normal_7.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.5320055484771729
+      },
+      {
+        "filename": "Normal_8.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.6897647380828857
+      },
+      {
+        "filename": "Normal_9.jpg",
+        "folder": "normal",
+        "predicted_label": 1,
+        "positive_class_probability": 0.5399858355522156
+      },
+      {
+        "filename": "dysgraphia_1.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9748224020004272
+      },
+      {
+        "filename": "dysgraphia_10.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9696207642555237
+      },
+      {
+        "filename": "dysgraphia_11.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8335956335067749
+      },
+      {
+        "filename": "dysgraphia_12.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.7922645807266235
+      },
+      {
+        "filename": "dysgraphia_13.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9303784966468811
+      },
+      {
+        "filename": "dysgraphia_14.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9510664939880371
+      },
+      {
+        "filename": "dysgraphia_15.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.7017781138420105
+      },
+      {
+        "filename": "dysgraphia_16.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.6743971109390259
+      },
+      {
+        "filename": "dysgraphia_17.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9156530499458313
+      },
+      {
+        "filename": "dysgraphia_18.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9833551049232483
+      },
+      {
+        "filename": "dysgraphia_19.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.6688422560691833
+      },
+      {
+        "filename": "dysgraphia_2.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8869510293006897
+      },
+      {
+        "filename": "dysgraphia_20.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9803677797317505
+      },
+      {
+        "filename": "dysgraphia_21.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9790274500846863
+      },
+      {
+        "filename": "dysgraphia_22.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9214780330657959
+      },
+      {
+        "filename": "dysgraphia_23.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9658058285713196
+      },
+      {
+        "filename": "dysgraphia_24.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9705829620361328
+      },
+      {
+        "filename": "dysgraphia_25.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9924760460853577
+      },
+      {
+        "filename": "dysgraphia_26.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9961353540420532
+      },
+      {
+        "filename": "dysgraphia_27.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.7065373659133911
+      },
+      {
+        "filename": "dysgraphia_28.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9285397529602051
+      },
+      {
+        "filename": "dysgraphia_29.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.7070003151893616
+      },
+      {
+        "filename": "dysgraphia_3.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8526449203491211
+      },
+      {
+        "filename": "dysgraphia_30.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9681241512298584
+      },
+      {
+        "filename": "dysgraphia_4.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9924161434173584
+      },
+      {
+        "filename": "dysgraphia_5.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.6527494788169861
+      },
+      {
+        "filename": "dysgraphia_6.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8237079381942749
+      },
+      {
+        "filename": "dysgraphia_7.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.9492413401603699
+      },
+      {
+        "filename": "dysgraphia_8.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8040892481803894
+      },
+      {
+        "filename": "dysgraphia_9.png",
+        "folder": "potential_dysgraphia",
+        "predicted_label": 1,
+        "positive_class_probability": 0.8043609261512756
+      }
+    ]
+  }
+}

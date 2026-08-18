@@ -14,6 +14,7 @@ Outputs:
     results/training/training_config.json
 """
 
+import argparse
 import json
 import random
 import sys
@@ -102,8 +103,8 @@ def _run_epoch(model, loader, criterion, optimizer=None) -> tuple[float, float]:
     return total_loss / total, correct / total
 
 
-def train() -> None:
-    dataset_cfg = load_dataset_config()["handwriting"]
+def train(dataset_key: str = "handwriting") -> None:
+    dataset_cfg = load_dataset_config()[dataset_key]
     model_cfg = load_model_config()["cnn"]
     train_cfg = model_cfg["training"]
 
@@ -132,9 +133,9 @@ def train() -> None:
 
     checkpoint_dir = _REPO_ROOT / "models" / "cnn"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
-    checkpoint_path = checkpoint_dir / "handwriting_cnn_best.pt"
+    checkpoint_path = checkpoint_dir / dataset_cfg.get("checkpoint_filename", "handwriting_cnn_best.pt")
 
-    results_dir = _REPO_ROOT / "results" / "training"
+    results_dir = _resolve(dataset_cfg.get("training_results_dir", "../results/training"))
     results_dir.mkdir(parents=True, exist_ok=True)
 
     history = []
@@ -202,4 +203,7 @@ def train() -> None:
 
 
 if __name__ == "__main__":
-    train()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset-key", default="handwriting", help="Top-level key in configs/dataset_config.yaml")
+    args = parser.parse_args()
+    train(dataset_key=args.dataset_key)

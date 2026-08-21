@@ -1,0 +1,191 @@
+{
+  "framing_reminder": "Leakage-controlled for Gemini (never touched by any Gemini decision), NOT an independent out-of-distribution generalization test -- same dataset family/visual style as the CNN's own training data. Results speak to sensitivity on this dataset's visual style, not realistic-photo robustness.",
+  "labels_are_dataset_provided_labels_not_independently_clinically_verified": true,
+  "cnn_baseline_on_this_split": {
+    "n": 37,
+    "confusion_matrix": [
+      [
+        18,
+        2
+      ],
+      [
+        3,
+        14
+      ]
+    ],
+    "accuracy": {
+      "point_estimate": 0.8648648648648649,
+      "n": 37,
+      "ci_95_low": 0.7122522026894278,
+      "ci_95_high": 0.954628007658006,
+      "ci_method": "Clopper-Pearson exact binomial"
+    },
+    "recall_sensitivity": {
+      "point_estimate": 0.8235294117647058,
+      "n": 17,
+      "ci_95_low": 0.5656821271557161,
+      "ci_95_high": 0.962014931929374,
+      "ci_method": "Clopper-Pearson exact binomial"
+    },
+    "specificity": {
+      "point_estimate": 0.9,
+      "n": 20,
+      "ci_95_low": 0.6830172859809177,
+      "ci_95_high": 0.9876514728297052,
+      "ci_method": "Clopper-Pearson exact binomial"
+    }
+  },
+  "per_prompt_gemini_metrics": {
+    "A_baseline": {
+      "prompt_variant": "A_baseline",
+      "n_total": 37,
+      "n_classified": 36,
+      "n_insufficient_evidence": 0,
+      "n_provider_errors": 1,
+      "confusion_matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          3,
+          13
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "low_potential_dysgraphia(0)",
+        "potential_dysgraphia(1)"
+      ],
+      "accuracy": {
+        "point_estimate": 0.9166666666666666,
+        "n": 36,
+        "ci_95_low": 0.7753102394430269,
+        "ci_95_high": 0.9824735040760655,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "recall_sensitivity": {
+        "point_estimate": 0.8125,
+        "n": 16,
+        "ci_95_low": 0.5435434537683882,
+        "ci_95_high": 0.9595262660940541,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "specificity": {
+        "point_estimate": 1.0,
+        "n": 20,
+        "ci_95_low": 0.8315665290169147,
+        "ci_95_high": 1.0,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "false_positive_rate": {
+        "point_estimate": 0.0,
+        "n": 20,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.1684334709830853,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "false_negative_rate": {
+        "point_estimate": 0.1875,
+        "n": 16,
+        "ci_95_low": 0.04047373390594588,
+        "ci_95_high": 0.45645654623161164,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "precision": {
+        "point_estimate": 1.0,
+        "n": 13,
+        "ci_95_low": 0.7529473619995292,
+        "ci_95_high": 1.0,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "f1_point_estimate": 0.896551724137931,
+      "f1_ci_note": "F1 is a ratio of correlated counts; no binomial CI is reported for it (bootstrap CI would be needed for a rigorous interval, not computed here).",
+      "paired_cnn_vs_gemini": {
+        "n_paired": 36,
+        "both_correct": 29,
+        "both_incorrect": 1,
+        "gemini_only_correct": 4,
+        "cnn_only_correct": 2,
+        "mcnemar_exact_p_value": 0.6875,
+        "interpretation": "p < 0.05 indicates the two models' error patterns differ significantly (exact binomial test on discordant pairs)."
+      }
+    },
+    "B_structured": {
+      "prompt_variant": "B_structured",
+      "n_total": 37,
+      "n_classified": 36,
+      "n_insufficient_evidence": 0,
+      "n_provider_errors": 1,
+      "confusion_matrix": [
+        [
+          19,
+          1
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "low_potential_dysgraphia(0)",
+        "potential_dysgraphia(1)"
+      ],
+      "accuracy": {
+        "point_estimate": 0.8333333333333334,
+        "n": 36,
+        "ci_95_low": 0.6718840679570821,
+        "ci_95_high": 0.9362798663916143,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "recall_sensitivity": {
+        "point_estimate": 0.6875,
+        "n": 16,
+        "ci_95_low": 0.4133793635486413,
+        "ci_95_high": 0.8898300452828826,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "specificity": {
+        "point_estimate": 0.95,
+        "n": 20,
+        "ci_95_low": 0.7512672372279723,
+        "ci_95_high": 0.9987349105020502,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "false_positive_rate": {
+        "point_estimate": 0.05,
+        "n": 20,
+        "ci_95_low": 0.0012650894979498051,
+        "ci_95_high": 0.2487327627720277,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "false_negative_rate": {
+        "point_estimate": 0.3125,
+        "n": 16,
+        "ci_95_low": 0.11016995471711746,
+        "ci_95_high": 0.5866206364513586,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "precision": {
+        "point_estimate": 0.9166666666666666,
+        "n": 12,
+        "ci_95_low": 0.6152038348490559,
+        "ci_95_high": 0.9978924067681397,
+        "ci_method": "Clopper-Pearson exact binomial"
+      },
+      "f1_point_estimate": 0.7857142857142857,
+      "f1_ci_note": "F1 is a ratio of correlated counts; no binomial CI is reported for it (bootstrap CI would be needed for a rigorous interval, not computed here).",
+      "paired_cnn_vs_gemini": {
+        "n_paired": 36,
+        "both_correct": 27,
+        "both_incorrect": 2,
+        "gemini_only_correct": 3,
+        "cnn_only_correct": 4,
+        "mcnemar_exact_p_value": 1.0,
+        "interpretation": "p < 0.05 indicates the two models' error patterns differ significantly (exact binomial test on discordant pairs)."
+      }
+    }
+  },
+  "n_error_rows": 11,
+  "consistency_run": true,
+  "unified_vision_provider_unchanged": "cnn"
+}

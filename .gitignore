@@ -23,6 +23,10 @@ data/raw/**
 !data/raw/**/
 !data/raw/**/.gitkeep
 data/processed/**
+data/processed_phase6_b/**
+data/processed_phase6_c/**
+data/processed_phase6_d/**
+data/processed_phase6_d_aug/**
 !data/processed/**/
 !data/processed/**/.gitkeep
 models/**/*.pt

@@ -19,3 +19,4 @@ python-dotenv
 pyyaml
 pytest
 httpx
+google-genai

@@ -56,3 +56,20 @@ content_scale_experiments:
   external_eval_path: "../data/external_eval/white_background_black_ink"
   internal_dataset_key: "handwriting_leakage_free"
   seed: 42
+
+# Phase 6 (ml/data_prep/build_phase6_external_split.py,
+# ml/data_prep/build_phase6_training_sets.py,
+# ml/analysis/phase6_external_evaluation.py) -- experimental only, never
+# read by production code. Controlled domain-adaptation/retraining using
+# the external evaluation images, producing new phase6_* checkpoints
+# separate from the frozen leakage-controlled baseline.
+phase6_domain_adaptation:
+  external_dev_ratio: 0.70
+  split_seed: 42
+  line_band_threshold_fraction: 0.15
+  line_group_lines_per_region: [2, 3, 4]
+  offline_augmentation_copies_per_image: 2
+  offline_augmentation_max_rotation_deg: 5
+  offline_augmentation_max_translate_frac: 0.03
+  offline_augmentation_seed: 42
+  threshold_diagnostic_values: [0.3, 0.4, 0.5, 0.6, 0.7]

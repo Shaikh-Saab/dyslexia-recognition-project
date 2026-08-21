@@ -1,0 +1,63 @@
+{
+  "dataset": "phase8_followup",
+  "n_dataset_images_included": 6,
+  "frozen_prompt_choice": {
+    "criterion_used": "PRE-REGISTERED CRITERION (lowest FNR) WAS INAPPLICABLE: the follow-up dataset contains zero potential_dysgraphia examples (see README.md), so false-negative rate is undefined (0/0) for every prompt. Falling back, explicitly and documented here rather than silently: lowest false-positive rate on the ablation set, tie-broken by fewest insufficient_evidence outcomes.",
+    "ranked_prompts_best_to_worst": [
+      "B_structured",
+      "C_structured_quality_aware",
+      "A_baseline"
+    ],
+    "frozen_winner": "B_structured",
+    "per_prompt_metrics_that_drove_the_decision": {
+      "A_baseline": {
+        "prompt_variant": "A_baseline",
+        "n": 6,
+        "n_classified": 3,
+        "n_insufficient_evidence": 3,
+        "n_provider_errors": 0,
+        "n_positive_class_examples": 0,
+        "n_negative_class_examples": 3,
+        "accuracy": 0.3333333333333333,
+        "false_positive_rate": 0.6666666666666666,
+        "recall": null,
+        "false_negative_rate": null,
+        "note": "No positive-class (potential_dysgraphia) examples in this dataset -- recall/FNR/precision are undefined (0/0), not computed."
+      },
+      "B_structured": {
+        "prompt_variant": "B_structured",
+        "n": 6,
+        "n_classified": 5,
+        "n_insufficient_evidence": 1,
+        "n_provider_errors": 0,
+        "n_positive_class_examples": 0,
+        "n_negative_class_examples": 5,
+        "accuracy": 0.8,
+        "false_positive_rate": 0.2,
+        "recall": null,
+        "false_negative_rate": null,
+        "note": "No positive-class (potential_dysgraphia) examples in this dataset -- recall/FNR/precision are undefined (0/0), not computed."
+      },
+      "C_structured_quality_aware": {
+        "prompt_variant": "C_structured_quality_aware",
+        "n": 6,
+        "n_classified": 5,
+        "n_insufficient_evidence": 1,
+        "n_provider_errors": 0,
+        "n_positive_class_examples": 0,
+        "n_negative_class_examples": 5,
+        "accuracy": 0.8,
+        "false_positive_rate": 0.2,
+        "recall": null,
+        "false_negative_rate": null,
+        "note": "No positive-class (potential_dysgraphia) examples in this dataset -- recall/FNR/precision are undefined (0/0), not computed."
+      }
+    },
+    "decided_at_utc": "2026-08-20T03:29:33.502609+00:00"
+  },
+  "n_ablation_predictions": 18,
+  "consistency_run": true,
+  "cnn_comparison_run": true,
+  "n_error_rows": 9,
+  "sections_not_yet_run": []
+}

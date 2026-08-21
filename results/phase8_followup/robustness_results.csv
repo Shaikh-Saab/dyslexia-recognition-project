@@ -1,0 +1,16 @@
+prompt_variant,condition,n,positive_prediction_rate_percent
+A_baseline,blur,0,insufficient sample
+A_baseline,clear,1,insufficient sample
+A_baseline,clutter,0,insufficient sample
+A_baseline,photograph_difficult,0,insufficient sample
+A_baseline,rotation,2,insufficient sample
+B_structured,blur,1,insufficient sample
+B_structured,clear,1,insufficient sample
+B_structured,clutter,0,insufficient sample
+B_structured,photograph_difficult,1,insufficient sample
+B_structured,rotation,2,insufficient sample
+C_structured_quality_aware,blur,1,insufficient sample
+C_structured_quality_aware,clear,1,insufficient sample
+C_structured_quality_aware,clutter,0,insufficient sample
+C_structured_quality_aware,photograph_difficult,1,insufficient sample
+C_structured_quality_aware,rotation,2,insufficient sample

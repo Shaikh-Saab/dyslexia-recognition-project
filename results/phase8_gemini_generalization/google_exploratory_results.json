@@ -1,0 +1,61 @@
+{
+  "memorization_caveat": "Gemini is a pretrained, internet-scale multimodal model. It is possible it has encountered this exact image, or visually similar publicly-indexed images, during training. A web-sourced image is therefore NOT an independent test of generalization -- this result is exploratory only, not part of the primary evaluation, and must not be read as evidence of clinical accuracy.",
+  "results": [
+    {
+      "filename": "commons_diagnosed_dysgraphia.jpg",
+      "claimed_label": "potential_dysgraphia",
+      "source_url": "https://commons.wikimedia.org/w/index.php?curid=196025757",
+      "curation_note": "Minimally curated: first plausible search hit for a dysgraphia-labeled image not already in the primary set; not filtered for quality/diversity beyond confirming it is genuinely a legible handwriting photo.",
+      "provider": "gemini",
+      "model_name": "gemini-3.5-flash",
+      "risk_level": "high",
+      "risk_score": 0.82,
+      "confidence": "moderate",
+      "observations": [
+        "Significant variation in letter size and shape throughout the text.",
+        "Inconsistent baseline alignment, with words frequently drifting above or below the printed lines.",
+        "Irregular spacing between words, with some words crowded together and others widely separated.",
+        "Deterioration of handwriting legibility and organization from the top of the page to the bottom.",
+        "Frequent overwriting, heavy cross-outs, and scribbled corrections.",
+        "Inconsistent letter formation, where some letters are reduced to simplified strokes or wavy lines, particularly in the lower half of the page.",
+        "Crowding of text in the bottom-right section, with words overlapping or squeezed into small spaces."
+      ],
+      "image_quality": {
+        "adequate": true,
+        "issues": []
+      },
+      "latency_seconds": 124.36380789999748,
+      "retries": 1,
+      "error": null,
+      "memorization_caveat": "Gemini is a pretrained, internet-scale multimodal model. It is possible it has encountered this exact image, or visually similar publicly-indexed images, during training. A web-sourced image is therefore NOT an independent test of generalization -- this result is exploratory only, not part of the primary evaluation, and must not be read as evidence of clinical accuracy."
+    },
+    {
+      "filename": "flickr_handwriting_plain.jpg",
+      "claimed_label": "normal",
+      "source_url": "https://www.flickr.com/photos/seishin17",
+      "curation_note": "Minimally curated: first plausible search hit for a generic handwriting sample; not filtered for quality/diversity beyond confirming it is genuinely a legible handwriting photo.",
+      "provider": "gemini",
+      "model_name": "gemini-3.5-flash",
+      "risk_level": "low",
+      "risk_score": 0.15,
+      "confidence": "high",
+      "observations": [
+        "Highly legible handwriting with a consistent hybrid style of print and cursive.",
+        "Generally uniform letter size and spacing between words.",
+        "Maintains a relatively straight baseline despite writing on unruled paper.",
+        "Minor instances of overwriting or self-correction, such as in the words 'Chris'' and 'behavior'.",
+        "Clear letter formations with distinct ascenders and descenders."
+      ],
+      "image_quality": {
+        "adequate": true,
+        "issues": [
+          "The image is rotated 90 degrees counter-clockwise."
+        ]
+      },
+      "latency_seconds": 32.91793709999911,
+      "retries": 0,
+      "error": null,
+      "memorization_caveat": "Gemini is a pretrained, internet-scale multimodal model. It is possible it has encountered this exact image, or visually similar publicly-indexed images, during training. A web-sourced image is therefore NOT an independent test of generalization -- this result is exploratory only, not part of the primary evaluation, and must not be read as evidence of clinical accuracy."
+    }
+  ]
+}

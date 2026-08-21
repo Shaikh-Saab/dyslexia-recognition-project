@@ -1,0 +1,267 @@
+{
+  "n_total": 37,
+  "n_potential_dysgraphia": 17,
+  "n_low_potential_dysgraphia": 20,
+  "all_byte_identical_to_raw": true,
+  "mappings": [
+    {
+      "filename": "LPD (10).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (10).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (10).jpg",
+      "sha256": "8798e98b2343704782a641ec2b33665da5ae030d6ab3e41261f48e2a210c5fad"
+    },
+    {
+      "filename": "LPD (105).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (105).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (105).jpg",
+      "sha256": "ca8fbe074ea913c850bd94abf2716f4b09a7c241075540b196b9d6536e8087fa"
+    },
+    {
+      "filename": "LPD (106).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (106).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (106).jpg",
+      "sha256": "4ec5e914577e83b3b2a4acc6328519cbef0993ca5c41a7d189004900e5cda2e2"
+    },
+    {
+      "filename": "LPD (116).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (116).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (116).jpg",
+      "sha256": "6b45763cf7531d0b38d16f9e1ba5573506ae10379b6ba37af3ee4eff1d7533a0"
+    },
+    {
+      "filename": "LPD (121).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (121).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (121).jpg",
+      "sha256": "39149cbdc5f65bce33bcf6f46182ce99a0abb36efa3f993d4620ec902898b323"
+    },
+    {
+      "filename": "LPD (124).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (124).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (124).jpg",
+      "sha256": "0c04f29a1632e03571c175924a41de291a5f6f05fb912a5e73ab292b0f235e69"
+    },
+    {
+      "filename": "LPD (125).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (125).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (125).jpg",
+      "sha256": "eb59b122a7f92d1641054b70c692c4b4e8006f1792abe548915b825eb0e770fb"
+    },
+    {
+      "filename": "LPD (18).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (18).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (18).jpg",
+      "sha256": "4350f571a931541448fc7d6d2d8ebc260b4b2b2f2d4c604a680e42f670b67cfb"
+    },
+    {
+      "filename": "LPD (3).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (3).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (3).jpg",
+      "sha256": "a9a78ecaf5a421bce729ff036fa51a57026fff9207dd322ff4a692014680d745"
+    },
+    {
+      "filename": "LPD (34).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (34).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (34).jpg",
+      "sha256": "bec483b79dd678b506116b3e34d771fcffdeb7a663698d7b63cd7a299ec67b4e"
+    },
+    {
+      "filename": "LPD (37).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (37).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (37).jpg",
+      "sha256": "d0c77d3fee90d934874cd9cf527e0b85882fa5a57e0be79c8276153a166f467a"
+    },
+    {
+      "filename": "LPD (38).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (38).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (38).jpg",
+      "sha256": "4ff99fbc97fde853038a72d7ca97875d4839c7458c230520039c9bbb83b7b687"
+    },
+    {
+      "filename": "LPD (4).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (4).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (4).jpg",
+      "sha256": "6906fd9d42e9ce2cfcaf318c3fd954b216c4e2b5edf8fc49224aa3b4f787b31e"
+    },
+    {
+      "filename": "LPD (49).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (49).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (49).jpg",
+      "sha256": "008bb6b514b31fc8393cec4b268a6282c5dd5364a57d5d3548d65f7bd9578f0c"
+    },
+    {
+      "filename": "LPD (5).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (5).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (5).jpg",
+      "sha256": "03b42b573ab2e7716d01f429a4e7290d8865a3b29f6f331272411eb09c792969"
+    },
+    {
+      "filename": "LPD (50).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (50).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (50).jpg",
+      "sha256": "8b064d7109c506caff526714c746b9109b2640bb98bbcf3531613867a5cf5fbf"
+    },
+    {
+      "filename": "LPD (57).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (57).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (57).jpg",
+      "sha256": "bf7bd7a48554414d23d8e71d269f089e1589ee2d7823304a7654368438caf35c"
+    },
+    {
+      "filename": "LPD (61).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (61).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (61).jpg",
+      "sha256": "571843551879316fa53eb7fd2b7d53e849ba9f7af4ba04a519d8fdf679b8698d"
+    },
+    {
+      "filename": "LPD (63).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (63).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (63).jpg",
+      "sha256": "e7ae5738e5aa9822174f14de4a1aa769411c47dd660841a26eb37472e564cd76"
+    },
+    {
+      "filename": "LPD (77).jpg",
+      "class_name": "low_potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\low_potential_dysgraphia\\LPD (77).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Low Potential Dysgraphia\\LPD (77).jpg",
+      "sha256": "77ff51cc11c1cbe319eb6513fa416f582c8b012014e30fe9c7aac060d8655547"
+    },
+    {
+      "filename": "PD (1).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (1).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (1).jpg",
+      "sha256": "0fad1e9f19a96db70762f0b9291aa5433e493cea10becd1620afc35cc3c18492"
+    },
+    {
+      "filename": "PD (109).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (109).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (109).jpg",
+      "sha256": "40eb9232ae79512745ce12cecf6bf8f7e77d2b6ed22f5a734e0ce6fe9f673c3d"
+    },
+    {
+      "filename": "PD (110).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (110).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (110).jpg",
+      "sha256": "73fc16440cd64a7b1b6ecdc0c3cccf0c056616f0ddb9ddba5f9c838755d3ff4f"
+    },
+    {
+      "filename": "PD (19).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (19).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (19).jpg",
+      "sha256": "192e2a3366269d0126674263ba44c85ab236f1d0c2df4f45bb877140d143d87c"
+    },
+    {
+      "filename": "PD (20).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (20).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (20).jpg",
+      "sha256": "d67912679c3887f346e3575969210da7e4da49c907aa243ceafa11fd30e327bd"
+    },
+    {
+      "filename": "PD (24).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (24).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (24).jpg",
+      "sha256": "1ff3eaddf3496c53c5f280ab69634983e44a750eb5943311335db744eaee3524"
+    },
+    {
+      "filename": "PD (25).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (25).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (25).jpg",
+      "sha256": "053e2932ac672e38249825f8286066b5532745e1a563ed631383be26052ba29d"
+    },
+    {
+      "filename": "PD (26).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (26).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (26).jpg",
+      "sha256": "cd1de9aef9313f848073b0436eb18a1975fa8242e9c0702d9532a9b076b8d966"
+    },
+    {
+      "filename": "PD (3).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (3).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (3).jpg",
+      "sha256": "a9d1027940413fa0fefb5189bb0a87afa6cc94f222bed34e365f3524241c284d"
+    },
+    {
+      "filename": "PD (52).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (52).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (52).jpg",
+      "sha256": "57143473105267de6959245c80dfdd5c0d1cb15ada5626f003b6e0141db4c196"
+    },
+    {
+      "filename": "PD (53).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (53).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (53).jpg",
+      "sha256": "ff57a5963545f2b686f3e139076288addf0f044f7e766259fd1fea7dd62d9467"
+    },
+    {
+      "filename": "PD (62).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (62).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (62).jpg",
+      "sha256": "a90001e28ec59a9bbb3f1163b30fc14ae7b3fdce28d0045424b54d2fdc60f4c0"
+    },
+    {
+      "filename": "PD (70).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (70).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (70).jpg",
+      "sha256": "883f9045ea0636d8d3b014d8504c923ba9d26299c66a533f9378aa371bf8a1ff"
+    },
+    {
+      "filename": "PD (79).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (79).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (79).jpg",
+      "sha256": "0a18ee668b8bf50593e9c52fb2644eaa413f0e564cf8d88066569826f238f311"
+    },
+    {
+      "filename": "PD (80).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (80).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (80).jpg",
+      "sha256": "fbb17023e638c4b8e6f3d92833f5714c6d93f2d0c6996a4e1f98d7459bb9a3fe"
+    },
+    {
+      "filename": "PD (81).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (81).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (81).jpg",
+      "sha256": "cf08582739227f57c3bbb85053c2fab0b900c87e93dd0083e7c743b78f3b06ef"
+    },
+    {
+      "filename": "PD (96).jpg",
+      "class_name": "potential_dysgraphia",
+      "processed_test_path": "data\\processed_leakage_free\\test\\potential_dysgraphia\\PD (96).jpg",
+      "raw_path": "data\\raw\\Dataset_Dysgraphia_Handwriting\\Potential Dysgraphia\\PD (96).jpg",
+      "sha256": "2e4675b6f8879550d0e0f39cfc4b2a829bfaf0121c02aa5080525f5234fcd77c"
+    }
+  ]
+}

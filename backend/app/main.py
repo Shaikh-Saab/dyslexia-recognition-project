@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import routes_combined, routes_handwriting, routes_health, routes_text
+from app.api import routes_combined, routes_handwriting, routes_health, routes_text, routes_vision, routes_vision_unified
 from app.config import get_settings
 from app.core.exceptions import AssessmentError
 from app.logging_config import configure_logging
@@ -85,6 +85,8 @@ def create_app() -> FastAPI:
     app.include_router(routes_handwriting.router)
     app.include_router(routes_text.router)
     app.include_router(routes_combined.router)
+    app.include_router(routes_vision.router)
+    app.include_router(routes_vision_unified.router)
 
     return app
 

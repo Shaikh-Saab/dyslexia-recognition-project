@@ -1,0 +1,205 @@
+{
+  "model": "A_baseline",
+  "checkpoint": "models/cnn/handwriting_cnn_leakage_free_best.pt",
+  "internal_test_metrics": {
+    "dataset": "Potential Dysgraphia Handwriting Dataset",
+    "task": "Potential dysgraphia vs low potential dysgraphia (binary, research classification -- not a medical diagnosis)",
+    "test_set_size": 37,
+    "class_names_index_order": [
+      "low_potential_dysgraphia",
+      "potential_dysgraphia"
+    ],
+    "accuracy": 0.8648648648648649,
+    "precision": 0.875,
+    "recall": 0.8235294117647058,
+    "f1_score": 0.8484848484848485,
+    "roc_auc": 0.9529411764705882,
+    "confusion_matrix": [
+      [
+        18,
+        2
+      ],
+      [
+        3,
+        14
+      ]
+    ],
+    "classification_report": "                          precision    recall  f1-score   support\n\nlow_potential_dysgraphia       0.86      0.90      0.88        20\n    potential_dysgraphia       0.88      0.82      0.85        17\n\n                accuracy                           0.86        37\n               macro avg       0.87      0.86      0.86        37\n            weighted avg       0.87      0.86      0.86        37\n",
+    "checkpoint_used": "models\\cnn\\handwriting_cnn_leakage_free_best.pt"
+  },
+  "external_held_out": {
+    "note": "External held-out results are descriptive group statistics based on provisional, unvalidated folder labels -- NOT clinical accuracy.",
+    "checkpoint_used": "models\\cnn\\handwriting_cnn_leakage_free_best.pt",
+    "held_out_n": 17,
+    "held_out_normal_folder": {
+      "n": 8,
+      "percentage_predicted_potential_dysgraphia": 100.0,
+      "mean_positive_class_probability": 0.7247694283723831,
+      "median_positive_class_probability": 0.7196455299854279,
+      "mean_confidence": 0.7247694283723831,
+      "median_confidence": 0.7196455299854279,
+      "confidence_histogram": {
+        "high_ge_0.80": 3,
+        "moderate_0.60_to_0.80": 3,
+        "borderline_below_0.60": 2
+      }
+    },
+    "held_out_potential_dysgraphia_folder": {
+      "n": 9,
+      "percentage_predicted_potential_dysgraphia": 100.0,
+      "mean_positive_class_probability": 0.8300051225556268,
+      "median_positive_class_probability": 0.8526449203491211,
+      "mean_confidence": 0.8300051225556268,
+      "median_confidence": 0.8526449203491211,
+      "confidence_histogram": {
+        "high_ge_0.80": 6,
+        "moderate_0.60_to_0.80": 3,
+        "borderline_below_0.60": 0
+      }
+    },
+    "held_out_per_image": [
+      {
+        "filename": "dysgraphia_28.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.9285397529602051,
+        "confidence": 0.9285397529602051
+      },
+      {
+        "filename": "Normal_19.jpeg",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.74952632188797,
+        "confidence": 0.74952632188797
+      },
+      {
+        "filename": "dysgraphia_24.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.9705829620361328,
+        "confidence": 0.9705829620361328
+      },
+      {
+        "filename": "Normal_8.jpg",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.6897647380828857,
+        "confidence": 0.6897647380828857
+      },
+      {
+        "filename": "Normal_9.jpg",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.5399858355522156,
+        "confidence": 0.5399858355522156
+      },
+      {
+        "filename": "dysgraphia_5.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.6527494788169861,
+        "confidence": 0.6527494788169861
+      },
+      {
+        "filename": "dysgraphia_19.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.6688422560691833,
+        "confidence": 0.6688422560691833
+      },
+      {
+        "filename": "dysgraphia_21.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.9790274500846863,
+        "confidence": 0.9790274500846863
+      },
+      {
+        "filename": "dysgraphia_3.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.8526449203491211,
+        "confidence": 0.8526449203491211
+      },
+      {
+        "filename": "Normal_21.png",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.9516488909721375,
+        "confidence": 0.9516488909721375
+      },
+      {
+        "filename": "dysgraphia_6.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.8237079381942749,
+        "confidence": 0.8237079381942749
+      },
+      {
+        "filename": "dysgraphia_2.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.8869510293006897,
+        "confidence": 0.8869510293006897
+      },
+      {
+        "filename": "Normal_14.jpg",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.5536201596260071,
+        "confidence": 0.5536201596260071
+      },
+      {
+        "filename": "Normal_17.jpg",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.8517159223556519,
+        "confidence": 0.8517159223556519
+      },
+      {
+        "filename": "Normal_25.png",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.8044642210006714,
+        "confidence": 0.8044642210006714
+      },
+      {
+        "filename": "dysgraphia_29.png",
+        "folder": "potential_dysgraphia",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.7070003151893616,
+        "confidence": 0.7070003151893616
+      },
+      {
+        "filename": "Normal_10.jpg",
+        "folder": "normal",
+        "predicted_class": "potential_dysgraphia",
+        "positive_class_probability": 0.6574293375015259,
+        "confidence": 0.6574293375015259
+      }
+    ],
+    "dev_threshold_diagnostic_percent_predicted_positive_by_threshold": {
+      "0.3": {
+        "normal": 100.0,
+        "potential_dysgraphia": 100.0
+      },
+      "0.4": {
+        "normal": 90.0,
+        "potential_dysgraphia": 100.0
+      },
+      "0.5": {
+        "normal": 80.0,
+        "potential_dysgraphia": 100.0
+      },
+      "0.6": {
+        "normal": 75.0,
+        "potential_dysgraphia": 100.0
+      },
+      "0.7": {
+        "normal": 65.0,
+        "potential_dysgraphia": 95.23809523809523
+      }
+    }
+  },
+  "note": "External held-out results are descriptive group statistics based on provisional folder labels, not validated accuracy."
+}

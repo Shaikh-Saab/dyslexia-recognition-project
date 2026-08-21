@@ -28,6 +28,31 @@ class Settings(BaseSettings):
     dataset_config_path: str = "../configs/dataset_config.yaml"
     model_config_path: str = "../configs/model_config.yaml"
 
+    # Phase 7: experimental LLM vision pathway. All default to a safe/disabled
+    # state -- Settings() must never fail to construct just because no vision
+    # provider is configured (get_vision_provider() is what raises, not this).
+    vision_provider: str = "gemini"
+    gemini_api_key: str = ""
+    vision_model: str = "gemini-3.5-flash"
+    vision_temperature: float = 0.2
+    vision_request_timeout_seconds: int = 45
+
+    # Provider-agnostic setting for POST /assess/vision. Deliberately a
+    # DIFFERENT setting from vision_provider above (which backs the
+    # Phase 7 /assess/handwriting-llm endpoint only) -- reusing that name
+    # here would let setting it to "cnn" silently change /assess/handwriting-llm's
+    # behavior too. Defaults to "gemini" (frozen Prompt B): the CNN was shown,
+    # across three independent realistic-photo evaluations
+    # (results/phase6_domain_adaptation/, results/phase8_gemini_generalization/,
+    # results/deployment_domain_evaluation/), to collapse into a near-constant-
+    # positive classifier on real phone photos, while Gemini/Prompt B did not.
+    # This is deployment-domain evidence only, not clinical validation -- see
+    # results/deployment_domain_evaluation/DEPLOYMENT_CHANGE_REPORT.md. The CNN
+    # remains fully trained and available as the documented baseline/fallback
+    # via unified_vision_provider=cnn; /assess/handwriting (the separate,
+    # hardwired-CNN production endpoint) is entirely unaffected either way.
+    unified_vision_provider: str = "gemini"
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

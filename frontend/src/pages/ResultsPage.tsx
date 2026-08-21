@@ -4,13 +4,22 @@ import { ConfidenceMeter } from "../components/results/ConfidenceMeter";
 import { ExplanationPanel } from "../components/results/ExplanationPanel";
 import { IndicatorList } from "../components/results/IndicatorList";
 import { RiskLevelBadge } from "../components/results/RiskLevelBadge";
+import { VisionResultPanel } from "../components/results/VisionResultPanel";
 import { useAssessmentContext } from "../context/AssessmentContext";
+import type { AssessmentResult, LLMVisionAssessment } from "../types/assessment";
 
 const MODEL_STATUS_LABELS: Record<string, string> = {
   untrained_backbone: "Untrained model (architecture demo only — not yet trained on real data)",
   pretrained_heuristic: "Pretrained embeddings + heuristic rules (not fine-tuned)",
   fine_tuned: "Fine-tuned on labeled data",
 };
+
+// Only LLMVisionAssessment (the /assess/vision response, used for image-only
+// submissions) carries a `provider` field -- CombinedAssessmentResponse never
+// does. Cheap, reliable runtime discriminant between the two result shapes.
+function isVisionResult(result: AssessmentResult): result is LLMVisionAssessment {
+  return "provider" in result;
+}
 
 export function ResultsPage() {
   const navigate = useNavigate();
@@ -31,6 +40,22 @@ export function ResultsPage() {
     reset();
     navigate("/");
   };
+
+  if (isVisionResult(result)) {
+    return (
+      <div className="mx-auto flex max-w-2xl flex-1 flex-col gap-6 px-6 py-12">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Assessment Result</h1>
+        </div>
+
+        <VisionResultPanel result={result} />
+
+        <Button variant="secondary" className="self-start" onClick={handleStartOver}>
+          Start a new assessment
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto flex max-w-2xl flex-1 flex-col gap-6 px-6 py-12">

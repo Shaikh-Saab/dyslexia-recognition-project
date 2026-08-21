@@ -1,0 +1,2332 @@
+[
+  {
+    "filename": "LPD (10).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "moderate",
+    "observations": [
+      "Highly consistent alignment with the provided baseline.",
+      "Clear and distinct spacing between words.",
+      "Consistent letter size and proportion, particularly for ascenders and descenders.",
+      "Legible, standard print letter formations with minimal irregularity.",
+      "No visible signs of crowding, overwriting, or corrections."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is highly binarized (pure black and white), which removes natural stroke texture and pressure variations."
+      ]
+    },
+    "limitations": [
+      "The sample consists of only a single short sentence, which limits the ability to assess consistency over longer passages.",
+      "A digital baseline is present, which may artificially assist alignment compared to writing on unruled paper.",
+      "Binarization obscures natural pen pressure, stroke dynamics, and fine shading."
+    ],
+    "timestamp_utc": "2026-08-20T04:16:00.417889+00:00",
+    "latency_seconds": 9.513864300010027,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (10).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is highly legible and easily readable.",
+      "Word spacing is clear and consistent across the sentence.",
+      "Letters generally align well with the provided baseline, though minor vertical drift is present in some characters like the 'u' in 'Baju'.",
+      "There is some inconsistency in lowercase letter sizing, particularly among vowels.",
+      "Some letters exhibit slightly angular or disjointed formations, such as the uppercase 'B' and the letter 'o' in 'oleh'.",
+      "Ascenders are tall and prominent, showing minor variations in height and slant."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is heavily preprocessed/binarized (white strokes on a black background), which removes natural stroke characteristics.",
+        "The sample is extremely short, consisting of only a single sentence."
+      ]
+    },
+    "limitations": [
+      "The extremely limited sample size (six words) prevents assessment of stamina, fatigue, or long-term consistency.",
+      "Binarization obscures critical dynamic features such as pen pressure, stroke velocity, and pen-up/pen-down transitions.",
+      "The artificial baseline guide likely constrains and stabilizes the writing, masking potential difficulties with free-form spatial alignment."
+    ],
+    "timestamp_utc": "2026-08-20T04:16:08.727779+00:00",
+    "latency_seconds": 8.304524399994989,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (105).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Consistent alignment with pre-drawn baseline guides across all three lines.",
+      "Generally uniform letter sizing with appropriate proportions between uppercase and lowercase letters.",
+      "Clear and legible print-style letter formation with distinct strokes.",
+      "Adequate and relatively consistent spacing between words, though minor variations exist within words.",
+      "Proper execution of descenders (e.g., 'y', 'g', 'p') and ascenders (e.g., 'b', 'k', 't', 'h') relative to the baseline."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is a high-contrast inverted binary representation (white text on black background), which obscures fine stroke pressure and shading details."
+      ]
+    },
+    "limitations": [
+      "Static image analysis cannot evaluate dynamic writing features such as pen pressure, writing speed, grip, or physical fatigue.",
+      "The presence of pre-drawn lines provides external structure, which may mask difficulties with spatial organization that occur on unlined paper.",
+      "The sample is relatively short, limiting the ability to assess consistency over longer writing tasks."
+    ],
+    "timestamp_utc": "2026-08-20T04:16:19.547619+00:00",
+    "latency_seconds": 10.815133500000229,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (105).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.2,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with clear letter formations.",
+      "Strong adherence to the provided baseline guides with stable horizontal alignment.",
+      "Slightly wide and occasionally uneven spacing between words, such as the gap between 'waktu' and 'lapang'.",
+      "Inconsistent capitalization, specifically the capital 'S' in 'Saya' in the middle of the third line.",
+      "Consistent letter sizing and well-controlled descenders on letters like 'y', 'g', and 'p'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color profile (white text on black background)",
+        "Binarization/thresholding artifacts causing slight pixelation along stroke edges"
+      ]
+    },
+    "limitations": [
+      "The presence of prominent lined guides provides strong external structure, which may mask underlying baseline alignment difficulties.",
+      "High-contrast thresholding obscures fine details of pen pressure, stroke velocity, and shading.",
+      "The sample is relatively short (three lines), limiting the ability to assess fatigue or degradation over longer writing tasks."
+    ],
+    "timestamp_utc": "2026-08-20T04:16:27.608989+00:00",
+    "latency_seconds": 8.057449200001429,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (106).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting aligned to a visible baseline.",
+      "Consistent word spacing and clear letter separation throughout the sentence.",
+      "Letter sizes are relatively uniform with standard ascender and descender heights.",
+      "Slight stroke shakiness or deliberate drawing of letters, which is typical of developing writers."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background), but strokes remain highly legible."
+      ]
+    },
+    "limitations": [
+      "Assessment is based on a single short sentence, which may not represent spontaneous or longer-form writing.",
+      "The presence of a pre-drawn baseline provides structural support that may mask alignment difficulties present in unruled writing.",
+      "This is a preliminary screening tool and not a clinical diagnostic assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:16:34.668170+00:00",
+    "latency_seconds": 7.055144799989648,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (106).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "moderate",
+    "observations": [
+      "Highly legible print handwriting with well-formed, recognizable letters.",
+      "Excellent alignment to the horizontal baseline.",
+      "Consistent letter sizing, with uniform x-height and appropriate proportions for ascenders and descenders.",
+      "Clear and consistent spacing between words.",
+      "Steady line stability across the single-line sample."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted/binarized image format (white strokes on a black background).",
+        "Very limited sample size consisting of only a single short sentence."
+      ]
+    },
+    "limitations": [
+      "The extremely short sample size limits the evaluation of fatigue or consistency over longer writing tasks.",
+      "The high-contrast binarized image format obscures fine-grained stroke details, such as pen pressure variations and subtle tremors.",
+      "This assessment is strictly preliminary and non-diagnostic."
+    ],
+    "timestamp_utc": "2026-08-20T04:16:41.817409+00:00",
+    "latency_seconds": 7.144836099992972,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (116).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is written in a clear print script and is highly legible.",
+      "Letters generally adhere well to the provided baseline guides, demonstrating consistent vertical alignment.",
+      "Word spacing is mostly consistent, although the space after the period in 'sangkar.Sangkar' is omitted.",
+      "Letter sizes and heights of ascenders and descenders (such as in 'b', 'd', 'g', and 'p') are relatively uniform and well-proportioned.",
+      "Stroke formation appears controlled and deliberate, with clear and recognizable letter shapes."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "High-contrast inverted color scheme (white text on black background), though the text remains fully legible."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a short, two-line sample of guided writing, which may not reflect free-form or longer-form writing endurance.",
+      "This is a preliminary screening tool and not a clinical diagnostic assessment.",
+      "Normal developmental variations in handwriting can mimic potential indicators of learning difficulties."
+    ],
+    "timestamp_utc": "2026-08-20T04:17:32.361981+00:00",
+    "latency_seconds": 50.539912200008985,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (116).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent spacing between words, including a complete lack of spacing after the punctuation mark in 'sangkar.Sangkar'.",
+      "Variable letter size and height consistency, visible in the varying sizes of lowercase letters like 'a', 'u', and 'g'.",
+      "Slightly irregular or shaky stroke execution, particularly on vertical ascenders and descenders.",
+      "Generally maintained baseline alignment guided by the printed lines, with minor vertical jitter."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color profile (white text on black background) which may obscure original ink characteristics.",
+        "Binarization noise along the edges of the handwriting strokes."
+      ]
+    },
+    "limitations": [
+      "The handwriting sample is very brief, consisting of only two short sentences.",
+      "The thresholded/inverted image format prevents analysis of pen pressure, stroke velocity, or paper texture.",
+      "This is a preliminary screening observation and does not constitute a clinical or diagnostic evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:17:39.236544+00:00",
+    "latency_seconds": 6.870327199998428,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (121).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "Writing is aligned along a pre-drawn horizontal baseline with reasonable consistency.",
+      "Clear and distinct spacing is maintained between words.",
+      "Slightly wide and uneven spacing between individual letters within words (e.g., 'i-t-u', 'b-a-r-u').",
+      "Minor gaps in letter formations where strokes should meet, such as the loops of 'b', 'd', and 'o'.",
+      "Some stroke shakiness or irregularity visible in curved letters like 'e' and 'a'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Binarized/inverted image format which may obscure fine stroke pressure details.",
+        "Very limited sample size consisting of only a single short sentence."
+      ]
+    },
+    "limitations": [
+      "The extremely short sample size (six words) severely limits the ability to assess writing stamina, consistency over time, or page organization.",
+      "High-contrast binarization prevents analysis of pen pressure variations.",
+      "The observed characteristics are common variations in normal handwriting development and do not constitute a diagnostic assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:17:47.031112+00:00",
+    "latency_seconds": 7.790419000011752,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (121).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is highly legible and written in clear print script.",
+      "Letter formations are standard and easily recognizable.",
+      "Word and letter spacing are generally consistent and appropriate.",
+      "The writing maintains a stable alignment along the provided baseline guide."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image appears to be a high-contrast binary thresholded image, which pixelates stroke edges.",
+        "The sample is limited to a single short sentence."
+      ]
+    },
+    "limitations": [
+      "The extremely short sample size (one sentence) limits the ability to assess consistency over longer writing tasks.",
+      "The presence of a pre-drawn baseline guide may mask natural alignment difficulties.",
+      "Binarization of the image obscures fine motor details such as pen pressure and stroke velocity."
+    ],
+    "timestamp_utc": "2026-08-20T04:17:53.974596+00:00",
+    "latency_seconds": 6.939094500005012,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (124).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with consistent letter sizes and shapes.",
+      "Clear word spacing, although the gap between 'baru' and 'dibeli' is slightly wider than other word gaps.",
+      "Excellent alignment relative to the provided baseline guide.",
+      "Ascenders (b, d, l, h) and descenders (j) are well-proportioned and clearly distinguished.",
+      "Slight stroke shakiness is visible, which may be exaggerated by the high-contrast binary image format."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "High-contrast binarization (white text on black background) limits the visibility of fine stroke pressure and pen-up transitions."
+      ]
+    },
+    "limitations": [
+      "The sample is extremely short (a single sentence), which limits the assessment of stamina and long-term consistency.",
+      "The presence of a pre-drawn baseline guide simplifies alignment, potentially masking natural baseline drift.",
+      "Binarized image format removes grayscale details, preventing analysis of pressure variations."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:02.887255+00:00",
+    "latency_seconds": 8.907608800000162,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (124).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with consistent letter sizes and shapes.",
+      "Excellent alignment to the visible baseline across the entire sentence.",
+      "Slightly wide spacing between the third and fourth words, but overall word spacing remains functional.",
+      "Clear letter formations with only minor irregularities, such as the open loop in the letter 'a' in 'baru'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image appears to be preprocessed with high-contrast binary inversion (white text on a black background)."
+      ]
+    },
+    "limitations": [
+      "The sample consists of only a single short sentence, which limits the assessment of writing stamina and long-term consistency.",
+      "The binary thresholding of the image obscures fine details of stroke pressure and pen-up/pen-down transitions."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:08.826176+00:00",
+    "latency_seconds": 5.934214000008069,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (125).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print script written on horizontal guidelines.",
+      "Consistent and adequate spacing between words and individual letters.",
+      "Generally uniform letter sizing with only minor variations in height.",
+      "Good baseline alignment with most letters resting directly on the guidelines.",
+      "Clear letter formation with no significant crowding, overwriting, or corrections."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color profile (white text on black background), though legibility remains high."
+      ]
+    },
+    "limitations": [
+      "Analysis is based on a static image and cannot evaluate dynamic features such as pen pressure, writing speed, or grip.",
+      "The sample size is relatively short (two lines of text), limiting the assessment of consistency over longer writing tasks.",
+      "Normal developmental and individual variations can produce minor irregularities without indicating any underlying learning difficulty."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:17.786220+00:00",
+    "latency_seconds": 8.955168100001174,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (125).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with clear, well-formed letters.",
+      "Consistent word spacing and letter spacing throughout the sample.",
+      "Strong adherence to the baseline guides, with only minor vertical drift on a few characters.",
+      "Consistent letter sizing for both uppercase and lowercase letters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image appears to be color-inverted (white text on a black background), but this does not negatively impact the visibility of the handwriting strokes."
+      ]
+    },
+    "limitations": [
+      "The sample is relatively short, consisting of only two lines of text.",
+      "The high-contrast inverted presentation limits the ability to analyze subtle pen pressure variations.",
+      "This is a preliminary screening observation and does not constitute a clinical or diagnostic evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:25.849341+00:00",
+    "latency_seconds": 8.057873900004779,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (18).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is highly legible and written in a print style on ruled lines.",
+      "Letter sizes are generally consistent, with clear distinction between uppercase and lowercase letters.",
+      "Word and letter spacing are uniform and appropriate, with no signs of crowding.",
+      "The writing adheres well to the horizontal baselines provided by the ruled lines.",
+      "Letter formations (such as 'a', 's', 'b', and 'd') are consistent and recognizable throughout the text.",
+      "Strokes appear smooth and fluent, with no visible signs of tremor, hesitation, or heavy overwriting."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The assessment is based on a single, short written sample in a controlled, ruled format.",
+      "Inverted binary image styling (white text on black background) may obscure subtle pen-pressure variations.",
+      "This is a preliminary screening tool and cannot replace a comprehensive clinical or educational evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:34.261111+00:00",
+    "latency_seconds": 8.406812000001082,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (18).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with clear letter formation.",
+      "Consistent spacing between words and individual letters.",
+      "Strong alignment to the baseline with minimal deviation.",
+      "Consistent letter sizing and proportion maintained throughout the three lines.",
+      "Clear distinction between ascenders (e.g., 'b', 'l', 'd') and descenders (e.g., 'g', 'p', 'y')."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background), though this does not impact legibility."
+      ]
+    },
+    "limitations": [
+      "The writing is performed on lined paper, which provides external structural support and may mask baseline alignment difficulties that could appear on unlined paper.",
+      "The assessment is based on a single, short static sample and cannot evaluate writing speed, pencil grip, posture, or physical fatigue."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:39.972306+00:00",
+    "latency_seconds": 5.705595599996741,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (3).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Consistent letter size and shape maintained throughout the three lines of text.",
+      "Excellent alignment with the pre-printed baseline guides.",
+      "Generous and highly consistent spacing between words.",
+      "Clear and legible letter formation with standard stroke patterns.",
+      "No evidence of crowding, erratic corrections, or unusual overwriting."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background)",
+        "Slight pixelation/aliasing along stroke edges due to binary thresholding"
+      ]
+    },
+    "limitations": [
+      "The static image prevents assessment of dynamic writing features such as pen pressure, grip, and writing speed.",
+      "The sample is relatively brief, consisting of only three lines of text.",
+      "This screening tool is non-diagnostic; normal handwriting variation can overlap with potential risk indicators."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:48.751996+00:00",
+    "latency_seconds": 8.77497040000162,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (3).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "high",
+    "observations": [
+      "The handwriting demonstrates high overall legibility with clear letter forms.",
+      "Letter formation is highly consistent across all three lines of text.",
+      "Alignment to the printed baselines is well-maintained, with only minor deviations.",
+      "Spacing between words is relatively wide but remains consistent throughout the sample.",
+      "Ascenders and descenders are generally well-proportioned and correctly positioned relative to the baseline."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white strokes on a black background).",
+        "High-contrast thresholding has introduced minor pixelation along the edges of the strokes."
+      ]
+    },
+    "limitations": [
+      "The analysis is performed on a static image, which prevents the evaluation of dynamic features such as pen pressure, writing speed, and stroke sequence.",
+      "The presence of pre-drawn lines provides external spatial guidance, which may mask difficulties in maintaining alignment on unlined paper.",
+      "This assessment is strictly preliminary and does not constitute a clinical or diagnostic evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:18:55.936469+00:00",
+    "latency_seconds": 7.1783139999897685,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (34).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "moderate",
+    "observations": [
+      "Highly legible handwriting with clear, well-defined letter formations.",
+      "Consistent letter sizing and spacing between words.",
+      "Excellent alignment with the provided baseline guide.",
+      "Consistent shapes for repeated characters such as 'a' and 'u'.",
+      "No visible signs of crowding, erratic stroke patterns, or overwriting."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Extremely short text sample consisting of a single sentence.",
+        "High-contrast binary thresholding limits the visibility of fine stroke pressure variations."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a very brief single-line sample, which is insufficient to evaluate long-term writing fatigue or consistency across multiple paragraphs.",
+      "The digital thresholding of the image obscures pressure dynamics and fine pen-up/pen-down transitions.",
+      "Normal handwriting variations in healthy individuals can overlap significantly with characteristics analyzed for learning difficulties."
+    ],
+    "timestamp_utc": "2026-08-20T04:19:04.147454+00:00",
+    "latency_seconds": 8.20579349999025,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (34).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.1,
+    "confidence": "high",
+    "observations": [
+      "Highly consistent letter formation and sizing.",
+      "Excellent alignment to the pre-drawn baseline.",
+      "Uniform and appropriate spacing between words.",
+      "Clear differentiation of ascenders (e.g., 'b', 'd', 'l', 'h') and descenders (e.g., 'j').",
+      "High overall legibility with steady line control."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is inverted/binarized (white ink on a black background), which is non-standard but does not impede legibility."
+      ]
+    },
+    "limitations": [
+      "The sample consists of only a single short sentence, which limits the ability to assess fatigue or consistency over a longer writing task.",
+      "Binarization of the image removes grayscale details, making it impossible to analyze stroke pressure or fine pen-tip dynamics."
+    ],
+    "timestamp_utc": "2026-08-20T04:19:10.130954+00:00",
+    "latency_seconds": 5.977889700006926,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (37).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.2,
+    "confidence": "moderate",
+    "observations": [
+      "Clear and distinct spacing between words.",
+      "Generally legible print script with recognizable letter shapes.",
+      "Writing is aligned along a straight horizontal baseline, with only minor floating of some characters.",
+      "Ascenders on letters like 'b' and 'd' are relatively tall but consistent.",
+      "No visible signs of crowding, heavy overwriting, or significant letter formation errors."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background)",
+        "Very limited sample size consisting of only a single short sentence"
+      ]
+    },
+    "limitations": [
+      "The extremely short text sample limits the ability to evaluate consistency across multiple lines or longer writing tasks.",
+      "Binarized/inverted image processing obscures fine details of stroke pressure and pen-up/pen-down transitions.",
+      "Normal variations in handwriting, writing speed, or developmental stage can produce similar characteristics without indicating any underlying learning difficulty.",
+      "This assessment is strictly preliminary and non-diagnostic."
+    ],
+    "timestamp_utc": "2026-08-20T04:19:17.899676+00:00",
+    "latency_seconds": 7.763082700010273,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (37).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is highly legible and generally well-aligned to the provided baseline.",
+      "Word spacing is clear and consistent across the sentence.",
+      "Some minor stroke shakiness or jitter is visible, particularly in the curves of letters like 'B', 'a', and 'e'.",
+      "There are slight variations in the height and size of lowercase letters (e.g., comparing 'a', 'u', and 'e').",
+      "Ascenders and descenders are mostly well-formed, though with minor variations in slant."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted high-contrast color scheme (white text on black background)",
+        "Binarization artifacts causing pixelated or jagged stroke edges",
+        "Limited sample size consisting of only a single short sentence"
+      ]
+    },
+    "limitations": [
+      "The extremely short sample size limits the ability to assess consistency over longer writing tasks.",
+      "The thresholded/binarized image quality obscures natural pen pressure variations and fine motor control details.",
+      "This analysis is purely observational and does not constitute a clinical or diagnostic evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:19:25.224632+00:00",
+    "latency_seconds": 7.320015400007833,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (38).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.2,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is well-aligned to the provided horizontal baseline.",
+      "Letter formation is highly legible and consistent throughout the sentence.",
+      "Word spacing is distinct and generally uniform.",
+      "Minor variations in letter size and stroke smoothness are present, such as a slightly shaky descender on the letter 'g'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image contains only a single line of text, limiting the sample size.",
+        "High-contrast binarization (white text on black background) may obscure fine stroke dynamics and pen pressure."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a very short, single-line sample, which prevents evaluation of multi-line organization, margin drift, or writing fatigue.",
+      "Normal handwriting variation in healthy individuals can produce similar minor irregularities.",
+      "This screening is preliminary and non-diagnostic."
+    ],
+    "timestamp_utc": "2026-08-20T04:19:38.416153+00:00",
+    "latency_seconds": 13.185161999994307,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (38).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is highly legible and written in a print style.",
+      "Letter formation is generally consistent, with minor irregularities in curves (e.g., 'g', 's').",
+      "Word spacing is well-maintained and consistent throughout the sentence.",
+      "Alignment to the drawn baseline is stable, with appropriate descender placement.",
+      "Letter sizes are mostly uniform with minor height variations."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white ink on black background) likely due to image preprocessing."
+      ]
+    },
+    "limitations": [
+      "Assessment is limited to a single short sentence, which prevents evaluation of long-term writing fatigue or spatial organization across multiple lines.",
+      "The binary/inverted nature of the image limits the ability to analyze pen pressure or fine stroke dynamics."
+    ],
+    "timestamp_utc": "2026-08-20T04:19:55.021403+00:00",
+    "latency_seconds": 16.59995470001013,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (4).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is highly legible and follows the printed baseline consistently.",
+      "Word spacing is uniform and provides clear separation between words.",
+      "Letter sizes are generally consistent, with appropriate ascenders and descenders.",
+      "The letter formation is clear and standard, with only minor variations such as a slightly detached hook on the letter 'j'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is a high-contrast binary (black and white) crop, which limits the visibility of fine stroke pressure variations."
+      ]
+    },
+    "limitations": [
+      "The sample is extremely short (a single sentence), which limits the assessment of stamina and long-term consistency.",
+      "Binary thresholding of the image obscures pressure, shading, and fine pen-up/pen-down transitions.",
+      "This is a preliminary screening and not a clinical diagnostic assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:03.042637+00:00",
+    "latency_seconds": 8.016302399992128,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (4).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is highly legible with clear letter formations.",
+      "Word spacing is distinct and consistent throughout the sentence.",
+      "Letter sizes are generally uniform, with appropriate heights for ascenders and descenders.",
+      "The writing mostly adheres to the baseline, with only minor vertical deviations in a few characters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image has been heavily preprocessed/binarized (white text on a black background).",
+        "The sample is extremely short, consisting of only a single line of text."
+      ]
+    },
+    "limitations": [
+      "A single-line sample is insufficient to evaluate writing stamina, fatigue, or consistency over longer passages.",
+      "Binarization removes grayscale information, making it impossible to analyze pen pressure or subtle stroke dynamics."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:08.867225+00:00",
+    "latency_seconds": 5.818670499997097,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (49).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is highly legible with clear letter formations.",
+      "Word spacing is consistent and appropriate throughout the sentence.",
+      "Letter sizes are relatively uniform, maintaining consistent heights for lowercase letters.",
+      "Ascenders (e.g., in 'b', 'd', 'l', 'h') and descenders (e.g., in 'j') are well-proportioned and distinct.",
+      "The text follows a straight horizontal alignment, closely tracking the baseline.",
+      "There is minor stroke shakiness or jitter visible in some curves, such as in the capital 'B' and the letter 'a'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The sample is extremely short, consisting of only a single six-word sentence, which limits the ability to assess consistency over longer writing tasks.",
+      "No multi-line organization, paragraph layout, or margin maintenance can be evaluated.",
+      "Static image analysis cannot capture dynamic features such as writing speed, pen pressure, grip, or posture.",
+      "The high-contrast inverted color scheme (white text on a black background) may obscure subtle pen-stroke characteristics."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:16.549386+00:00",
+    "latency_seconds": 7.67520979999972,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (49).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with clear letter forms.",
+      "Consistent word spacing and letter spacing throughout the sentence.",
+      "Good alignment to the provided baseline, with appropriate descenders (e.g., 'j') and ascenders (e.g., 'b', 't', 'd', 'l', 'h').",
+      "Consistent letter sizing and x-height across lowercase letters.",
+      "Clear distinction between the uppercase 'B' and lowercase letters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background)",
+        "High-contrast thresholding/binarization"
+      ]
+    },
+    "limitations": [
+      "Very short sample (single sentence) limits assessment of writing stamina and long-term consistency.",
+      "The presence of a pre-drawn baseline may mask difficulties with spatial alignment that might occur on blank paper.",
+      "Binarized image processing obscures fine stroke details such as pen pressure variations."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:22.309694+00:00",
+    "latency_seconds": 5.751748199996655,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (5).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is highly legible and follows the pre-drawn horizontal baselines consistently.",
+      "Word spacing is distinct and relatively uniform across both lines of text.",
+      "Letter formations are clear, with consistent shapes for repeating characters (e.g., 'a', 'u', 'r').",
+      "Ascenders and descenders are generally well-controlled and proportioned.",
+      "There is no evidence of significant crowding, overlapping, or chaotic organization."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image has been thresholded to high-contrast binary (white on black), which obscures subtle pen pressure variations and fine stroke details."
+      ]
+    },
+    "limitations": [
+      "The text sample is very brief, consisting of only two short sentences.",
+      "Binary image format limits the analysis of dynamic features like pressure and speed.",
+      "This screening is preliminary and non-diagnostic; normal variation can account for any minor irregularities observed."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:30.154568+00:00",
+    "latency_seconds": 7.837717499991413,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (5).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "moderate",
+    "observations": [
+      "Letter formation is highly legible and follows a standard print style.",
+      "Alignment to the baseline is well-controlled, closely following the provided horizontal guide lines.",
+      "Spacing between words and individual letters is generally consistent and appropriate.",
+      "Letter sizes are relatively uniform, with only minor variations in the height of ascenders and descenders."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is binarized (high-contrast white on black), which removes original color, texture, and fine grayscale details."
+      ]
+    },
+    "limitations": [
+      "Binarization prevents the assessment of pen pressure, stroke shading, and subtle tremor details.",
+      "The presence of pre-drawn guide lines provides external spatial structure, which may mask difficulties with spatial organization that could appear on blank paper.",
+      "The sample size is relatively short (two lines of text), limiting the evaluation of writing fatigue over time."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:37.450674+00:00",
+    "latency_seconds": 7.289285300008487,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (50).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "high",
+    "observations": [
+      "Highly consistent letter sizes and shapes throughout the sample.",
+      "Excellent alignment along the provided horizontal baseline guide.",
+      "Clear and uniform spacing between words and individual letters.",
+      "Standard, legible print letter formations with clear stroke execution.",
+      "Minor stroke angularity or slight shakiness in some letters, such as the initial 'B' and 's', which is typical of normal handwriting variation."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is binarized and color-inverted (white text on a black background), which limits the visibility of fine pen pressure variations."
+      ]
+    },
+    "limitations": [
+      "The assessment is restricted to a single short line of text, which may not reflect writing performance during longer, more cognitively demanding writing tasks.",
+      "The presence of a pre-drawn baseline guide line assists with alignment, meaning free-form spatial organization on unruled paper cannot be evaluated.",
+      "This is a preliminary screening tool and does not constitute a clinical or diagnostic evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:45.393818+00:00",
+    "latency_seconds": 7.935095100008766,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (50).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with consistent letter shapes.",
+      "Consistent word and letter spacing throughout the sentence.",
+      "Strict adherence to the visible baseline.",
+      "Clear and standard formation of ascenders and descenders."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is binarized and inverted (white strokes on a black background), though legibility remains excellent."
+      ]
+    },
+    "limitations": [
+      "The sample consists of only a single line of text, which limits the ability to assess layout, margin consistency, or writing fatigue over time.",
+      "The presence of a ruled baseline helps guide alignment, potentially masking any natural tendency for baseline drift."
+    ],
+    "timestamp_utc": "2026-08-20T04:20:51.777404+00:00",
+    "latency_seconds": 6.376252899994142,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (57).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is written in a clear print style on lined paper.",
+      "Letter sizes are generally uniform with only minor variations in lowercase letters.",
+      "Word spacing is wide, distinct, and highly consistent throughout the sample.",
+      "Baseline alignment is well-maintained, with letters sitting evenly on the pre-drawn lines.",
+      "Descenders on letters such as 'y', 'g', and 'p' extend clearly below the baseline without causing significant crowding on the line below.",
+      "No signs of erratic strokes, heavy overwriting, or chaotic letter formations are present."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is presented in an inverted color scheme (white text on a black background), though this does not impede the legibility of the strokes."
+      ]
+    },
+    "limitations": [
+      "This assessment is based on a single, short static writing sample.",
+      "Dynamic writing features such as pen pressure, writing speed, grip, and physical posture cannot be evaluated from a static image.",
+      "Normal developmental variations in handwriting can easily resemble mild irregularities without representing any underlying learning or motor difficulty."
+    ],
+    "timestamp_utc": "2026-08-20T04:21:00.631538+00:00",
+    "latency_seconds": 8.846291000008932,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (57).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is highly legible with clear and consistent letter formations.",
+      "Excellent alignment to the printed baselines is maintained throughout the sample.",
+      "Word spacing is consistent and provides clear separation between words.",
+      "Letter sizes are uniform, with appropriate scaling for uppercase and lowercase letters.",
+      "Stroke execution appears controlled and stable across all three lines of text."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image appears to be binarized and color-inverted (white text on a black background), which is a preprocessing artifact but does not hinder the analysis of the handwriting strokes."
+      ]
+    },
+    "limitations": [
+      "Analysis is limited to a static, preprocessed digital image.",
+      "Dynamic writing features such as pen pressure, stroke order, speed, and physical grip cannot be evaluated.",
+      "This assessment is for educational research purposes only and does not constitute a clinical or medical diagnosis."
+    ],
+    "timestamp_utc": "2026-08-20T04:21:08.318545+00:00",
+    "latency_seconds": 7.678773099993123,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (61).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is written along a straight, pre-drawn baseline guide.",
+      "Word spacing is highly consistent and clear across the sentence.",
+      "Letter sizes are uniform, with appropriate heights for ascenders (like 'b', 'd', 'l') and descenders (like 'j').",
+      "The writing is highly legible with clear letter formations.",
+      "Minor stroke variations are present, such as the shape of the letter 'a' in 'baru' which slightly resembles an 'o'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The sample is extremely short, consisting of only a single sentence (six words).",
+      "The presence of a printed baseline guide likely assists with alignment, which may mask natural baseline drift.",
+      "This is a static image analysis and cannot evaluate dynamic factors such as writing speed, pencil grip, or physical exertion."
+    ],
+    "timestamp_utc": "2026-08-20T04:21:20.748997+00:00",
+    "latency_seconds": 12.423131899995496,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (61).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.2,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is highly legible and easily readable.",
+      "Letters are well-aligned to the provided baseline.",
+      "Word spacing is distinct and consistent throughout the sentence.",
+      "Minor variations in letter size are present, such as the height of the lowercase 'u' and 'e'.",
+      "Letter formations are generally standard, with clear distinction between different characters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white ink on black background)",
+        "Extremely limited sample size (single short sentence)"
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a single line of text, which is insufficient to evaluate writing fatigue, spatial planning over a full page, or long-term consistency.",
+      "The binary/inverted nature of the image prevents analysis of pen pressure or fine stroke dynamics."
+    ],
+    "timestamp_utc": "2026-08-20T04:21:27.652412+00:00",
+    "latency_seconds": 6.8968452000117395,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (63).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.2,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is written in a print style on lined paper, generally adhering well to the baselines.",
+      "Letter sizes are mostly uniform, with clear and consistent ascenders and descenders.",
+      "Word spacing is generally adequate and consistent, though there is a lack of spacing after the period in 'lapang.Basikal'.",
+      "Letter formations are highly legible, with only minor variations in stroke closures, such as slightly open loops on some 'a' characters.",
+      "The writing shows a stable alignment across all three lines."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image has inverted colors (white text on a black background), which may slightly affect the visualization of fine pen pressure details."
+      ]
+    },
+    "limitations": [
+      "This assessment is based on a single, static image of handwriting and cannot capture dynamic writing speed or grip pressure.",
+      "The observed characteristics are common variations in normal handwriting and do not constitute a clinical or diagnostic evaluation.",
+      "A comprehensive assessment requires standardized, in-person educational or clinical testing."
+    ],
+    "timestamp_utc": "2026-08-20T04:23:24.111103+00:00",
+    "latency_seconds": 116.45092210000439,
+    "retries": 1,
+    "error": null
+  },
+  {
+    "filename": "LPD (63).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.18,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with clear word and letter boundaries.",
+      "Generally consistent alignment to the printed baselines, with only minor deviations.",
+      "Letter sizes are relatively uniform, maintaining a consistent x-height throughout the sample.",
+      "Minor shakiness or stroke irregularities observed in some letters (e.g., 's', 'k'), which is common in developing writers.",
+      "Punctuation spacing is slightly tight, such as the lack of space after the period in 'lapang.Basikal'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background) which may obscure fine pressure variations."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a static, high-contrast binary image, preventing analysis of dynamic features like pen pressure, stroke order, or writing speed.",
+      "This is a preliminary screening tool and does not replace a comprehensive clinical or educational evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:23:30.938807+00:00",
+    "latency_seconds": 6.820656500000041,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (77).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting aligned well with the provided baseline.",
+      "Consistent letter sizes and shapes across both lines of text.",
+      "Generally appropriate spacing between words, with clear word boundaries.",
+      "Letter formations are standard and easily recognizable, showing stable fine motor control.",
+      "Minor baseline deviations are present but well within normal limits of typical handwriting variation."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The sample size is very short, consisting of only two lines of text.",
+      "The image is presented in a high-contrast inverted format (white text on a black background), which may affect the visual analysis of stroke pressure.",
+      "This is a preliminary screening tool and cannot replace a comprehensive, standardized clinical or educational assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:23:40.334272+00:00",
+    "latency_seconds": 9.388035099997069,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "LPD (77).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting aligned well to the provided baseline guides.",
+      "Consistent letter sizing and spacing throughout the majority of the text.",
+      "Slightly compressed spacing between the period and the start of the next sentence ('sangkor.Sangkar').",
+      "Minor stroke shakiness visible in curved descenders, such as the letter 'g'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background)"
+      ]
+    },
+    "limitations": [
+      "The presence of pre-drawn baseline guides simplifies alignment, which may mask natural baseline drift.",
+      "Short sample size consisting of only two lines of text.",
+      "Inverted image format limits the ability to assess natural ink density and stroke pressure."
+    ],
+    "timestamp_utc": "2026-08-20T04:23:46.453618+00:00",
+    "latency_seconds": 6.109938800000236,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (1).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "high",
+    "observations": [
+      "The text is written within two horizontal guidelines, showing generally good baseline adherence.",
+      "Letter sizes are relatively consistent, with ascenders and descenders appropriately proportioned.",
+      "Word spacing is mostly adequate, though the gap between 'dibeli' and 'oleh' is noticeably narrow, causing slight crowding.",
+      "Some minor stroke overlapping or correction is visible on the initial letter 'B'.",
+      "Letter shapes are clear and highly legible, with standard print formations."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The assessment is based on a single short sentence, which may not represent the writer's overall writing stamina or consistency over longer texts.",
+      "The high-contrast binary (black and white) nature of the image limits the ability to analyze pen pressure or fine stroke dynamics.",
+      "Normal handwriting variation in developing writers can mimic these minor irregularities without indicating any underlying learning difficulty."
+    ],
+    "timestamp_utc": "2026-08-20T04:23:54.271194+00:00",
+    "latency_seconds": 7.80794730001071,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (1).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "high",
+    "observations": [
+      "The text 'Baju itu baru dibeli oleh emak' is written in a highly legible print style.",
+      "Writing is constrained within two horizontal guidelines, showing generally good baseline alignment.",
+      "Minor variations in letter spacing are visible, such as the wider spacing in 'dibeli' compared to the tighter spacing in 'oleh'.",
+      "Slight inconsistencies in letter size and shape, particularly with the letters 'e', 'a', and 'b'.",
+      "The initial letter 'B' shows some overlapping strokes, indicating slight hesitation or correction."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color presentation (white strokes on a black background)."
+      ]
+    },
+    "limitations": [
+      "The sample is very short (only six words), which limits the assessment of writing stamina or consistency over a longer text.",
+      "The presence of physical guidelines likely assists the writer with alignment, which may mask difficulties with baseline maintenance on unlined paper."
+    ],
+    "timestamp_utc": "2026-08-20T04:24:00.254457+00:00",
+    "latency_seconds": 5.975755699997535,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (109).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent word spacing, notably the merging of 'Baju' and 'itu' into a single continuous block 'Bajuitu'.",
+      "Inconsistent letter spacing within words, specifically the isolated placement of the letter 'k' in 'emak' resulting in 'ema k'.",
+      "Relatively stable baseline alignment, aided by the printed horizontal guidelines.",
+      "Legible letter formations overall, with minor stroke shakiness visible in rounded letters such as 'o' in 'oleh'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is highly processed/inverted (white text on a black background), which may obscure fine stroke details and pressure variations."
+      ]
+    },
+    "limitations": [
+      "Extremely limited sample size consisting of only a single short sentence, which prevents assessment of fatigue or long-term consistency.",
+      "Presence of prominent horizontal guidelines provides external structural support, potentially masking natural baseline drift or alignment difficulties.",
+      "Normal developmental variation or casual writing speed can produce similar spacing inconsistencies without indicating any underlying learning difficulty."
+    ],
+    "timestamp_utc": "2026-08-20T04:25:00.413438+00:00",
+    "latency_seconds": 60.151743700000225,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (109).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is highly legible and written in a neat print style.",
+      "Letters are well-aligned to the baseline and bounded consistently by the guide lines.",
+      "Consistent letter sizes and shapes are maintained across the sample.",
+      "The words 'Baju' and 'itu' are spaced very closely together, appearing almost as a single word 'Bajuitu'.",
+      "Ascenders (in 'b', 'd', 'l', 'h', 'k') and descenders (in 'j') are well-proportioned and clear."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is a high-contrast binarized crop (white text on a black background), which obscures natural stroke pressure and shading details."
+      ]
+    },
+    "limitations": [
+      "The sample consists of only a single short sentence, which is insufficient to evaluate long-term writing fatigue, margin maintenance, or paragraph layout.",
+      "Binarization of the image prevents the assessment of pen pressure and fine motor control dynamics."
+    ],
+    "timestamp_utc": "2026-08-20T04:25:09.020785+00:00",
+    "latency_seconds": 8.599321300003794,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (110).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent letter sizing, with some letters significantly larger than adjacent lowercase letters.",
+      "Irregular spacing between letters within words, causing localized crowding (e.g., in 'sungkan'/'sungkar').",
+      "Irregular letter formations, particularly visible in the disjointed strokes of 'k' and the shape of 'g'.",
+      "Incomplete closure of circular letter components, such as the letter 'a' in 'bapa'.",
+      "Generally consistent baseline alignment following the printed lines, with minor vertical deviations."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background)"
+      ]
+    },
+    "limitations": [
+      "The writing sample is very brief (only two lines), limiting the assessment of long-term consistency or fatigue.",
+      "The high-contrast inverted image format obscures fine details of pen pressure and stroke velocity.",
+      "Observable characteristics may reflect normal developmental variation, lack of formal instruction, or temporary fatigue rather than an underlying learning difficulty."
+    ],
+    "timestamp_utc": "2026-08-20T04:25:20.680871+00:00",
+    "latency_seconds": 11.653014299998176,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (110).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent spacing between words, with some words written very close together (e.g., 'Burungitu' on the first line).",
+      "Variable letter sizing, with some lowercase letters appearing disproportionately larger than others (e.g., the 'k' in 'sangkar').",
+      "Inconsistent letter formation, particularly visible in the curves of 'g' and the structure of 'k'.",
+      "Generally good alignment to the printed baseline guidelines, though some letters slightly drift."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image appears to be binary/inverted (white ink on black background), which obscures fine stroke pressure and pen-up/pen-down transitions."
+      ]
+    },
+    "limitations": [
+      "Limited sample size consisting of only two short sentences.",
+      "Lack of pressure and velocity data due to static image analysis.",
+      "The processed high-contrast nature of the image may mask subtle tremor or stroke hesitation."
+    ],
+    "timestamp_utc": "2026-08-20T04:25:27.126743+00:00",
+    "latency_seconds": 6.437849099995219,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (19).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.55,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent word spacing, notably the merging of words in the middle phrase where 'baru/bahu' and 'dibeli' run together without a clear boundary.",
+      "Irregular letter sizing, with some characters appearing disproportionately large or small relative to adjacent letters.",
+      "Irregular letter formations, such as the angular execution of curves in 'e' and 'm', and an ambiguous character shape representing 'r' or 'h'.",
+      "Slight baseline inconsistency, with letters floating unevenly relative to the horizontal plane."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted/binarized image format (white text on black background) which may obscure fine stroke pressure details.",
+        "Extremely limited sample size consisting of only a single short sentence."
+      ]
+    },
+    "limitations": [
+      "A single sentence is insufficient to establish a persistent pattern of handwriting difficulties.",
+      "The high-contrast binarization removes pressure and velocity cues that are critical for a comprehensive dysgraphia screening.",
+      "Observable variations in handwriting can be attributed to normal learning curves, fatigue, or lack of writing practice, and are not inherently diagnostic of any condition."
+    ],
+    "timestamp_utc": "2026-08-20T04:25:37.795207+00:00",
+    "latency_seconds": 10.658583099997486,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (19).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent letter sizes, with some letters disproportionately larger than adjacent ones (e.g., the initial 'B' and the 'o' in 'oleh').",
+      "Inconsistent word spacing, with some words closely crowded or merged ('bahydibeli:', 'olehemak.') while others have wider gaps.",
+      "Fluctuation along the baseline, with letters drifting upward or downward rather than maintaining a straight horizontal alignment.",
+      "Mixed casing within words, such as a capital-like 'T' in 'iTu'.",
+      "Inconsistent letter formation, particularly visible in the varying shapes of the letter 'a' and 'e'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Binarized high-contrast inversion (white text on black background) which obscures original paper texture and fine stroke pressure variations."
+      ]
+    },
+    "limitations": [
+      "Very short writing sample (single line of text), which limits the ability to assess consistency over longer passages.",
+      "Binarized image format prevents analysis of pen pressure, shading, and fine motor control details.",
+      "The assessment is purely preliminary and non-diagnostic."
+    ],
+    "timestamp_utc": "2026-08-20T04:25:46.219628+00:00",
+    "latency_seconds": 8.415199800001574,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (20).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "high",
+    "risk_score": 0.78,
+    "confidence": "moderate",
+    "observations": [
+      "Highly inconsistent letter sizing, with marked variations in height and width between adjacent characters.",
+      "Irregular spacing between words and individual letters, resulting in both crowded segments and wide gaps.",
+      "Inconsistent baseline alignment, with letters floating above or sinking below the printed guidelines.",
+      "Irregular and poorly formed letter shapes, particularly visible in characters like 'a', 'r', 'd', and 'g'.",
+      "Presence of unusual vertical strokes topped with dots interspersed within and between words.",
+      "Labored stroke appearance suggesting reduced writing fluency."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is highly processed (binarized/inverted to white-on-black), which obscures fine stroke details, pen pressure, and shading."
+      ]
+    },
+    "limitations": [
+      "Analysis is restricted to a static, highly processed image, preventing evaluation of dynamic features like writing speed, pen grip, or pressure.",
+      "The sample size is limited to two short lines of text.",
+      "Observable characteristics can be influenced by age, educational background, or temporary fatigue, and do not constitute a clinical diagnosis."
+    ],
+    "timestamp_utc": "2026-08-20T04:25:54.027897+00:00",
+    "latency_seconds": 7.797449300007429,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (20).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "high",
+    "risk_score": 0.82,
+    "confidence": "high",
+    "observations": [
+      "Highly inconsistent spacing between letters within words, with some letters clustered together and others widely separated.",
+      "Inconsistent letter sizes, with some letters (like 't' and 'd') disproportionately tall or large compared to adjacent letters.",
+      "Poor alignment to the horizontal guidelines, with letters floating above or sinking below the baseline.",
+      "Irregular letter formations, including malformed characters (e.g., 'g' resembling a '9', inconsistent 'r' and 'u' shapes).",
+      "Mixed casing and stroke shakiness visible in several characters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background) from image preprocessing, but stroke visibility remains high."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a short, two-line sample of writing.",
+      "The inverted/binarized nature of the image may obscure fine details of pen pressure.",
+      "This is a preliminary screening and cannot replace a comprehensive clinical or educational evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:26:03.014918+00:00",
+    "latency_seconds": 8.978221700002905,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (24).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent word spacing, with several words running together without clear boundaries (e.g., 'Sayasukabermain' and 'olehayahsaya').",
+      "Irregular letter sizing, with some lowercase letters appearing unusually large or small relative to adjacent characters.",
+      "Inappropriate mixing of uppercase and lowercase letters within sentences (e.g., capital 'P' in 'Pada' and 'Putih').",
+      "Inconsistent baseline alignment, with some letters floating slightly above the printed guide lines.",
+      "Slightly shaky stroke quality and irregular letter shapes, particularly visible in circular letters like 'o', 'a', and 'd'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The analysis is based on a single, short sample of writing.",
+      "The image appears to be color-inverted or highly processed, which may obscure fine details of pen pressure.",
+      "Normal developmental variations in young writers can mimic these characteristics.",
+      "This is a preliminary screening tool and does not constitute a clinical or psychological evaluation."
+    ],
+    "timestamp_utc": "2026-08-20T04:26:12.792207+00:00",
+    "latency_seconds": 9.769586399997934,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (24).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.68,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent letter sizing, with some lowercase letters appearing disproportionately large or small compared to adjacent characters.",
+      "Irregular spacing between words and within words, resulting in segmented syllables (e.g., 'berma i n', 'ba si kal', 'sa ya').",
+      "Inconsistent letter formation, particularly visible in characters like 'a', 'y', and 'h'.",
+      "Difficulty maintaining a consistent baseline, with some letters floating above the line.",
+      "Apparent stroke shakiness or labored execution in several letter forms."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color profile (white text on black background) which may slightly alter stroke appearance."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a single, short writing sample.",
+      "The sample is processed/inverted, which may obscure fine details of pen pressure.",
+      "No information is available regarding the writer's age, grade level, or native language proficiency."
+    ],
+    "timestamp_utc": "2026-08-20T04:26:20.602138+00:00",
+    "latency_seconds": 7.80213029999868,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (25).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.35,
+    "confidence": "low",
+    "observations": [
+      "Single line of text written along a pre-drawn baseline.",
+      "Slightly shaky or irregular stroke quality visible in several letters, such as the 'B' in 'Baju' and 'd' in 'dibeli'.",
+      "Inconsistent letter spacing within words, with noticeable gaps between characters.",
+      "Some non-standard letter formations, particularly the 'u' in 'itu' and the 'd' in 'dibeli'.",
+      "Relatively wide and uneven spacing between words."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "High-contrast thresholding/binarization may obscure fine stroke details and pen pressure.",
+        "Very limited sample size consisting of only a single short sentence."
+      ]
+    },
+    "limitations": [
+      "Assessment is based on a single, short sentence, which is insufficient for a comprehensive evaluation.",
+      "The binary (black and white) nature of the image prevents analysis of pen pressure, shading, or paper texture.",
+      "Normal developmental variations, lack of writing practice, or physical fatigue can produce similar handwriting characteristics.",
+      "This is a preliminary screening tool and does not constitute a clinical or diagnostic assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:26:31.675436+00:00",
+    "latency_seconds": 11.064133000007132,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (25).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is highly legible and follows the provided baseline closely.",
+      "Some letters show minor irregularities in formation, such as the 'd' in 'dibeli' which appears to be formed of two disjointed strokes, and the 'j' in 'Baju' which does not descend below the baseline.",
+      "Letter spacing within words is slightly uneven, particularly in 'itu' and 'dibeli'.",
+      "Letter sizes are relatively uniform, with minor variations in the height of lowercase letters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image has been heavily thresholded to binary black-and-white, which pixelates stroke edges and obscures pressure variations.",
+        "The sample size is extremely short, consisting of only a single six-word sentence."
+      ]
+    },
+    "limitations": [
+      "The extremely limited quantity of text prevents assessment of fatigue or consistency over longer writing intervals.",
+      "Binary image processing removes fine-grained details of pen-paper interaction, such as pressure and velocity.",
+      "This assessment is purely observational and cannot be used to diagnose dysgraphia or any other learning difficulty."
+    ],
+    "timestamp_utc": "2026-08-20T04:26:40.655138+00:00",
+    "latency_seconds": 8.971666099998401,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (26).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.68,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent spacing between words, ranging from merged words without spaces ('Burungitu', 'didalam') to excessively wide gaps ('milik    bapa').",
+      "Irregular letter sizes and shapes throughout the text, such as varying heights of 'i', 'l', and 'm' in the word 'milik'.",
+      "Inconsistent baseline alignment, with several letters floating above or dipping below the printed guidelines.",
+      "Unusual letter formations, including the 'u' in 'Burung' resembling a 'y' or 'v', and the 'p' in 'bapa' resembling a 'q'.",
+      "Disjointed strokes and shaky line quality visible in complex letters like 'k' and 'g'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The analysis is performed on a highly thresholded binary (black and white) image, which obscures pen pressure variations and fine stroke details.",
+      "The sample size is very limited (only two lines of text), which prevents assessment of writing fatigue or consistency over longer passages.",
+      "Normal developmental variations in handwriting, especially in young children or individuals learning a new language, can produce similar characteristics without indicating a learning disability."
+    ],
+    "timestamp_utc": "2026-08-20T04:26:49.904322+00:00",
+    "latency_seconds": 9.24072439999145,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (26).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "high",
+    "observations": [
+      "Highly inconsistent word spacing, with some words run together (e.g., 'Burungitu', 'didalam') and others separated by excessively large gaps on the second line.",
+      "Inconsistent letter sizing, particularly visible in the word 'milik' where the vertical strokes vary significantly in height and proportion.",
+      "Irregular letter formations, such as the letter 'a' in 'bapa' resembling a 'q' ('bapq'), and the 'u' in 'Burung' showing unusual stroke structure.",
+      "Inconsistent baseline alignment, with some letters floating slightly above or dipping below the printed lines."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "High-contrast binary inversion (white text on black background) which may obscure fine stroke pressure details."
+      ]
+    },
+    "limitations": [
+      "The handwriting sample is relatively short, which limits the assessment of writing fatigue or consistency over a longer duration.",
+      "The binary image processing prevents the analysis of natural pen pressure, shading, or paper texture."
+    ],
+    "timestamp_utc": "2026-08-20T04:26:56.999271+00:00",
+    "latency_seconds": 7.086892700011958,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (3).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "high",
+    "risk_score": 0.82,
+    "confidence": "high",
+    "observations": [
+      "Significant lack of word spacing, with multiple words merged together without clear boundaries (e.g., 'sayaberwarna', 'hijaudanputih', 'dibeliolehayah').",
+      "Highly inconsistent letter sizing, with sudden variations in the height and width of adjacent characters.",
+      "Inconsistent casing, with uppercase letters inappropriately interspersed within sentences (e.g., capital 'W' in 'Waktu', capital 'P' in 'Pada' and 'Putih').",
+      "Difficulty maintaining alignment with the printed baseline, with letters frequently floating above or sinking below the lines.",
+      "Crowding of characters and overlapping strokes within words."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background), though legibility remains high."
+      ]
+    },
+    "limitations": [
+      "This assessment is preliminary and non-diagnostic; normal handwriting variations can produce similar characteristics.",
+      "Analysis is based on a single static image without observation of the writing process, grip, posture, or speed.",
+      "The writer's age, educational background, and native language instruction are unknown, all of which significantly influence handwriting development."
+    ],
+    "timestamp_utc": "2026-08-20T04:27:09.324167+00:00",
+    "latency_seconds": 12.314798299994436,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (3).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.72,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent letter sizing, with some letters (such as 'W', 'b', and 'k') being disproportionately larger than adjacent characters.",
+      "Irregular word spacing, with multiple words running together without clear boundaries (e.g., 'sayaberwarna', 'diheliolehayah').",
+      "Inconsistent use of uppercase and lowercase letters within sentences (e.g., capital 'W' in 'waktu', capital 'P' in 'putih').",
+      "Vertical alignment issues where letters occasionally drift across or collide with the printed guidelines, such as descending strokes overlapping with lines below."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color profile (white text on black background), though stroke visibility remains high."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a single static image of handwriting.",
+      "The writing medium appears to be digital or inverted, which may alter natural writing pressure and grip dynamics.",
+      "Language-specific spelling or grammatical patterns are not evaluated as part of this motor/spatial handwriting analysis."
+    ],
+    "timestamp_utc": "2026-08-20T04:27:17.190029+00:00",
+    "latency_seconds": 7.8572247000120115,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (52).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is well-aligned to the horizontal guidelines.",
+      "Letter formation is highly legible and consistent in shape.",
+      "Slightly shaky or slow stroke execution is visible in some curves, such as in the letters 'a', 'u', and 'e'.",
+      "Word spacing is relatively wide and slightly uneven, particularly between 'itu' and 'baru'.",
+      "Ascenders and descenders are generally well-proportioned and positioned correctly relative to the baseline."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color contrast (white strokes on a black background).",
+        "Very short text sample (only a single sentence of six words)."
+      ]
+    },
+    "limitations": [
+      "A single line of text is insufficient to determine persistent patterns of writing difficulties.",
+      "The high-contrast inverted image limits the ability to analyze subtle pen pressure variations.",
+      "Normal developmental variation in handwriting can easily be mistaken for indicators of learning difficulties.",
+      "This analysis is purely observational and does not replace a comprehensive clinical or educational assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:27:26.826544+00:00",
+    "latency_seconds": 9.628141900000628,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (52).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is highly legible and demonstrates strong adherence to the provided horizontal guidelines.",
+      "Word and letter spacing are consistent and appropriate throughout the sentence.",
+      "Letter sizes are uniform, with clear differentiation between tall ascenders (such as in 'b', 'd', 'l', 'h', 'k') and standard lowercase letters.",
+      "The baseline alignment is highly stable, assisted by the printed lines.",
+      "Slight stroke shakiness is visible, which may be an artifact of the high-contrast image thresholding rather than the writing itself."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image has been heavily binarized/inverted (white ink on a black background), though the stroke shapes remain clearly distinguishable."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a very short, single-line sample, which limits the evaluation of fatigue or consistency over longer writing tasks.",
+      "The presence of prominent guidelines makes it easier to maintain baseline alignment, which might not reflect performance on unlined paper."
+    ],
+    "timestamp_utc": "2026-08-20T04:27:33.677175+00:00",
+    "latency_seconds": 6.839906599998358,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (53).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent letter sizes and shapes, particularly visible in vowels like 'a' and 'u'.",
+      "Uneven spacing between letters within words, such as in 'dalam' and 'berada'.",
+      "Slightly shaky stroke quality and segmented letter construction, visible in characters like 'B', 'b', and 'd'.",
+      "Inconsistent execution of descenders, with some letters like 'g' sitting on the baseline instead of descending fully."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image appears to be a high-contrast binary or inverted scan, which may obscure fine stroke details and pressure variations."
+      ]
+    },
+    "limitations": [
+      "The high-contrast binary format limits the ability to analyze pen pressure and subtle stroke transitions.",
+      "The text sample is short, consisting of only three lines, which limits the evaluation of writing stamina and long-term consistency.",
+      "Normal variation in handwriting development, lack of formal practice, or writing speed can produce similar characteristics without indicating any underlying learning difficulty."
+    ],
+    "timestamp_utc": "2026-08-20T04:27:42.850126+00:00",
+    "latency_seconds": 9.163111200003186,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (53).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.48,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent letter sizing, particularly noticeable in the varying heights of lowercase letters and prominent ascenders on 'b' and 'd'.",
+      "Variable spacing between letters within words, such as the wide gaps in 'berada' compared to tighter spacing in 'sangkan'.",
+      "Slight shakiness or tremor-like quality in stroke execution, visible in the curves of 'B', 'u', and 'g'.",
+      "Segmented or multi-stroke construction of rounded letters like 'a' and 'o'.",
+      "Generally good adherence to the printed horizontal baselines, though some letters float slightly above."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is highly processed with inverted colors (white text on a black background), which limits the ability to analyze natural pen pressure, ink bleeding, or paper texture."
+      ]
+    },
+    "limitations": [
+      "The sample is relatively short, consisting of only three lines of text.",
+      "Inverted high-contrast presentation prevents assessment of pressure variations.",
+      "No contextual information is available regarding the writer's age, physical comfort, or writing instrument."
+    ],
+    "timestamp_utc": "2026-08-20T04:27:49.998260+00:00",
+    "latency_seconds": 7.139696600002935,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (62).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is written in print style and generally adheres to the horizontal guidelines.",
+      "Letter formations are highly legible and recognizable, with correct orientation of letters like 'b' and 'd'.",
+      "Some minor baseline inconsistency is present, with certain words or letters floating slightly above the line (e.g., 'itu').",
+      "Letter spacing within words is somewhat wide and irregular (e.g., 'sangkar', 'milik').",
+      "Slight stroke shakiness is visible in curved letter components, such as the loops of 'g' and 'a'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color profile (white text on black background)",
+        "Limited sample size consisting of only a single short sentence"
+      ]
+    },
+    "limitations": [
+      "The extremely short text sample limits the ability to assess writing stamina, fatigue, or consistency over longer passages.",
+      "Inverted image contrast may obscure fine details of pen pressure, stroke sequencing, and paper contact.",
+      "Normal developmental variations in handwriting can closely resemble mild indicators of writing difficulties.",
+      "This analysis is purely observational and does not constitute a clinical or diagnostic assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:27:58.925727+00:00",
+    "latency_seconds": 8.919230100000277,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (62).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting is written in print script and is highly legible.",
+      "Letter alignment to the baseline is generally stable, guided by the visible horizontal lines.",
+      "Word spacing is mostly distinct, though the spacing between 'sangkar' and 'milik' is quite narrow, making them appear almost joined.",
+      "Letter formations are mostly clear, with minor variations in the shape of letters like 'g' and 'd'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "inverted_colors",
+        "cropped_sample"
+      ]
+    },
+    "limitations": [
+      "Very short text sample (less than two full lines) limits the ability to assess consistency over longer writing tasks.",
+      "The image is presented in an inverted color scheme (white text on black background), which may alter the visual appearance of stroke pressure.",
+      "The presence of pre-drawn horizontal lines provides external guidance, which may mask underlying baseline alignment difficulties."
+    ],
+    "timestamp_utc": "2026-08-20T04:28:06.625751+00:00",
+    "latency_seconds": 7.681162099994253,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (70).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent letter sizing, with some lowercase letters appearing disproportionately large or small relative to adjacent characters.",
+      "Irregular spacing between words, notably the very narrow gap between 'itu' and 'baru' compared to the wider gaps elsewhere.",
+      "Variable letter formations, such as the open-topped 'a' in 'Baju' and the simplified stroke structure of 'r' in 'baru'.",
+      "The writing is constrained within two horizontal guide lines, showing generally stable baseline alignment, though some letters float slightly above the bottom line."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color profile (white text on black background), though legibility remains high."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a very short, single-line writing sample, which limits the evaluation of long-term consistency or fatigue.",
+      "The presence of pre-drawn horizontal guide lines likely assists the writer with alignment, masking potential baseline drift.",
+      "Normal variation in handwriting development, lack of instruction, or temporary fatigue can produce similar characteristics and cannot be distinguished from learning difficulties without clinical context."
+    ],
+    "timestamp_utc": "2026-08-20T04:28:17.572347+00:00",
+    "latency_seconds": 10.937874099996407,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (70).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": null,
+    "model_name": null,
+    "risk_level": null,
+    "risk_score": null,
+    "confidence": null,
+    "observations": [],
+    "image_quality": null,
+    "limitations": [],
+    "timestamp_utc": "2026-08-20T04:30:52.475600+00:00",
+    "latency_seconds": 154.89373950001027,
+    "retries": 2,
+    "error": {
+      "error_type": "VisionProviderUnavailable",
+      "error_message": "[Errno 11001] getaddrinfo failed"
+    }
+  },
+  {
+    "filename": "PD (79).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": null,
+    "model_name": null,
+    "risk_level": null,
+    "risk_score": null,
+    "confidence": null,
+    "observations": [],
+    "image_quality": null,
+    "limitations": [],
+    "timestamp_utc": "2026-08-20T04:31:26.577133+00:00",
+    "latency_seconds": 34.0909638999874,
+    "retries": 2,
+    "error": {
+      "error_type": "VisionProviderUnavailable",
+      "error_message": "[Errno 11001] getaddrinfo failed"
+    }
+  },
+  {
+    "filename": "PD (79).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.55,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent spacing between words, with a notable wide gap between 'itu' and 'baru'.",
+      "Irregular letter formation, particularly visible in the overlapping strokes of the capital 'B' and the unusual descending stem of the lowercase 'd' in 'dibeli'.",
+      "Inconsistent letter sizing, with variations in height among lowercase letters.",
+      "The handwriting is constrained within two parallel horizontal guidelines, but some strokes breach these boundaries."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted high-contrast binary image format",
+        "Extremely limited sample size consisting of only a single line of text"
+      ]
+    },
+    "limitations": [
+      "Assessment is based on a single short sentence of six words, which is insufficient for a comprehensive evaluation.",
+      "The high-contrast binary processing obscures subtle stroke pressure variations and fine details of the ink.",
+      "Guidelines are present, which may artificially constrain or guide the writing compared to unlined paper."
+    ],
+    "timestamp_utc": "2026-08-20T04:32:04.933857+00:00",
+    "latency_seconds": 38.348042800003896,
+    "retries": 1,
+    "error": null
+  },
+  {
+    "filename": "PD (80).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent letter sizing, with some letters significantly larger than adjacent ones (e.g., the initial 'B' and 'u' in 'Burung').",
+      "Irregular letter formation, particularly visible in the execution of 'g', 'd', 'a', and 'k'.",
+      "Inconsistent baseline alignment, where letters float or sink relative to the horizontal lines.",
+      "Uneven spacing between letters within words (e.g., 's a n g k a r') and inconsistent word spacing.",
+      "Variable stroke quality and shaky line execution, suggesting potential difficulties with fine motor control."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The assessment is based on a very short, two-line sample of handwriting.",
+      "The high-contrast binary (black and white) image format may obscure subtle pressure variations or stroke connections.",
+      "Normal developmental variation in handwriting, especially in young learners, can mimic these characteristics.",
+      "This is a preliminary screening tool and not a clinical diagnostic assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:32:17.113250+00:00",
+    "latency_seconds": 12.166373700005352,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (80).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.72,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent letter sizing, with lowercase letters varying significantly in height and width.",
+      "Irregular spacing between letters within words, causing some words to appear fragmented.",
+      "Shaky and tremulous stroke quality, particularly visible in the vertical ascenders of 'b', 'd', and 't'.",
+      "Inconsistent alignment to the baseline, with several characters floating above the line.",
+      "Unusual letter formations and stroke connections, particularly in complex letters like 'g' and 'k'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is inverted (white text on a black background) and highly thresholded, which limits the analysis of natural pen pressure and shading."
+      ]
+    },
+    "limitations": [
+      "The analysis is based on a single, short, preprocessed writing sample.",
+      "Inverted and thresholded images obscure fine motor details such as pen pressure and stroke velocity.",
+      "This screening is purely observational and cannot replace a comprehensive clinical or educational assessment."
+    ],
+    "timestamp_utc": "2026-08-20T04:32:25.751157+00:00",
+    "latency_seconds": 8.629353500000434,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (81).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent letter sizing throughout the text, with some lowercase letters appearing disproportionately large or small relative to adjacent characters.",
+      "Frequent mixing of uppercase and lowercase letters within words (e.g., 'pQda', 'Basikal', 'Roda').",
+      "Inconsistent spacing between words, with notable crowding at the end of the fourth line ('danputih').",
+      "Inconsistent alignment with the pre-drawn baselines, with several letters floating above or sinking below the lines.",
+      "Variable letter formation, particularly visible in the letters 'a', 'y', and 'g'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "High-contrast binary inversion (white text on black background), though readability remains high."
+      ]
+    },
+    "limitations": [
+      "This is a preliminary screening tool and not a clinical diagnostic assessment.",
+      "Normal handwriting variation, developmental stage, and writing speed can produce similar characteristics.",
+      "The analysis is based on a single static image without observation of the writing process, such as grip, posture, speed, or pen pressure.",
+      "The writer's age, educational background, and native language instruction are unknown."
+    ],
+    "timestamp_utc": "2026-08-20T04:32:39.831996+00:00",
+    "latency_seconds": 14.070372199988924,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (81).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.68,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent letter sizing, with some letters significantly larger than adjacent characters in the same word.",
+      "Frequent mixing of uppercase and lowercase letter forms within words, such as the capital 'S' in 'Saya' and 'Basikal'.",
+      "Irregular spacing between words, ranging from wide gaps to cramped, overlapping characters (e.g., 'danputih' at the end of the fourth line).",
+      "Inconsistent baseline alignment, with letters floating above or dipping below the printed lines.",
+      "Labored and angular letter formations, particularly visible in the strokes of 'y', 'k', and 'g'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is presented in an inverted color scheme (white ink on a black background), though this does not impede the visual analysis of the strokes."
+      ]
+    },
+    "limitations": [
+      "This is a preliminary screening based on a single static image of handwriting.",
+      "No contextual information is available regarding the writer's age, developmental stage, native language, or physical writing conditions.",
+      "Stroke pressure and writing speed cannot be directly measured from a static image."
+    ],
+    "timestamp_utc": "2026-08-20T04:32:49.609427+00:00",
+    "latency_seconds": 9.767909799993504,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (96).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.58,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent word spacing, with some words running together or lacking clear boundaries (e.g., 'ayahSaya' on the third line, 'basikalitu' on the second line).",
+      "Irregular letter formation, such as the letter 'y' in 'Saya' resembling a 'v' or 'u' with a minimal tail.",
+      "Variability in letter size, where some lowercase letters (like 'a' and 'e') show inconsistent heights compared to adjacent letters.",
+      "Adherence to the baseline is generally maintained due to the lined paper, but individual letters occasionally float or sink slightly.",
+      "Inconsistent stroke execution, visible in the varying shapes of 's' and 'a' throughout the text."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "The image is a high-contrast, binarized (black and white inverted) representation, which removes texture and pressure details."
+      ]
+    },
+    "limitations": [
+      "Analysis is limited to a single static image, preventing the assessment of dynamic writing features such as pen pressure, stroke order, speed, or pencil grip.",
+      "The presence of pre-drawn lines provides external guidance, which may artificially improve baseline alignment and mask spatial planning difficulties.",
+      "Observable variations in handwriting can be typical of normal developmental progression, fatigue, or lack of formal practice, and do not necessarily indicate a learning disability."
+    ],
+    "timestamp_utc": "2026-08-20T04:33:07.968122+00:00",
+    "latency_seconds": 18.34803500000271,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "PD (96).jpg",
+    "class_name": "potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent letter sizing, with some letters appearing significantly larger than adjacent characters within the same word.",
+      "Irregular spacing between words, leading to crowding in some areas, such as 'ayahSaya' and 'hijaudan'.",
+      "Slightly tremulous or segmented stroke quality, particularly visible in curved letters like 'o', 'a', and 'g'.",
+      "Inconsistent use of capitalization, such as capitalizing the letter 'S' in 'Saya' in the middle of a sentence."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Inverted color scheme (white text on black background) likely due to binary preprocessing, though stroke details remain clearly visible."
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a single, short, preprocessed sample of handwriting.",
+      "No contextual information is available regarding the writer's age, developmental stage, or writing conditions.",
+      "This analysis is strictly preliminary and non-diagnostic."
+    ],
+    "timestamp_utc": "2026-08-20T04:33:16.115406+00:00",
+    "latency_seconds": 8.135450200003106,
+    "retries": 0,
+    "error": null
+  }
+]

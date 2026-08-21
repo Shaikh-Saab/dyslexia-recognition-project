@@ -1,0 +1,123 @@
+{
+  "n_images_in_subset": 4,
+  "runs_per_image": 3,
+  "n_images_insufficient_data": 0,
+  "n_images_evaluable": 4,
+  "mean_risk_level_agreement_rate_among_evaluable_images": 0.8333333333333334,
+  "mean_risk_score_stdev_among_evaluable_images": 0.02514553062761837,
+  "note": "Agreement is computed only among successfully-completed attempts per image (n_successful >= 2). Images where API errors (e.g. rate limiting) left fewer than 2 successful attempts are reported separately as insufficient_data_to_assess_consistency, NOT folded into the agreement rate as disagreement -- this avoids Phase 7's known metric flaw where API failures read as false inconsistency.",
+  "per_image": {
+    "commons_cursive_notebook.jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.08,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.12,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.1,
+          "confidence": "high",
+          "error": null
+        }
+      ],
+      "n_successful": 3,
+      "n_total": 3,
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "risk_level_pairwise_agreement_rate": 1.0,
+      "risk_score_stdev": 0.01632993161855452
+    },
+    "commons_bullet_journal.jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.05,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.05,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.05,
+          "confidence": "high",
+          "error": null
+        }
+      ],
+      "n_successful": 3,
+      "n_total": 3,
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "risk_level_pairwise_agreement_rate": 1.0,
+      "risk_score_stdev": 6.938893903907228e-18
+    },
+    "commons_dysgraphia1_pangram.jpg": {
+      "runs": [
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.72,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "high",
+          "risk_score": 0.82,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "high",
+          "risk_score": 0.85,
+          "confidence": "high",
+          "error": null
+        }
+      ],
+      "n_successful": 3,
+      "n_total": 3,
+      "status": "evaluable",
+      "risk_level_unanimous": false,
+      "risk_level_pairwise_agreement_rate": 0.3333333333333333,
+      "risk_score_stdev": 0.05557777333511022
+    },
+    "commons_dysgraphia_motor_effort.jpg": {
+      "runs": [
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.72,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.75,
+          "confidence": "high",
+          "error": null
+        },
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.68,
+          "confidence": "high",
+          "error": null
+        }
+      ],
+      "n_successful": 3,
+      "n_total": 3,
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "risk_level_pairwise_agreement_rate": 1.0,
+      "risk_score_stdev": 0.028674417556808735
+    }
+  }
+}

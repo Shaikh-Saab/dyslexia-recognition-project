@@ -1,0 +1,16 @@
+{
+  "variant": "model_d_augmented",
+  "dataset_key": "handwriting_phase6_d_augmented",
+  "n_original_internal_train_files": 175,
+  "n_external_dev_source_groups": 38,
+  "n_external_dev_source_images": 41,
+  "class_counts_by_external_source_group": {
+    "low_potential_dysgraphia": 18,
+    "potential_dysgraphia": 20
+  },
+  "n_external_full_page_files_added": 41,
+  "n_external_line_group_crop_files_added": 751,
+  "n_external_offline_augmented_files_added": 82,
+  "n_external_raw_files_added_total": 874,
+  "note": "n_external_raw_files_added_total counts individual training files (crops/augmented copies inflate this). n_external_dev_source_groups / n_external_dev_source_images are the true count of independent external samples these files derive from -- crops sharing a parent image are NOT independent handwriting samples and must not be read as such."
+}

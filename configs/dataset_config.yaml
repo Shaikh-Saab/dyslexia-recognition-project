@@ -54,6 +54,72 @@ handwriting_leakage_free:
   training_results_dir: "../results/leakage_free_evaluation"
   evaluation_results_dir: "../results/leakage_free_evaluation"
 
+# Phase 6 domain-adaptation variants (see
+# ml/data_prep/build_phase6_training_sets.py). val/ and test/ are always
+# copied unchanged from handwriting_leakage_free -- only train/ differs
+# between these four blocks. None of these are used by the live website;
+# backend/.env / CNN_MODEL_PATH is never pointed at a phase6_* checkpoint
+# during Phase 6 itself.
+handwriting_phase6_b:
+  raw_dataset_root: "../data/raw/Dataset_Dysgraphia_Handwriting"
+  raw_class_folders:
+    low_potential_dysgraphia: "Low Potential Dysgraphia"
+    potential_dysgraphia: "Potential Dysgraphia"
+  processed_root: "../data/processed_phase6_b"
+  class_names: ["low_potential_dysgraphia", "potential_dysgraphia"]
+  image_size: [224, 224]
+  split_seed: 42
+  batch_size: 16
+  split_manifest_path: "../results/phase6_domain_adaptation/model_b_external_adapted/split_manifest_reference.csv"
+  checkpoint_filename: "phase6_model_b_external_adapted_best.pt"
+  training_results_dir: "../results/phase6_domain_adaptation/model_b_external_adapted"
+  evaluation_results_dir: "../results/phase6_domain_adaptation/model_b_external_adapted"
+
+handwriting_phase6_c:
+  raw_dataset_root: "../data/raw/Dataset_Dysgraphia_Handwriting"
+  raw_class_folders:
+    low_potential_dysgraphia: "Low Potential Dysgraphia"
+    potential_dysgraphia: "Potential Dysgraphia"
+  processed_root: "../data/processed_phase6_c"
+  class_names: ["low_potential_dysgraphia", "potential_dysgraphia"]
+  image_size: [224, 224]
+  split_seed: 42
+  batch_size: 16
+  split_manifest_path: "../results/phase6_domain_adaptation/model_c_linegroup/split_manifest_reference.csv"
+  checkpoint_filename: "phase6_model_c_linegroup_best.pt"
+  training_results_dir: "../results/phase6_domain_adaptation/model_c_linegroup"
+  evaluation_results_dir: "../results/phase6_domain_adaptation/model_c_linegroup"
+
+handwriting_phase6_d:
+  raw_dataset_root: "../data/raw/Dataset_Dysgraphia_Handwriting"
+  raw_class_folders:
+    low_potential_dysgraphia: "Low Potential Dysgraphia"
+    potential_dysgraphia: "Potential Dysgraphia"
+  processed_root: "../data/processed_phase6_d"
+  class_names: ["low_potential_dysgraphia", "potential_dysgraphia"]
+  image_size: [224, 224]
+  split_seed: 42
+  batch_size: 16
+  split_manifest_path: "../results/phase6_domain_adaptation/model_d_mixed/split_manifest_reference.csv"
+  checkpoint_filename: "phase6_model_d_mixed_best.pt"
+  training_results_dir: "../results/phase6_domain_adaptation/model_d_mixed"
+  evaluation_results_dir: "../results/phase6_domain_adaptation/model_d_mixed"
+
+handwriting_phase6_d_augmented:
+  raw_dataset_root: "../data/raw/Dataset_Dysgraphia_Handwriting"
+  raw_class_folders:
+    low_potential_dysgraphia: "Low Potential Dysgraphia"
+    potential_dysgraphia: "Potential Dysgraphia"
+  processed_root: "../data/processed_phase6_d_aug"
+  class_names: ["low_potential_dysgraphia", "potential_dysgraphia"]
+  image_size: [224, 224]
+  split_seed: 42
+  batch_size: 16
+  split_manifest_path: "../results/phase6_domain_adaptation/model_d_augmented/split_manifest_reference.csv"
+  checkpoint_filename: "phase6_model_d_augmented_best.pt"
+  training_results_dir: "../results/phase6_domain_adaptation/model_d_augmented"
+  evaluation_results_dir: "../results/phase6_domain_adaptation/model_d_augmented"
+
 text:
   samples_csv: "../data/raw/text/samples.csv"   # expected columns: text,label
   class_names: ["low_risk", "moderate_risk", "high_risk"]

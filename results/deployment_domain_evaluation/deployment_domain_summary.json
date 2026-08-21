@@ -1,0 +1,896 @@
+{
+  "run_metadata_utc": "2026-08-20T08:55:58.989944+00:00",
+  "primary_pool_n": 29,
+  "primary_pool_subsets": [
+    "phase6_held_out",
+    "phase8_external"
+  ],
+  "secondary_pool": "phase8_followup_supporting_allnormal (6 images, 0 positives -- FPR-only evidence)",
+  "background_only_pool": "mendeley (37 images, controlled/same-dataset-family -- never used for the primary conclusion)",
+  "metrics": {
+    "by_provider": {
+      "cnn": {
+        "phase6_held_out": {
+          "failure_analysis": {
+            "n_total": 17,
+            "n_classified": 17,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 0,
+              "predicted_potential_dysgraphia": 17,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": false,
+            "normal_image_false_positive": {
+              "n_normal_examples": 8,
+              "n_false_positives": 8,
+              "false_positive_rate": 1.0
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 9,
+              "n_true_positives_recalled": 9,
+              "n_false_negatives": 0,
+              "recall": 1.0,
+              "false_negative_rate": 0.0,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                0,
+                8
+              ],
+              [
+                0,
+                9
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 0.5294117647058824,
+            "precision": 0.5294117647058824,
+            "recall": 1.0,
+            "f1": 0.6923076923076923,
+            "specificity": 0.0,
+            "recall_with_ci": {
+              "point_estimate": 1.0,
+              "n": 9,
+              "ci_95_low": 0.6637328831200572,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 1.0,
+              "n": 8,
+              "ci_95_low": 0.6305833524471808,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "phase8_external": {
+          "failure_analysis": {
+            "n_total": 12,
+            "n_classified": 12,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 0,
+              "predicted_potential_dysgraphia": 12,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": false,
+            "normal_image_false_positive": {
+              "n_normal_examples": 8,
+              "n_false_positives": 8,
+              "false_positive_rate": 1.0
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 4,
+              "n_true_positives_recalled": 4,
+              "n_false_negatives": 0,
+              "recall": 1.0,
+              "false_negative_rate": 0.0,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                0,
+                8
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 0.3333333333333333,
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "specificity": 0.0,
+            "recall_with_ci": {
+              "point_estimate": 1.0,
+              "n": 4,
+              "ci_95_low": 0.3976353643835254,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 1.0,
+              "n": 8,
+              "ci_95_low": 0.6305833524471808,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "primary_pool_combined": {
+          "failure_analysis": {
+            "n_total": 29,
+            "n_classified": 29,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 0,
+              "predicted_potential_dysgraphia": 29,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": false,
+            "normal_image_false_positive": {
+              "n_normal_examples": 16,
+              "n_false_positives": 16,
+              "false_positive_rate": 1.0
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 13,
+              "n_true_positives_recalled": 13,
+              "n_false_negatives": 0,
+              "recall": 1.0,
+              "false_negative_rate": 0.0,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                0,
+                16
+              ],
+              [
+                0,
+                13
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 0.4482758620689655,
+            "precision": 0.4482758620689655,
+            "recall": 1.0,
+            "f1": 0.6190476190476191,
+            "specificity": 0.0,
+            "recall_with_ci": {
+              "point_estimate": 1.0,
+              "n": 13,
+              "ci_95_low": 0.7529473619995292,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 1.0,
+              "n": 16,
+              "ci_95_low": 0.7940927857921773,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "phase8_followup_supporting_allnormal": {
+          "failure_analysis": {
+            "n_total": 6,
+            "n_classified": 6,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 0,
+              "predicted_potential_dysgraphia": 6,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": false,
+            "normal_image_false_positive": {
+              "n_normal_examples": 6,
+              "n_false_positives": 6,
+              "false_positive_rate": 1.0
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 0,
+              "n_true_positives_recalled": 0,
+              "n_false_negatives": 0,
+              "recall": null,
+              "false_negative_rate": null,
+              "note": "No positive-class (potential_dysgraphia) examples in this subset -- recall/FNR are undefined (0/0), not computed."
+            },
+            "confusion_matrix": null,
+            "confusion_matrix_labels": null
+          },
+          "secondary_metrics": {
+            "note": "Not enough class diversity / classified examples in this subset to compute pooled accuracy-style metrics (small-n caveat)."
+          },
+          "note": "100% normal-labeled dataset (zero potential_dysgraphia examples by design) -- informative for false-positive behavior only, never for recall."
+        }
+      },
+      "gemini_prompt_a": {
+        "phase6_held_out": {
+          "failure_analysis": {
+            "n_total": 17,
+            "n_classified": 16,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 1,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 7,
+              "predicted_potential_dysgraphia": 9,
+              "insufficient_evidence": 0,
+              "provider_error": 1
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 7,
+              "n_false_positives": 0,
+              "false_positive_rate": 0.0
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 9,
+              "n_true_positives_recalled": 9,
+              "n_false_negatives": 0,
+              "recall": 1.0,
+              "false_negative_rate": 0.0,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                7,
+                0
+              ],
+              [
+                0,
+                9
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "specificity": 1.0,
+            "recall_with_ci": {
+              "point_estimate": 1.0,
+              "n": 9,
+              "ci_95_low": 0.6637328831200572,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 0.0,
+              "n": 7,
+              "ci_95_low": 0.0,
+              "ci_95_high": 0.4096163972250034,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "phase8_external": {
+          "failure_analysis": {
+            "n_total": 12,
+            "n_classified": 12,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 9,
+              "predicted_potential_dysgraphia": 3,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 8,
+              "n_false_positives": 1,
+              "false_positive_rate": 0.125
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 4,
+              "n_true_positives_recalled": 2,
+              "n_false_negatives": 2,
+              "recall": 0.5,
+              "false_negative_rate": 0.5,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                7,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 0.75,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "specificity": 0.875,
+            "recall_with_ci": {
+              "point_estimate": 0.5,
+              "n": 4,
+              "ci_95_low": 0.06758598648854298,
+              "ci_95_high": 0.932414013511457,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 0.125,
+              "n": 8,
+              "ci_95_low": 0.0031597235312519093,
+              "ci_95_high": 0.5265096708752065,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "primary_pool_combined": {
+          "failure_analysis": {
+            "n_total": 29,
+            "n_classified": 28,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 1,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 16,
+              "predicted_potential_dysgraphia": 12,
+              "insufficient_evidence": 0,
+              "provider_error": 1
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 15,
+              "n_false_positives": 1,
+              "false_positive_rate": 0.06666666666666667
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 13,
+              "n_true_positives_recalled": 11,
+              "n_false_negatives": 2,
+              "recall": 0.8461538461538461,
+              "false_negative_rate": 0.15384615384615385,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                14,
+                1
+              ],
+              [
+                2,
+                11
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 0.8928571428571429,
+            "precision": 0.9166666666666666,
+            "recall": 0.8461538461538461,
+            "f1": 0.88,
+            "specificity": 0.9333333333333333,
+            "recall_with_ci": {
+              "point_estimate": 0.8461538461538461,
+              "n": 13,
+              "ci_95_low": 0.5455289443234423,
+              "ci_95_high": 0.9807933280174717,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 0.06666666666666667,
+              "n": 15,
+              "ci_95_low": 0.0016864302413527024,
+              "ci_95_high": 0.3194845665783033,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "phase8_followup_supporting_allnormal": {
+          "failure_analysis": {
+            "n_total": 6,
+            "n_classified": 3,
+            "n_insufficient_evidence": 3,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.5,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 1,
+              "predicted_potential_dysgraphia": 2,
+              "insufficient_evidence": 3,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 3,
+              "n_false_positives": 2,
+              "false_positive_rate": 0.6666666666666666
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 0,
+              "n_true_positives_recalled": 0,
+              "n_false_negatives": 0,
+              "recall": null,
+              "false_negative_rate": null,
+              "note": "No positive-class (potential_dysgraphia) examples in this subset -- recall/FNR are undefined (0/0), not computed."
+            },
+            "confusion_matrix": null,
+            "confusion_matrix_labels": null
+          },
+          "secondary_metrics": {
+            "note": "Not enough class diversity / classified examples in this subset to compute pooled accuracy-style metrics (small-n caveat)."
+          },
+          "note": "100% normal-labeled dataset (zero potential_dysgraphia examples by design) -- informative for false-positive behavior only, never for recall."
+        }
+      },
+      "gemini_prompt_b": {
+        "phase6_held_out": {
+          "failure_analysis": {
+            "n_total": 17,
+            "n_classified": 17,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 8,
+              "predicted_potential_dysgraphia": 9,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 8,
+              "n_false_positives": 0,
+              "false_positive_rate": 0.0
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 9,
+              "n_true_positives_recalled": 9,
+              "n_false_negatives": 0,
+              "recall": 1.0,
+              "false_negative_rate": 0.0,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                9
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "specificity": 1.0,
+            "recall_with_ci": {
+              "point_estimate": 1.0,
+              "n": 9,
+              "ci_95_low": 0.6637328831200572,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 0.0,
+              "n": 8,
+              "ci_95_low": 0.0,
+              "ci_95_high": 0.3694166475528192,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "phase8_external": {
+          "failure_analysis": {
+            "n_total": 12,
+            "n_classified": 12,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 8,
+              "predicted_potential_dysgraphia": 4,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 8,
+              "n_false_positives": 1,
+              "false_positive_rate": 0.125
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 4,
+              "n_true_positives_recalled": 3,
+              "n_false_negatives": 1,
+              "recall": 0.75,
+              "false_negative_rate": 0.25,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                7,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 0.8333333333333334,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "specificity": 0.875,
+            "recall_with_ci": {
+              "point_estimate": 0.75,
+              "n": 4,
+              "ci_95_low": 0.19412044968324343,
+              "ci_95_high": 0.9936905367902901,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 0.125,
+              "n": 8,
+              "ci_95_low": 0.0031597235312519093,
+              "ci_95_high": 0.5265096708752065,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "primary_pool_combined": {
+          "failure_analysis": {
+            "n_total": 29,
+            "n_classified": 29,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.0,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 16,
+              "predicted_potential_dysgraphia": 13,
+              "insufficient_evidence": 0,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 16,
+              "n_false_positives": 1,
+              "false_positive_rate": 0.0625
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 13,
+              "n_true_positives_recalled": 12,
+              "n_false_negatives": 1,
+              "recall": 0.9230769230769231,
+              "false_negative_rate": 0.07692307692307693,
+              "note": null
+            },
+            "confusion_matrix": [
+              [
+                15,
+                1
+              ],
+              [
+                1,
+                12
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ]
+          },
+          "secondary_metrics": {
+            "accuracy": 0.9310344827586207,
+            "precision": 0.9230769230769231,
+            "recall": 0.9230769230769231,
+            "f1": 0.9230769230769231,
+            "specificity": 0.9375,
+            "recall_with_ci": {
+              "point_estimate": 0.9230769230769231,
+              "n": 13,
+              "ci_95_low": 0.6397025647321226,
+              "ci_95_high": 0.9980543715026533,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate_with_ci": {
+              "point_estimate": 0.0625,
+              "n": 16,
+              "ci_95_low": 0.0015811117227658884,
+              "ci_95_high": 0.30232073843453183,
+              "ci_method": "Clopper-Pearson exact binomial"
+            }
+          }
+        },
+        "phase8_followup_supporting_allnormal": {
+          "failure_analysis": {
+            "n_total": 6,
+            "n_classified": 5,
+            "n_insufficient_evidence": 1,
+            "n_provider_errors": 0,
+            "insufficient_evidence_rate": 0.16666666666666666,
+            "predicted_class_distribution": {
+              "predicted_low_potential_dysgraphia": 4,
+              "predicted_potential_dysgraphia": 1,
+              "insufficient_evidence": 1,
+              "provider_error": 0
+            },
+            "both_classes_actually_predicted": true,
+            "normal_image_false_positive": {
+              "n_normal_examples": 5,
+              "n_false_positives": 1,
+              "false_positive_rate": 0.2
+            },
+            "positive_class_recall": {
+              "n_positive_examples": 0,
+              "n_true_positives_recalled": 0,
+              "n_false_negatives": 0,
+              "recall": null,
+              "false_negative_rate": null,
+              "note": "No positive-class (potential_dysgraphia) examples in this subset -- recall/FNR are undefined (0/0), not computed."
+            },
+            "confusion_matrix": null,
+            "confusion_matrix_labels": null
+          },
+          "secondary_metrics": {
+            "note": "Not enough class diversity / classified examples in this subset to compute pooled accuracy-style metrics (small-n caveat)."
+          },
+          "note": "100% normal-labeled dataset (zero potential_dysgraphia examples by design) -- informative for false-positive behavior only, never for recall."
+        }
+      }
+    },
+    "mendeley_background_only": {
+      "note": "BACKGROUND ONLY. Same dataset family/visual style as CNN training data, not a realistic-photo test. Never used to justify this script's primary conclusion.",
+      "source_file": "results\\gemini_mendeley_evaluation\\evaluation_summary.json",
+      "raw_summary": {
+        "framing_reminder": "Leakage-controlled for Gemini (never touched by any Gemini decision), NOT an independent out-of-distribution generalization test -- same dataset family/visual style as the CNN's own training data. Results speak to sensitivity on this dataset's visual style, not realistic-photo robustness.",
+        "labels_are_dataset_provided_labels_not_independently_clinically_verified": true,
+        "cnn_baseline_on_this_split": {
+          "n": 37,
+          "confusion_matrix": [
+            [
+              18,
+              2
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "accuracy": {
+            "point_estimate": 0.8648648648648649,
+            "n": 37,
+            "ci_95_low": 0.7122522026894278,
+            "ci_95_high": 0.954628007658006,
+            "ci_method": "Clopper-Pearson exact binomial"
+          },
+          "recall_sensitivity": {
+            "point_estimate": 0.8235294117647058,
+            "n": 17,
+            "ci_95_low": 0.5656821271557161,
+            "ci_95_high": 0.962014931929374,
+            "ci_method": "Clopper-Pearson exact binomial"
+          },
+          "specificity": {
+            "point_estimate": 0.9,
+            "n": 20,
+            "ci_95_low": 0.6830172859809177,
+            "ci_95_high": 0.9876514728297052,
+            "ci_method": "Clopper-Pearson exact binomial"
+          }
+        },
+        "per_prompt_gemini_metrics": {
+          "A_baseline": {
+            "prompt_variant": "A_baseline",
+            "n_total": 37,
+            "n_classified": 36,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 1,
+            "confusion_matrix": [
+              [
+                20,
+                0
+              ],
+              [
+                3,
+                13
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ],
+            "accuracy": {
+              "point_estimate": 0.9166666666666666,
+              "n": 36,
+              "ci_95_low": 0.7753102394430269,
+              "ci_95_high": 0.9824735040760655,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "recall_sensitivity": {
+              "point_estimate": 0.8125,
+              "n": 16,
+              "ci_95_low": 0.5435434537683882,
+              "ci_95_high": 0.9595262660940541,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "specificity": {
+              "point_estimate": 1.0,
+              "n": 20,
+              "ci_95_low": 0.8315665290169147,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate": {
+              "point_estimate": 0.0,
+              "n": 20,
+              "ci_95_low": 0.0,
+              "ci_95_high": 0.1684334709830853,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_negative_rate": {
+              "point_estimate": 0.1875,
+              "n": 16,
+              "ci_95_low": 0.04047373390594588,
+              "ci_95_high": 0.45645654623161164,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "precision": {
+              "point_estimate": 1.0,
+              "n": 13,
+              "ci_95_low": 0.7529473619995292,
+              "ci_95_high": 1.0,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "f1_point_estimate": 0.896551724137931,
+            "f1_ci_note": "F1 is a ratio of correlated counts; no binomial CI is reported for it (bootstrap CI would be needed for a rigorous interval, not computed here).",
+            "paired_cnn_vs_gemini": {
+              "n_paired": 36,
+              "both_correct": 29,
+              "both_incorrect": 1,
+              "gemini_only_correct": 4,
+              "cnn_only_correct": 2,
+              "mcnemar_exact_p_value": 0.6875,
+              "interpretation": "p < 0.05 indicates the two models' error patterns differ significantly (exact binomial test on discordant pairs)."
+            }
+          },
+          "B_structured": {
+            "prompt_variant": "B_structured",
+            "n_total": 37,
+            "n_classified": 36,
+            "n_insufficient_evidence": 0,
+            "n_provider_errors": 1,
+            "confusion_matrix": [
+              [
+                19,
+                1
+              ],
+              [
+                5,
+                11
+              ]
+            ],
+            "confusion_matrix_labels": [
+              "low_potential_dysgraphia(0)",
+              "potential_dysgraphia(1)"
+            ],
+            "accuracy": {
+              "point_estimate": 0.8333333333333334,
+              "n": 36,
+              "ci_95_low": 0.6718840679570821,
+              "ci_95_high": 0.9362798663916143,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "recall_sensitivity": {
+              "point_estimate": 0.6875,
+              "n": 16,
+              "ci_95_low": 0.4133793635486413,
+              "ci_95_high": 0.8898300452828826,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "specificity": {
+              "point_estimate": 0.95,
+              "n": 20,
+              "ci_95_low": 0.7512672372279723,
+              "ci_95_high": 0.9987349105020502,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_positive_rate": {
+              "point_estimate": 0.05,
+              "n": 20,
+              "ci_95_low": 0.0012650894979498051,
+              "ci_95_high": 0.2487327627720277,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "false_negative_rate": {
+              "point_estimate": 0.3125,
+              "n": 16,
+              "ci_95_low": 0.11016995471711746,
+              "ci_95_high": 0.5866206364513586,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "precision": {
+              "point_estimate": 0.9166666666666666,
+              "n": 12,
+              "ci_95_low": 0.6152038348490559,
+              "ci_95_high": 0.9978924067681397,
+              "ci_method": "Clopper-Pearson exact binomial"
+            },
+            "f1_point_estimate": 0.7857142857142857,
+            "f1_ci_note": "F1 is a ratio of correlated counts; no binomial CI is reported for it (bootstrap CI would be needed for a rigorous interval, not computed here).",
+            "paired_cnn_vs_gemini": {
+              "n_paired": 36,
+              "both_correct": 27,
+              "both_incorrect": 2,
+              "gemini_only_correct": 3,
+              "cnn_only_correct": 4,
+              "mcnemar_exact_p_value": 1.0,
+              "interpretation": "p < 0.05 indicates the two models' error patterns differ significantly (exact binomial test on discordant pairs)."
+            }
+          }
+        },
+        "n_error_rows": 11,
+        "consistency_run": true,
+        "unified_vision_provider_unchanged": "cnn"
+      }
+    }
+  }
+}

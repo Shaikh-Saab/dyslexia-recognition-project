@@ -1,0 +1,151 @@
+{
+  "frozen_prompt_used": "B_structured",
+  "n_images": 6,
+  "runs_per_image": 3,
+  "n_images_insufficient_data": 0,
+  "n_images_evaluable": 6,
+  "mean_risk_level_agreement_rate": 0.6666666666666666,
+  "mean_binary_classification_agreement_rate": 0.6666666666666666,
+  "mean_risk_score_stdev": 0.013089531784944807,
+  "note": "risk_level agreement and binary_classification agreement are reported separately -- Phase 8 showed these can differ (e.g. moderate<->high fluctuation is not a classification failure).",
+  "per_image": {
+    "commons_german_shopping_list.jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.0
+    },
+    "commons_postit_household.jpg": {
+      "runs": [
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.68,
+          "error": null
+        },
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.68,
+          "error": null
+        },
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.65,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.014142135623730965
+    },
+    "flickr_recipes_index_card.jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.12,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.01414213562373095
+    },
+    "flickr_prescription_note.jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.1,
+          "error": null
+        },
+        {
+          "risk_level": "insufficient_evidence",
+          "risk_score": 0.1,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.12,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": false,
+      "binary_classification_unanimous": false,
+      "risk_score_stdev": 0.009428090415820628
+    },
+    "flickr_hipster_organizer.jpg": {
+      "runs": [
+        {
+          "risk_level": "insufficient_evidence",
+          "risk_score": 0.1,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.2,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": false,
+      "binary_classification_unanimous": false,
+      "risk_score_stdev": 0.040824829046386304
+    },
+    "flickr_the_dream.jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.0
+    }
+  }
+}

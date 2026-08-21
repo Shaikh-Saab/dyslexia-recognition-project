@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "epochs_configured": 30,
+  "epochs_run": 8,
+  "best_epoch": 1,
+  "best_val_loss": 0.7977634507256586,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "early_stopping_patience": 7,
+  "batch_size": 16,
+  "image_size": [
+    224,
+    224
+  ],
+  "hf_checkpoint": "microsoft/swin-tiny-patch4-window7-224",
+  "freeze_backbone": true,
+  "num_classes": 2,
+  "class_names_index_order": [
+    "low_potential_dysgraphia",
+    "potential_dysgraphia"
+  ],
+  "train_class_counts": {
+    "low_potential_dysgraphia": 629,
+    "potential_dysgraphia": 297
+  },
+  "class_weights": [
+    0.7360890507698059,
+    1.558922529220581
+  ],
+  "checkpoint_path": "models\\cnn\\phase6_model_c_linegroup_best.pt",
+  "elapsed_seconds": 525.5
+}

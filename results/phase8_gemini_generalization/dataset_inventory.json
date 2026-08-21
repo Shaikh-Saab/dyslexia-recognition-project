@@ -1,0 +1,410 @@
+{
+  "n_images_total": 15,
+  "n_included": 12,
+  "n_excluded": 3,
+  "per_image_audit": [
+    {
+      "filename": "commons_2000_notebook.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 327974,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1280,
+      "height": 960,
+      "aspect_ratio": 1.3333333333333333,
+      "perceptual_hash_hex": "007f7f7f7f7f7f00",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 40,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          103.58483488562645,
+          99.72876214960648,
+          95.18577528208135
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -6.471023235535114
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_bullet_journal.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 2658599,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 4032,
+      "height": 3024,
+      "aspect_ratio": 1.3333333333333333,
+      "perceptual_hash_hex": "003c7c7e3e7f7f00",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 10,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          90.3097121670856,
+          65.63896164177831,
+          58.269861059296986
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -19.70447584513498
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_cursive_notebook.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 635734,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1875,
+      "height": 361,
+      "aspect_ratio": 5.193905817174516,
+      "perceptual_hash_hex": "ff01007f7f0700fc",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 5,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          130.03442231231762,
+          136.6820808116419,
+          149.58304444052726
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 16.224792878547504
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_georgian_handwriting.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 302310,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1280,
+      "height": 960,
+      "aspect_ratio": 1.3333333333333333,
+      "perceptual_hash_hex": "ffff3dff003e0000",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 20,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          100.52015082871374,
+          100.90228212848581,
+          101.0361988912964
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.3249824126966274
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_notiz.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 133998,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 700,
+      "height": 669,
+      "aspect_ratio": 1.046337817638266,
+      "perceptual_hash_hex": "c07eff0b0fffbf00",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 8,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          142.6634455943736,
+          145.50302475841957,
+          148.33242609640345
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 4.249190920006868
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "flickr_britney_homework.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 79461,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 355,
+      "height": 500,
+      "aspect_ratio": 0.71,
+      "perceptual_hash_hex": "ff838181838181ff",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 29,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          168.6385765705592,
+          170.82912167427364,
+          176.87762069093472
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 7.143771568518304
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "flickr_letter_to_santa_1990.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 213747,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1024,
+      "height": 785,
+      "aspect_ratio": 1.3044585987261146,
+      "perceptual_hash_hex": "f080818f8fecfbff",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 6,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          204.43230595230838,
+          177.06415544132685,
+          143.9379643362658
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -46.81026636055182
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "flickr_mom_todo_list.jpg",
+      "folder": "normal",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 418397,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1024,
+      "height": 858,
+      "aspect_ratio": 1.1934731934731935,
+      "perceptual_hash_hex": "003e7e7f7e7e7e00",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 9,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          110.86660372579271,
+          99.62106063048334,
+          94.57046077325167
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -10.673371404886367
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_dysgraphia1_pangram.jpg",
+      "folder": "potential_dysgraphia",
+      "provisional_label": "potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 589375,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 3518,
+      "height": 1337,
+      "aspect_ratio": 2.631264023934181,
+      "perceptual_hash_hex": "0000007cc6feffff",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 7,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          121.29350710108605,
+          122.10676691729323,
+          119.27346079484425
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -2.4266762143453775
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_dysgraphia_motor_effort.jpg",
+      "folder": "potential_dysgraphia",
+      "provisional_label": "potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 95659,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 500,
+      "height": 375,
+      "aspect_ratio": 1.3333333333333333,
+      "perceptual_hash_hex": "c0b0f8f0f0f0e0f0",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 1,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          120.52115242270683,
+          121.510618914764,
+          119.24827762910664
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -1.767608039628783
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_dyslexia_handwriting_greek.jpg",
+      "folder": "potential_dysgraphia",
+      "provisional_label": "potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 539946,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1641,
+      "height": 2540,
+      "aspect_ratio": 0.6460629921259843,
+      "perceptual_hash_hex": "fffefefe9c808000",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 8,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          176.33892231328315,
+          172.03849832260107,
+          188.34328362885267
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 14.154573310910564
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_ukazka_rukopisu_dysgrafie.jpg",
+      "folder": "potential_dysgraphia",
+      "provisional_label": "potential_dysgraphia",
+      "inclusion_status": "included",
+      "file_size_bytes": 1136595,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 3058,
+      "height": 1867,
+      "aspect_ratio": 1.6379217996786288,
+      "perceptual_hash_hex": "07070f0f0f1f0f0f",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 1,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          102.62992527173913,
+          108.16753283514493,
+          110.9866649682971
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 5.5879359148550805
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "commons_homework.jpg",
+      "folder": "excluded",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "excluded",
+      "file_size_bytes": 196245,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1280,
+      "height": 846,
+      "aspect_ratio": 1.5130023640661938,
+      "perceptual_hash_hex": "c0e0e0f6777ff5e0",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 1,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          50.10633942030346,
+          35.70450028948316,
+          25.9830717553111
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -16.92234809958221
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "flickr_exam_answer_sheet.jpg",
+      "folder": "excluded",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "excluded",
+      "file_size_bytes": 108567,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1024,
+      "height": 768,
+      "aspect_ratio": 1.3333333333333333,
+      "perceptual_hash_hex": "1f1f3f3d3f3f1d05",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 1,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          107.01186604349337,
+          103.10596778554599,
+          103.29514465603152
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -1.763772258488146
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "flickr_notebook_page3.jpg",
+      "folder": "excluded",
+      "provisional_label": "low_potential_dysgraphia",
+      "inclusion_status": "excluded",
+      "file_size_bytes": 192497,
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1024,
+      "height": 843,
+      "aspect_ratio": 1.2147093712930013,
+      "perceptual_hash_hex": "cf80e0eceee4e0e0",
+      "content_occupancy_fraction": 1.0,
+      "computed_estimated_line_count": 1,
+      "computed_ink_color": {
+        "mean_ink_rgb": [
+          166.25987220700878,
+          152.5682620946938,
+          136.30001587490574
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -23.114051275945542
+      },
+      "corrupt": false
+    }
+  ],
+  "within_set_duplicate_groups": {},
+  "within_set_near_duplicate_pairs_for_review": [
+    {
+      "file_a": "commons_2000_notebook.jpg",
+      "file_b": "commons_bullet_journal.jpg",
+      "hamming_distance": 8
+    },
+    {
+      "file_a": "commons_2000_notebook.jpg",
+      "file_b": "flickr_mom_todo_list.jpg",
+      "hamming_distance": 6
+    },
+    {
+      "file_a": "commons_bullet_journal.jpg",
+      "file_b": "flickr_mom_todo_list.jpg",
+      "hamming_distance": 6
+    }
+  ],
+  "cross_class_duplicate_violations": [],
+  "cross_phase7_duplicate_check": {
+    "n_phase7_images_compared": 60,
+    "violations": []
+  },
+  "hashing_method": "64-bit average hash (ml.analysis.hashing.perceptual_hash), same method as Phase 4/6.",
+  "duplicate_thresholds": {
+    "exact": 0,
+    "near_duplicate_review": 10
+  }
+}

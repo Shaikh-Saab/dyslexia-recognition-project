@@ -1,0 +1,44 @@
+[
+  {
+    "filename": "commons_german_shopping_list.jpg",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7447964549064636,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_postit_household.jpg",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.6092260479927063,
+    "cnn_error": null
+  },
+  {
+    "filename": "flickr_recipes_index_card.jpg",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7294660210609436,
+    "cnn_error": null
+  },
+  {
+    "filename": "flickr_prescription_note.jpg",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7490662336349487,
+    "cnn_error": null
+  },
+  {
+    "filename": "flickr_hipster_organizer.jpg",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.5041816234588623,
+    "cnn_error": null
+  },
+  {
+    "filename": "flickr_the_dream.jpg",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7012953758239746,
+    "cnn_error": null
+  }
+]

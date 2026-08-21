@@ -1,0 +1,615 @@
+[
+  {
+    "filename": "commons_german_shopping_list.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "condition_category": "rotation",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is written in a fluent, legible cursive-print hybrid style.",
+      "Letter sizes and shapes are highly consistent throughout the document.",
+      "Line spacing and word spacing are well-organized, maintaining a clear vertical list structure.",
+      "Baselines are generally stable, with only minor natural slanting on some lines.",
+      "Strokes appear smooth and continuous, indicating good writing speed and motor control.",
+      "No significant crowding, erratic overwriting, or severe letter malformations are present."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "This assessment is preliminary and non-diagnostic.",
+      "The analysis is based on a single, informal list, which may not reflect the writer's handwriting in other contexts (e.g., formal writing, timed tasks).",
+      "Normal variations in handwriting can overlap with or mimic potential indicators of learning difficulties."
+    ],
+    "timestamp_utc": "2026-08-20T03:24:24.186055+00:00",
+    "latency_seconds": 9.174328900000546,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_german_shopping_list.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "condition_category": "rotation",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Fluent cursive-print hybrid script with consistent letter formation.",
+      "Excellent baseline alignment maintained across all lines on unruled paper.",
+      "Consistent spacing between letters and words.",
+      "Highly legible characters with stable stroke control and uniform pen pressure.",
+      "Natural variation in capital letter sizes (e.g., 'S', 'K') typical of a practiced, fluent hand."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Fold lines in the paper",
+        "Slight perspective angle"
+      ]
+    },
+    "limitations": [
+      "The sample consists of a list of isolated words and short phrases rather than continuous narrative prose.",
+      "Static image analysis cannot evaluate dynamic writing features such as pen pressure, velocity, or grip.",
+      "Assessment is based on a single writing sample."
+    ],
+    "timestamp_utc": "2026-08-20T03:24:30.641525+00:00",
+    "latency_seconds": 6.452522000006866,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_german_shopping_list.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "C_structured_quality_aware",
+    "condition_category": "rotation",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Fluent mixed cursive and print style handwriting.",
+      "Generally consistent letter sizes with clear distinction between uppercase and lowercase letters.",
+      "Slight baseline drift, which is typical for unruled paper.",
+      "Some simplified letter forms consistent with rapid, mature writing.",
+      "Good overall legibility and consistent spacing between words."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Slight shadow on the right side of the paper",
+        "Creases from folded paper"
+      ]
+    },
+    "limitations": [
+      "Assessment is based on a single shopping list sample on unruled paper.",
+      "No dynamic writing features (speed, pen pressure, grip) can be evaluated from a static image.",
+      "The sample is written in German, which may influence specific letter-joining styles."
+    ],
+    "timestamp_utc": "2026-08-20T03:24:38.923565+00:00",
+    "latency_seconds": 8.279452100003255,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_postit_household.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "condition_category": "rotation",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "moderate",
+    "observations": [
+      "Highly inconsistent letter sizes across different lines, ranging from very large characters in '4x Rosen' to tiny, cramped script at the bottom left.",
+      "Irregular baseline alignment with text lines slanting, curving, or tilting upward and downward.",
+      "Frequent use of hand-drawn boxes, borders, and wavy underlines to segment and organize the text.",
+      "Inconsistent mixture of print and cursive styles, sometimes within the same word.",
+      "Significant crowding of letters and words, particularly near the margins and within the hand-drawn boundaries.",
+      "Variable letter formation, with some characters appearing highly irregular, rushed, or partially illegible."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The writing is on a small, unlined sticky note, which naturally restricts space and can artificially induce crowding, disorganization, and baseline drift.",
+      "The informal, shorthand nature of a personal list often leads to rushed writing that does not accurately represent a writer's optimal handwriting ability.",
+      "A single, informal sample is insufficient to establish a persistent pattern of handwriting difficulties.",
+      "Normal variations due to haste, fatigue, or writing posture can produce similar characteristics and cannot be distinguished from clinical indicators without formal assessment."
+    ],
+    "timestamp_utc": "2026-08-20T03:25:40.071215+00:00",
+    "latency_seconds": 61.14056030000211,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_postit_household.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "condition_category": "rotation",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.72,
+    "confidence": "high",
+    "observations": [
+      "Highly inconsistent letter sizing, with some words written in very large characters (e.g., '4x ROSen') and others in much smaller script.",
+      "Frequent mixing of uppercase and lowercase letters within individual words (e.g., 'ROSen', 'Buho').",
+      "Irregular baseline alignment, with lines of text slanting, curving, and drifting vertically.",
+      "Extensive use of hand-drawn boxes, dividers, and enclosures to organize and segment the text, indicating potential challenges with spatial planning.",
+      "Inconsistent letter formation, particularly visible in the varying structures of the letter 'S' and 'd'.",
+      "Variable spacing between letters and words, ranging from tightly crowded characters to wide gaps."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The writing is on unruled paper, which naturally increases the likelihood of baseline drift.",
+      "The text appears to be a quick, informal personal note or shopping list, which typically exhibits less care and consistency than formal writing.",
+      "Assessment is based on a single, brief handwriting sample, which cannot establish a persistent or chronic pattern."
+    ],
+    "timestamp_utc": "2026-08-20T03:25:50.999247+00:00",
+    "latency_seconds": 10.924908700006199,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_postit_household.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "C_structured_quality_aware",
+    "condition_category": "rotation",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "high",
+    "observations": [
+      "Inconsistent letter sizing, with extreme variations between large and small characters (e.g., '4x ROSen' compared to surrounding text).",
+      "Frequent mixing of uppercase and lowercase letters within single words (e.g., 'ROSen', 'Buho').",
+      "Highly unstable baselines, with lines of text slanting and curving unpredictably.",
+      "Irregular spatial organization, with words squeezed into margins, written vertically, or enclosed in hand-drawn boxes.",
+      "Inconsistent mixture of cursive and print styles throughout the sample.",
+      "Evidence of heavy pressure, overwriting, and frequent self-corrections."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Slight perspective tilt",
+        "Finger visible at the bottom edge of the frame"
+      ]
+    },
+    "limitations": [
+      "The writing sample is an informal, rushed personal note/list, which naturally exhibits less care than formal writing.",
+      "The small physical size of the sticky note restricts writing space, which may artificially induce crowding and irregular layout choices.",
+      "No standardized writing prompt, baseline, or ruled lines are present to evaluate structured writing performance."
+    ],
+    "timestamp_utc": "2026-08-20T03:26:08.553122+00:00",
+    "latency_seconds": 17.549943700010772,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_recipes_index_card.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "condition_category": "blur",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "insufficient_evidence",
+    "risk_score": 0.0,
+    "confidence": "low",
+    "observations": [
+      "Handwriting is written on overlapping recipe cards.",
+      "Significant perspective distortion due to the camera angle.",
+      "Shallow depth of field causes most of the text to be blurry and out of focus.",
+      "The bottom panel of the image contains only a side view of stacked papers with no visible handwriting."
+    ],
+    "image_quality": {
+      "adequate": false,
+      "issues": [
+        "Severe perspective skew",
+        "Shallow depth of field and blur",
+        "Overlapping and partially obscured text",
+        "Incomplete handwriting samples"
+      ]
+    },
+    "limitations": [
+      "The photographic angle and focus limitations prevent accurate measurement of spacing, alignment, and letter size consistency.",
+      "The sample is highly fragmented and partially illegible due to image capture conditions."
+    ],
+    "timestamp_utc": "2026-08-20T03:26:19.434734+00:00",
+    "latency_seconds": 10.87803609999537,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_recipes_index_card.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "condition_category": "blur",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting displays highly consistent letter formation and clear legibility.",
+      "Excellent alignment to the printed horizontal baselines on the index cards.",
+      "Consistent spacing between words and individual letters.",
+      "Uniform letter sizing with well-proportioned ascenders and descenders.",
+      "Stable line flow across the visible portions of the text."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Shallow depth of field causing blur on the foreground and background text",
+        "Angled perspective of the recipe cards",
+        "Warm, dim lighting with a strong yellow color cast"
+      ]
+    },
+    "limitations": [
+      "The shallow depth of field leaves substantial portions of the handwriting out of focus.",
+      "The perspective angle limits precise geometric measurement of letter slant and spacing.",
+      "The sample consists of short recipe ingredients, which may not reflect natural, continuous, or rapid writing patterns."
+    ],
+    "timestamp_utc": "2026-08-20T03:26:25.332633+00:00",
+    "latency_seconds": 5.896598000006634,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_recipes_index_card.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "C_structured_quality_aware",
+    "condition_category": "blur",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.12,
+    "confidence": "moderate",
+    "observations": [
+      "The handwriting demonstrates consistent alignment with the printed lines on the index cards.",
+      "Letter formation is highly legible, regular, and stable in the in-focus regions.",
+      "Word and letter spacing are uniform and well-proportioned.",
+      "The writing shows a consistent mix of print and cursive elements with stable letter sizes."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Shallow depth of field resulting in significant blur in the foreground and background.",
+        "Oblique camera angle causing perspective distortion.",
+        "Warm, low-contrast lighting."
+      ]
+    },
+    "limitations": [
+      "Only narrow bands of the text are in sharp focus, limiting the total amount of assessable writing.",
+      "The angled perspective prevents a complete assessment of vertical alignment and overall page layout.",
+      "The sample consists of short recipe ingredients rather than continuous narrative prose."
+    ],
+    "timestamp_utc": "2026-08-20T03:26:32.123166+00:00",
+    "latency_seconds": 6.789072200001101,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_prescription_note.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "condition_category": "photograph_difficult",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "insufficient_evidence",
+    "risk_score": 0.1,
+    "confidence": "high",
+    "observations": [
+      "The image contains a yellow sticky note with the handwritten text: 'Get repeat prescription today!'",
+      "The text is written in print style using a thick black marker.",
+      "The letters are highly legible, with clear word spacing and stable letter formation within this very brief sample."
+    ],
+    "image_quality": {
+      "adequate": false,
+      "issues": [
+        "Extremely limited quantity of handwriting (only four words), which is insufficient to perform a meaningful or reliable screening for writing difficulties or dysgraphia."
+      ]
+    },
+    "limitations": [
+      "A four-word sample is insufficient to evaluate writing fluency, fatigue, baseline drift over multiple lines, or spatial organization.",
+      "The writing is on a sticky note, which does not reflect standard academic or functional writing conditions.",
+      "This assessment is strictly preliminary and non-diagnostic."
+    ],
+    "timestamp_utc": "2026-08-20T03:26:46.262086+00:00",
+    "latency_seconds": 14.136261100007687,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_prescription_note.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "condition_category": "photograph_difficult",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.12,
+    "confidence": "moderate",
+    "observations": [
+      "Highly legible print handwriting using a thick black marker.",
+      "Consistent letter size and spacing between words.",
+      "Clear letter formation with standard stroke shapes.",
+      "Slight upward slant relative to the paper's horizontal axis, but overall alignment is stable."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "reflection_or_glare",
+        "perspective_distortion"
+      ]
+    },
+    "limitations": [
+      "Very short sample size (only four words), which limits the ability to assess long-term writing fatigue or consistency across a larger text body.",
+      "The writing surface (sticky note on a window) is non-standard and may affect natural writing posture."
+    ],
+    "timestamp_utc": "2026-08-20T03:26:54.017203+00:00",
+    "latency_seconds": 7.753661900002044,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_prescription_note.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "C_structured_quality_aware",
+    "condition_category": "photograph_difficult",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.12,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print script with clear, well-defined letter forms.",
+      "Consistent letter sizing and spacing between words.",
+      "Slight upward baseline slant relative to the paper edge, which is a common and normal variation.",
+      "Consistent stroke thickness and deliberate execution of letters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Tilted orientation of the sticky note relative to the camera frame.",
+        "Reflections and glare from the glass window surface."
+      ]
+    },
+    "limitations": [
+      "Extremely limited sample size consisting of only four words.",
+      "Writing on a vertical or semi-vertical surface (window) may alter typical writing mechanics compared to writing on a flat desk."
+    ],
+    "timestamp_utc": "2026-08-20T03:27:00.527433+00:00",
+    "latency_seconds": 6.508843100004015,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_hipster_organizer.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "condition_category": "clutter",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "insufficient_evidence",
+    "risk_score": 0.2,
+    "confidence": "low",
+    "observations": [
+      "Handwriting is captured at an oblique angle, causing perspective distortion.",
+      "The text consists of short, abbreviated bullet points and dates rather than continuous prose.",
+      "Several words are heavily crossed out, indicating self-correction.",
+      "The writing size is small and some parts are slightly out of focus due to camera distance."
+    ],
+    "image_quality": {
+      "adequate": false,
+      "issues": [
+        "perspective distortion",
+        "distance from camera",
+        "limited text quantity",
+        "slight blur"
+      ]
+    },
+    "limitations": [
+      "The oblique angle of the photograph distorts the baseline and letter slant.",
+      "The small quantity of text prevents assessment of consistency across multiple lines or paragraphs.",
+      "The informal, note-taking nature of the writing naturally leads to more hurried and irregular formations, which is normal variation.",
+      "Lack of standardized writing task limits comparison."
+    ],
+    "timestamp_utc": "2026-08-20T03:27:09.307836+00:00",
+    "latency_seconds": 8.777846600001794,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_hipster_organizer.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "condition_category": "clutter",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "insufficient_evidence",
+    "risk_score": 0.0,
+    "confidence": "low",
+    "observations": [
+      "Handwriting is visible on small cards but is captured from a distance and at an angle.",
+      "Text appears to contain dates (e.g., '2/15/05') and short notes or tasks.",
+      "Some words are crossed out."
+    ],
+    "image_quality": {
+      "adequate": false,
+      "issues": [
+        "The handwriting sample is too far from the camera, making detailed stroke analysis difficult.",
+        "Perspective distortion due to the oblique angle of the photograph.",
+        "Low resolution and slight blur on the text area limits the ability to assess fine motor control features."
+      ]
+    },
+    "limitations": [
+      "The camera distance and angle prevent a detailed assessment of letter formation, line stability, and pen pressure.",
+      "The quantity of legible text is limited."
+    ],
+    "timestamp_utc": "2026-08-20T03:27:16.384898+00:00",
+    "latency_seconds": 7.075533900002483,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_hipster_organizer.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "C_structured_quality_aware",
+    "condition_category": "clutter",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "insufficient_evidence",
+    "risk_score": 0.0,
+    "confidence": "low",
+    "observations": [
+      "The image contains handwritten notes, dates, and bullet points on a small card.",
+      "Some text lines are crossed out.",
+      "The writing appears to be a mix of print and cursive styles."
+    ],
+    "image_quality": {
+      "adequate": false,
+      "issues": [
+        "Significant distance between the camera and the handwriting",
+        "Perspective distortion due to the oblique angle of the photograph",
+        "Soft focus and low pixel resolution on the text itself"
+      ]
+    },
+    "limitations": [
+      "The handwriting is too small and distant to evaluate fine motor characteristics such as line stability, letter formation, or pen pressure.",
+      "The oblique angle of the card distorts the natural baseline and slant of the writing.",
+      "The quantity of clear, un-obscured text is insufficient for a reliable assessment."
+    ],
+    "timestamp_utc": "2026-08-20T03:27:24.109765+00:00",
+    "latency_seconds": 7.723721999995178,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_the_dream.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "A_baseline",
+    "condition_category": "clear",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.45,
+    "confidence": "moderate",
+    "observations": [
+      "Inconsistent letter sizes within words, with some letters appearing disproportionately larger or smaller than adjacent ones.",
+      "Slight baseline drift, where lines of text do not maintain a strictly horizontal path.",
+      "Multiple instances of self-correction, including crossed-out words and overwritten characters.",
+      "Variable spacing between words, with some words closely crowded and others more widely spaced.",
+      "Irregularity in letter formations, particularly visible in letters like 'k', 'g', and 'f'."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "Analysis is based on a single static image without dynamic stroke, speed, or pressure data.",
+      "The writing sample is relatively short, limiting the ability to assess consistency over longer passages.",
+      "No information is available regarding the writing environment, surface, or physical posture of the writer.",
+      "Observed characteristics can be typical of normal handwriting variation, fatigue, or writing in a hurry."
+    ],
+    "timestamp_utc": "2026-08-20T03:27:32.787847+00:00",
+    "latency_seconds": 8.675307500001509,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_the_dream.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "B_structured",
+    "condition_category": "clear",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly legible print handwriting with consistent letter formation.",
+      "Generally stable alignment to the baseline with minor variations.",
+      "Consistent spacing between words and letters throughout the sample.",
+      "Presence of a few self-corrections/cross-outs.",
+      "Consistent letter sizing and clear distinction between uppercase and lowercase letters."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "Assessment is based on a single static image of a short writing sample.",
+      "Cannot assess writing speed, grip, posture, or physical fatigue.",
+      "This is a preliminary screening tool and not a clinical diagnostic assessment."
+    ],
+    "timestamp_utc": "2026-08-20T03:27:40.528876+00:00",
+    "latency_seconds": 7.7397755999991205,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_the_dream.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "prompt_variant": "C_structured_quality_aware",
+    "condition_category": "clear",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "high",
+    "observations": [
+      "The handwriting is predominantly print with some cursive connections.",
+      "Overall legibility is high, with clear word boundaries and consistent spacing.",
+      "Minor baseline drift is present, but lines remain generally horizontal.",
+      "Presence of a few self-corrections/cross-outs, indicating active monitoring during writing.",
+      "Letter sizes show minor variations but remain mostly consistent."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Slight perspective distortion due to camera angle"
+      ]
+    },
+    "limitations": [
+      "Analysis is based on a single, brief static image of handwriting.",
+      "No dynamic writing features (such as pen pressure, stroke order, or speed) can be evaluated.",
+      "Environmental and situational factors of the writer are unknown."
+    ],
+    "timestamp_utc": "2026-08-20T03:27:49.597596+00:00",
+    "latency_seconds": 9.067430199997034,
+    "retries": 0,
+    "error": null
+  }
+]

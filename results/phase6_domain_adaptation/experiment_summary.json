@@ -1,0 +1,107 @@
+{
+  "phase": "Phase 6: Controlled Domain-Adaptation / Multi-Line-Aware Retraining",
+  "decision_category": "D - Overfitting (C/D/D_augmented); Model B partial/insufficient, not deployed",
+  "baseline_checkpoint": "models/cnn/handwriting_cnn_leakage_free_best.pt (untouched, SHA-256 verified)",
+  "candidate_checkpoints": [
+    "models/cnn/phase6_model_b_external_adapted_best.pt",
+    "models/cnn/phase6_model_c_linegroup_best.pt",
+    "models/cnn/phase6_model_d_mixed_best.pt",
+    "models/cnn/phase6_model_d_augmented_best.pt"
+  ],
+  "external_split": {
+    "n_total": 60,
+    "n_groups": 55,
+    "dev": {
+      "count": 41,
+      "percentage": 70.6896551724138,
+      "class_counts": {
+        "low_potential_dysgraphia": 20,
+        "potential_dysgraphia": 21
+      }
+    },
+    "held_out": {
+      "count": 17,
+      "percentage": 29.310344827586203,
+      "class_counts": {
+        "potential_dysgraphia": 9,
+        "low_potential_dysgraphia": 8
+      }
+    }
+  },
+  "leakage_verification": {
+    "exact_duplicate_violations": 0,
+    "confirmed_duplicate_group_violations": 0,
+    "near_duplicate_group_violations": 0,
+    "offending_groups": {
+      "exact_duplicate": [],
+      "confirmed_group": [],
+      "near_duplicate_group": []
+    }
+  },
+  "representation_consistency_summary": {
+    "population_1_internal_training": {
+      "aspect_ratio": {
+        "mean": 6.854603968083469,
+        "std": 2.1838815726877074
+      },
+      "content_occupancy_fraction": {
+        "mean": 0.8582529715230497,
+        "std": 0.0844051689086705
+      },
+      "estimated_line_count": {
+        "mean": 3.95,
+        "std": 2.0316249653910043
+      },
+      "final_224_content_occupancy": {
+        "mean": 0.14183035714285716,
+        "std": 0.05351133161870617
+      },
+      "n": 100
+    },
+    "population_2_external_full_page_dev": {
+      "aspect_ratio": {
+        "mean": 1.220885105740354,
+        "std": 0.6055784892369234
+      },
+      "content_occupancy_fraction": {
+        "mean": 0.9991140506163128,
+        "std": 0.005440905692287122
+      },
+      "estimated_line_count": {
+        "mean": 16.0,
+        "std": 11.096033129885301
+      },
+      "final_224_content_occupancy": {
+        "mean": 0.6798780487804879,
+        "std": 0.15029966561273767
+      },
+      "n": 41
+    },
+    "population_3_external_line_group_crops": {
+      "aspect_ratio": {
+        "mean": 22.96912477081512,
+        "std": 122.31543302710865
+      },
+      "content_occupancy_fraction": {
+        "mean": 0.9775788758804626,
+        "std": 0.08021826986420587
+      },
+      "estimated_line_count": {
+        "mean": 3.1091877496671105,
+        "std": 2.7955277686624003
+      },
+      "final_224_content_occupancy": {
+        "mean": 0.17216330606809968,
+        "std": 0.18179985221364592
+      },
+      "n": 751
+    },
+    "population_4_actual_production_website_images": {
+      "note": "No separate corpus of real production website submissions exists. The external evaluation set (data/external_eval/) is the only available proxy for real website input used anywhere in this project (Phases 4-6). Population 4 is therefore identical to Population 2 -- reported explicitly rather than fabricating a distinct measurement.",
+      "same_as": "population_2_external_full_page_dev"
+    }
+  },
+  "production_deployed": false,
+  "production_config_changed": false,
+  "report": "results/phase6_domain_adaptation/PHASE6_DOMAIN_ADAPTATION_REPORT.md"
+}

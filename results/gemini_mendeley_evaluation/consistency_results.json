@@ -1,0 +1,150 @@
+{
+  "frozen_prompt_used": "B_structured",
+  "n_images": 6,
+  "runs_per_image": 3,
+  "n_images_insufficient_data": 0,
+  "n_images_evaluable": 6,
+  "mean_risk_level_agreement_rate": 0.8333333333333334,
+  "mean_binary_classification_agreement_rate": 0.8333333333333334,
+  "mean_risk_score_stdev": 0.03382791850810202,
+  "per_image": {
+    "PD (1).jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.18,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.12,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.2,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.0339934634239519
+    },
+    "PD (109).jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.25,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.25,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.25,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.0
+    },
+    "PD (110).jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.22,
+          "error": null
+        },
+        {
+          "risk_level": "moderate",
+          "risk_score": 0.45,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": false,
+      "binary_classification_unanimous": false,
+      "risk_score_stdev": 0.1281492185782739
+    },
+    "LPD (10).jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.25,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.2,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.040824829046386304
+    },
+    "LPD (105).jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.0
+    },
+    "LPD (106).jpg": {
+      "runs": [
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        },
+        {
+          "risk_level": "low",
+          "risk_score": 0.15,
+          "error": null
+        }
+      ],
+      "status": "evaluable",
+      "risk_level_unanimous": true,
+      "binary_classification_unanimous": true,
+      "risk_score_stdev": 0.0
+    }
+  }
+}

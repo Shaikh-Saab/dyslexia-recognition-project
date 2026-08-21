@@ -1,0 +1,4 @@
+prompt_variant,n,accuracy,precision,recall,f1,false_positive_rate,false_negative_rate,n_insufficient_evidence,n_provider_errors
+A_baseline,6,0.3333333333333333,,,,0.6666666666666666,,3,0
+B_structured,6,0.8,,,,0.2,,1,0
+C_structured_quality_aware,6,0.8,,,,0.2,,1,0

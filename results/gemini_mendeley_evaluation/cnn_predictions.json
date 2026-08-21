@@ -1,0 +1,298 @@
+[
+  {
+    "filename": "LPD (10).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.5686782598495483,
+    "cnn_confidence": 0.5686782598495483,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (105).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.18004722893238068,
+    "cnn_confidence": 0.8199527859687805,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (106).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.46863362193107605,
+    "cnn_confidence": 0.5313663482666016,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (116).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.25565364956855774,
+    "cnn_confidence": 0.7443463802337646,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (121).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.4270162284374237,
+    "cnn_confidence": 0.5729838013648987,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (124).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.2757376730442047,
+    "cnn_confidence": 0.7242623567581177,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (125).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.13252705335617065,
+    "cnn_confidence": 0.8674729466438293,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (18).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.08283288776874542,
+    "cnn_confidence": 0.917167067527771,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (3).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.23198087513446808,
+    "cnn_confidence": 0.7680191993713379,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (34).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.45427486300468445,
+    "cnn_confidence": 0.5457251071929932,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (37).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.38266080617904663,
+    "cnn_confidence": 0.6173392534255981,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (38).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.4128994345664978,
+    "cnn_confidence": 0.5871005654335022,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (4).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.35983139276504517,
+    "cnn_confidence": 0.6401686072349548,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (49).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.6194183826446533,
+    "cnn_confidence": 0.6194183826446533,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (5).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.13472512364387512,
+    "cnn_confidence": 0.8652748465538025,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (50).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.32585564255714417,
+    "cnn_confidence": 0.6741442680358887,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (57).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.14361906051635742,
+    "cnn_confidence": 0.8563808798789978,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (61).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.4564253091812134,
+    "cnn_confidence": 0.5435746908187866,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (63).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.13290731608867645,
+    "cnn_confidence": 0.8670926690101624,
+    "cnn_error": null
+  },
+  {
+    "filename": "LPD (77).jpg",
+    "class_name": "low_potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.3011075556278229,
+    "cnn_confidence": 0.6988924145698547,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (1).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7493472099304199,
+    "cnn_confidence": 0.7493472099304199,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (109).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.599675178527832,
+    "cnn_confidence": 0.599675178527832,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (110).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7596750855445862,
+    "cnn_confidence": 0.7596750855445862,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (19).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.6094931364059448,
+    "cnn_confidence": 0.6094931364059448,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (20).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7134186625480652,
+    "cnn_confidence": 0.7134186625480652,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (24).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.5409243106842041,
+    "cnn_confidence": 0.5409243106842041,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (25).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.4037599265575409,
+    "cnn_confidence": 0.5962399840354919,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (26).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.4676434397697449,
+    "cnn_confidence": 0.5323565602302551,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (3).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.9798056483268738,
+    "cnn_confidence": 0.9798056483268738,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (52).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.6861918568611145,
+    "cnn_confidence": 0.6861918568611145,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (53).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.8127948045730591,
+    "cnn_confidence": 0.8127948045730591,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (62).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "low_potential_dysgraphia",
+    "cnn_positive_class_probability": 0.47545674443244934,
+    "cnn_confidence": 0.5245431661605835,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (70).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.711459219455719,
+    "cnn_confidence": 0.711459219455719,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (79).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7833954095840454,
+    "cnn_confidence": 0.7833954095840454,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (80).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.8373593091964722,
+    "cnn_confidence": 0.8373593091964722,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (81).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.972085177898407,
+    "cnn_confidence": 0.972085177898407,
+    "cnn_error": null
+  },
+  {
+    "filename": "PD (96).jpg",
+    "class_name": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.9507752060890198,
+    "cnn_confidence": 0.9507752060890198,
+    "cnn_error": null
+  }
+]

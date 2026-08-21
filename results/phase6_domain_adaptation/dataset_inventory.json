@@ -1,0 +1,2167 @@
+{
+  "n_images_total": 60,
+  "n_excluded_exact_duplicates": 2,
+  "n_groups": 55,
+  "groups": {
+    "group_tutorial_account": {
+      "members": [
+        "Normal_20.jpg",
+        "Normal_22.jpg",
+        "Normal_23.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 3,
+      "category": "proxy_source_group"
+    },
+    "group_near_dup_shark": {
+      "members": [
+        "dysgraphia_9.png",
+        "dysgraphia_17.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 2,
+      "category": "proxy_source_group"
+    },
+    "singleton_001": {
+      "members": [
+        "Normal_1.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_002": {
+      "members": [
+        "Normal_10.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_003": {
+      "members": [
+        "Normal_11.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_004": {
+      "members": [
+        "Normal_12.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_005": {
+      "members": [
+        "Normal_13.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_006": {
+      "members": [
+        "Normal_14.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_007": {
+      "members": [
+        "Normal_15.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_008": {
+      "members": [
+        "Normal_16.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_009": {
+      "members": [
+        "Normal_17.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_010": {
+      "members": [
+        "Normal_18.jpeg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_011": {
+      "members": [
+        "Normal_19.jpeg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_012": {
+      "members": [
+        "Normal_2.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_013": {
+      "members": [
+        "Normal_21.png"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_014": {
+      "members": [
+        "Normal_24.png"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_015": {
+      "members": [
+        "Normal_25.png"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_016": {
+      "members": [
+        "Normal_26.png"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_017": {
+      "members": [
+        "Normal_27.png"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_018": {
+      "members": [
+        "Normal_29.png"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_019": {
+      "members": [
+        "Normal_3.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_020": {
+      "members": [
+        "Normal_4.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_021": {
+      "members": [
+        "Normal_5.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_022": {
+      "members": [
+        "Normal_6.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_023": {
+      "members": [
+        "Normal_7.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_024": {
+      "members": [
+        "Normal_8.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_025": {
+      "members": [
+        "Normal_9.jpg"
+      ],
+      "class_label": "low_potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_026": {
+      "members": [
+        "dysgraphia_1.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_027": {
+      "members": [
+        "dysgraphia_10.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_028": {
+      "members": [
+        "dysgraphia_11.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_029": {
+      "members": [
+        "dysgraphia_12.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_030": {
+      "members": [
+        "dysgraphia_13.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_031": {
+      "members": [
+        "dysgraphia_14.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_032": {
+      "members": [
+        "dysgraphia_15.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_033": {
+      "members": [
+        "dysgraphia_16.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_034": {
+      "members": [
+        "dysgraphia_18.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_035": {
+      "members": [
+        "dysgraphia_19.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_036": {
+      "members": [
+        "dysgraphia_2.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_037": {
+      "members": [
+        "dysgraphia_20.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_038": {
+      "members": [
+        "dysgraphia_21.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_039": {
+      "members": [
+        "dysgraphia_22.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_040": {
+      "members": [
+        "dysgraphia_23.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_041": {
+      "members": [
+        "dysgraphia_24.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_042": {
+      "members": [
+        "dysgraphia_25.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_043": {
+      "members": [
+        "dysgraphia_26.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_044": {
+      "members": [
+        "dysgraphia_27.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_045": {
+      "members": [
+        "dysgraphia_28.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_046": {
+      "members": [
+        "dysgraphia_29.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_047": {
+      "members": [
+        "dysgraphia_3.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_048": {
+      "members": [
+        "dysgraphia_30.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_049": {
+      "members": [
+        "dysgraphia_4.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_050": {
+      "members": [
+        "dysgraphia_5.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_051": {
+      "members": [
+        "dysgraphia_6.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_052": {
+      "members": [
+        "dysgraphia_7.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    },
+    "singleton_053": {
+      "members": [
+        "dysgraphia_8.png"
+      ],
+      "class_label": "potential_dysgraphia",
+      "size": 1,
+      "category": "singleton"
+    }
+  },
+  "per_image_audit": [
+    {
+      "filename": "Normal_1.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 99426,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "printed_or_typeset",
+      "content_type_rationale": "Printed/typeset book page ('How to Speak English Confidently'), not handwriting.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 704,
+      "height": 832,
+      "aspect_ratio": 0.8461538461538461,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 28,
+      "final_224_content_occupancy": 0.8482142857142857,
+      "ink_color": {
+        "mean_ink_rgb": [
+          79.62934307536091,
+          78.28047326828838,
+          80.86647388636263
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 1.9115657145379856
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_10.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 57518,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 402,
+      "height": 497,
+      "aspect_ratio": 0.8088531187122736,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 36,
+      "final_224_content_occupancy": 0.8080357142857143,
+      "ink_color": {
+        "mean_ink_rgb": [
+          102.72511673305722,
+          109.18579681852955,
+          121.16084100561902
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 15.20538422982564
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_11.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 133796,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 736,
+      "height": 1104,
+      "aspect_ratio": 0.6666666666666666,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 32,
+      "final_224_content_occupancy": 0.6651785714285714,
+      "ink_color": {
+        "mean_ink_rgb": [
+          122.92126306344348,
+          120.4636730708329,
+          144.38179562968438
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 22.689327562546197
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_12.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 118936,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 736,
+      "height": 981,
+      "aspect_ratio": 0.7502548419979612,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 23,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          111.26879677186785,
+          98.05633582410704,
+          76.73589229126962
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -27.926674006717818
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_13.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 190439,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 790,
+      "height": 1071,
+      "aspect_ratio": 0.7376283846872083,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 36,
+      "final_224_content_occupancy": 0.78125,
+      "ink_color": {
+        "mean_ink_rgb": [
+          85.42156140151944,
+          79.99821408322939,
+          149.31539857126657
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 66.60551082889216
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_14.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 77845,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 500,
+      "height": 889,
+      "aspect_ratio": 0.562429696287964,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 23,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          108.4494745173915,
+          95.34903918033508,
+          92.73108042742184
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -9.168176421441444
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_15.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 103168,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 736,
+      "height": 1308,
+      "aspect_ratio": 0.5626911314984709,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 13,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          112.30620676680849,
+          108.15349049231571,
+          99.9623744609418
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -10.267474168620296
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_16.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 140174,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 768,
+      "height": 1024,
+      "aspect_ratio": 0.75,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 23,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          99.2049479766612,
+          93.93932569478073,
+          88.16727865985246
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -8.404858175868512
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_17.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 232822,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "printed_or_typeset",
+      "content_type_rationale": "Printed/typeset quote page ('BELIEVE IN YOURSELF'), uniform typeset font, not handwriting.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1200,
+      "height": 1502,
+      "aspect_ratio": 0.7989347536617842,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 28,
+      "final_224_content_occupancy": 0.7991071428571429,
+      "ink_color": {
+        "mean_ink_rgb": [
+          53.93995111407389,
+          52.539470335131206,
+          64.82817607013716
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 11.588465345534615
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_18.jpeg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 338856,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1600,
+      "height": 1164,
+      "aspect_ratio": 1.3745704467353952,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 1,
+      "final_224_content_occupancy": 0.7276785714285714,
+      "ink_color": {
+        "mean_ink_rgb": [
+          122.46457112860892,
+          113.21723044619422,
+          123.75758110236221
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": 5.9166803149606295
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_19.jpeg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 107934,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1280,
+      "height": 720,
+      "aspect_ratio": 1.7777777777777777,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 9,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          151.19005852480336,
+          142.3097943890506,
+          131.81215550876323
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -14.937770948163745
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_2.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 175264,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "printed_or_typeset",
+      "content_type_rationale": "Printed/typeset quote page ('NEVER GIVE UP'), visible print-shop/academy watermark, not handwriting.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 832,
+      "height": 1024,
+      "aspect_ratio": 0.8125,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 29,
+      "final_224_content_occupancy": 0.8125,
+      "ink_color": {
+        "mean_ink_rgb": [
+          73.7643174355191,
+          63.93397127110185,
+          59.577196256274505
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -9.271948097035974
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_20.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 457703,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Visible watermark indicates this is from an online handwriting-practice/tutorial account, not an incidental personal sample.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1640,
+      "height": 2047,
+      "aspect_ratio": 0.8011724474841231,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 32,
+      "final_224_content_occupancy": 0.8169642857142857,
+      "ink_color": {
+        "mean_ink_rgb": [
+          103.23077137194646,
+          110.8454695259091,
+          195.24847740886722
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 88.21035695993945
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_21.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 80099,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "font_rendered_placeholder",
+      "content_type_rationale": "Handwriting-style font rendering 'Lorem Ipsum' placeholder text, not real handwriting.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 364,
+      "height": 142,
+      "aspect_ratio": 2.563380281690141,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 3,
+      "final_224_content_occupancy": 0.38839285714285715,
+      "ink_color": {
+        "mean_ink_rgb": [
+          133.14769999039663,
+          131.73994045904158,
+          123.16220109478536
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -9.281619129933745
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_22.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 461022,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Same watermarked source as Normal_20.jpg (handwriting-tutorial account) -- a different essay, same curated series.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1640,
+      "height": 2047,
+      "aspect_ratio": 0.8011724474841231,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 37,
+      "final_224_content_occupancy": 0.7946428571428571,
+      "ink_color": {
+        "mean_ink_rgb": [
+          111.72409531396643,
+          116.68099995634807,
+          197.07949833031407
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 82.87695069515681
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_23.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 454887,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Same watermarked source as Normal_20.jpg/Normal_22.jpg -- three images from one curated tutorial series, not three independent handwriting samples.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 1640,
+      "height": 2047,
+      "aspect_ratio": 0.8011724474841231,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 36,
+      "final_224_content_occupancy": 0.8258928571428571,
+      "ink_color": {
+        "mean_ink_rgb": [
+          107.92995944358543,
+          117.0333368583212,
+          180.32327092199392
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 67.8416227710406
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_24.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 14590153,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Visible text includes an online-forum-style username signature, indicating this was sourced from a public handwriting-sharing forum post.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 2949,
+      "height": 3931,
+      "aspect_ratio": 0.7501907911472908,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 25,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          48.99991555570253,
+          39.23656863254566,
+          32.647419075199124
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -11.470823018924975
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_25.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 921752,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 1200,
+      "height": 675,
+      "aspect_ratio": 1.7777777777777777,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 6,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          97.0663271527454,
+          93.22829681167737,
+          91.4569953017968
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -3.690316680414597
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_26.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 3553504,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "unclear",
+      "content_type_rationale": "Branded 'Handwriting Series' product page (SHRIRAM Chits) with an explicit 'Font Author' credit alongside an 'author' credit -- ambiguous whether the cursive text is genuine handwritten copy-work or a font specimen.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 1200,
+      "height": 1883,
+      "aspect_ratio": 0.6372809346787042,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 27,
+      "final_224_content_occupancy": 0.6383928571428571,
+      "ink_color": {
+        "mean_ink_rgb": [
+          91.14103303480785,
+          71.65506722781197,
+          44.445722061494024
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -36.95232806981588
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_27.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 909717,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 736,
+      "height": 913,
+      "aspect_ratio": 0.8061336254107339,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 18,
+      "final_224_content_occupancy": 0.8080357142857143,
+      "ink_color": {
+        "mean_ink_rgb": [
+          114.8764577715817,
+          98.51739308283732,
+          71.7883612017798
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -34.908564225429714
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_28.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 966246,
+      "excluded_exact_duplicate": true,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 736,
+      "height": 981,
+      "aspect_ratio": 0.7502548419979612,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 9,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          117.63317222341944,
+          115.02464879064947,
+          126.44731090108672
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 10.118400394052273
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_29.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 2001837,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 1122,
+      "height": 1402,
+      "aspect_ratio": 0.8002853067047075,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 24,
+      "final_224_content_occupancy": 0.7991071428571429,
+      "ink_color": {
+        "mean_ink_rgb": [
+          90.26747779175179,
+          93.09191170193999,
+          141.8000887760851
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 50.12039402923921
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_3.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 149649,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 736,
+      "height": 992,
+      "aspect_ratio": 0.7419354838709677,
+      "content_occupancy_fraction": 0.9647177419354839,
+      "estimated_line_count": 41,
+      "final_224_content_occupancy": 0.7410714285714286,
+      "ink_color": {
+        "mean_ink_rgb": [
+          76.46523655493549,
+          76.71017132904419,
+          90.79169480681051
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 14.203990864820668
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_30.png",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 894954,
+      "excluded_exact_duplicate": true,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 540,
+      "height": 960,
+      "aspect_ratio": 0.5625,
+      "content_occupancy_fraction": 0.9989583333333333,
+      "estimated_line_count": 16,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          78.60727755833548,
+          88.57874510713044,
+          92.52239351600046
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 8.929382183267492
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_4.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 101467,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 736,
+      "height": 981,
+      "aspect_ratio": 0.7502548419979612,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 9,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          117.63317222341944,
+          115.02464879064947,
+          126.44731090108672
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 10.118400394052273
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_5.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 162720,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 825,
+      "height": 1024,
+      "aspect_ratio": 0.8056640625,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 10,
+      "final_224_content_occupancy": 0.8035714285714286,
+      "ink_color": {
+        "mean_ink_rgb": [
+          69.80948330852647,
+          71.7995407186902,
+          92.65354029342973
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 21.849028279821397
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_6.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 74098,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 405,
+      "height": 720,
+      "aspect_ratio": 0.5625,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 15,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          91.21674497191385,
+          104.33787849594641,
+          134.0699708022706
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 36.29265906834047
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_7.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 103629,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 540,
+      "height": 960,
+      "aspect_ratio": 0.5625,
+      "content_occupancy_fraction": 0.9989583333333333,
+      "estimated_line_count": 16,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          78.60727755833548,
+          88.57874510713044,
+          92.52239351600046
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 8.929382183267492
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_8.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 153331,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 825,
+      "height": 1024,
+      "aspect_ratio": 0.8056640625,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 33,
+      "final_224_content_occupancy": 0.8035714285714286,
+      "ink_color": {
+        "mean_ink_rgb": [
+          82.47242710561882,
+          69.15630397759986,
+          62.121340129334115
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -13.693025412275219
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "Normal_9.jpg",
+      "folder": "normal",
+      "class_label": "low_potential_dysgraphia",
+      "file_size_bytes": 118648,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "JPEG",
+      "color_mode": "RGB",
+      "width": 736,
+      "height": 1104,
+      "aspect_ratio": 0.6666666666666666,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 55,
+      "final_224_content_occupancy": 0.6651785714285714,
+      "ink_color": {
+        "mean_ink_rgb": [
+          139.44390625155566,
+          115.88903214886648,
+          96.31229402921176
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -31.354175170999312
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_1.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 229790,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 790,
+      "height": 486,
+      "aspect_ratio": 1.625514403292181,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 6,
+      "final_224_content_occupancy": 0.6160714285714286,
+      "ink_color": {
+        "mean_ink_rgb": [
+          144.24491040276413,
+          152.92647606788387,
+          157.64704786423223
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 9.06135462890822
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_10.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 239898,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 569,
+      "height": 216,
+      "aspect_ratio": 2.634259259259259,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 7,
+      "final_224_content_occupancy": 0.3794642857142857,
+      "ink_color": {
+        "mean_ink_rgb": [
+          123.91655096821337,
+          122.81972963098283,
+          121.20474972597735
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -2.1633905736207595
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_11.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 358043,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 630,
+      "height": 585,
+      "aspect_ratio": 1.0769230769230769,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 12,
+      "final_224_content_occupancy": 0.9285714285714286,
+      "ink_color": {
+        "mean_ink_rgb": [
+          182.19405922877337,
+          165.9496436133727,
+          139.9482717485312
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -34.12357967254184
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_12.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 147559,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "P",
+      "width": 610,
+      "height": 411,
+      "aspect_ratio": 1.4841849148418491,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 7,
+      "final_224_content_occupancy": 0.6741071428571429,
+      "ink_color": {
+        "mean_ink_rgb": [
+          133.14905026376726,
+          133.14562041889374,
+          132.4112157668402
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.7361195744903171
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_13.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 155111,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 300,
+      "height": 202,
+      "aspect_ratio": 1.4851485148514851,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 11,
+      "final_224_content_occupancy": 0.6741071428571429,
+      "ink_color": {
+        "mean_ink_rgb": [
+          123.13925094868833,
+          128.80498267612606,
+          131.55650882692626
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 5.584392014519068
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_14.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 570018,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Visible text explicitly states 'This is a sample of my best handwriting' -- a deliberately-labeled handwriting-tracking sample rather than incidental writing.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 633,
+      "height": 382,
+      "aspect_ratio": 1.6570680628272252,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 21,
+      "final_224_content_occupancy": 0.5758928571428571,
+      "ink_color": {
+        "mean_ink_rgb": [
+          106.46719236055849,
+          103.87882514649498,
+          105.1659552919048
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.007053461621936208
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_15.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 315590,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 387,
+      "height": 516,
+      "aspect_ratio": 0.75,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 2,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          105.09211072377158,
+          102.47449784196547,
+          96.27122758964144
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -7.512076693227087
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_16.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 59066,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "P",
+      "width": 364,
+      "height": 198,
+      "aspect_ratio": 1.8383838383838385,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 9,
+      "final_224_content_occupancy": 0.5446428571428571,
+      "ink_color": {
+        "mean_ink_rgb": [
+          133.7790603810139,
+          130.8559896674201,
+          125.52930255085566
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -6.78822247336133
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_17.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 100107,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "P",
+      "width": 500,
+      "height": 278,
+      "aspect_ratio": 1.7985611510791366,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 11,
+      "final_224_content_occupancy": 0.5580357142857143,
+      "ink_color": {
+        "mean_ink_rgb": [
+          185.43612732832915,
+          182.2800250208507,
+          180.6295871559633
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -3.2284890186266466
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_18.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 244210,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 650,
+      "height": 314,
+      "aspect_ratio": 2.070063694267516,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 2,
+      "final_224_content_occupancy": 0.48214285714285715,
+      "ink_color": {
+        "mean_ink_rgb": [
+          177.5726732999835,
+          179.5726732999835,
+          178.5726732999835
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.0
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_19.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 18722410,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 3024,
+      "height": 4032,
+      "aspect_ratio": 0.75,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 32,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          84.32230752826969,
+          82.28055080568114,
+          79.82673344333307
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -3.4746957236423555
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_2.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 118138,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "P",
+      "width": 486,
+      "height": 489,
+      "aspect_ratio": 0.9938650306748467,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 24,
+      "final_224_content_occupancy": 0.9285714285714286,
+      "ink_color": {
+        "mean_ink_rgb": [
+          86.89161337096398,
+          88.28267004997281,
+          87.96276637062738
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.37562466015899076
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_20.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 543047,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 1001,
+      "height": 587,
+      "aspect_ratio": 1.7052810902896083,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 5,
+      "final_224_content_occupancy": 0.625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          201.9193926645874,
+          207.1337612726965,
+          209.1940475326999
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 4.667470564057936
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_21.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 7420998,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 4160,
+      "height": 2080,
+      "aspect_ratio": 2.0,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 2,
+      "final_224_content_occupancy": 0.5,
+      "ink_color": {
+        "mean_ink_rgb": [
+          103.97428538670103,
+          104.46557567125447,
+          98.92235587831105
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -5.297574650666704
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_22.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 338999,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 430,
+      "height": 465,
+      "aspect_ratio": 0.9247311827956989,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 3,
+      "final_224_content_occupancy": 0.9241071428571429,
+      "ink_color": {
+        "mean_ink_rgb": [
+          173.29979888072754,
+          161.86780779993003,
+          154.78375306051066
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -12.800050279818123
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_23.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 162255,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 516,
+      "height": 387,
+      "aspect_ratio": 1.3333333333333333,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 18,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          188.7286800352578,
+          172.99614367562802,
+          149.57327016306743
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -31.289141692375495
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_24.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 232768,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 400,
+      "height": 337,
+      "aspect_ratio": 1.1869436201780414,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 17,
+      "final_224_content_occupancy": 0.84375,
+      "ink_color": {
+        "mean_ink_rgb": [
+          130.71659197526012,
+          131.40802473989046,
+          122.73703383389679
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -8.325274523678502
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_25.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 242196,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 720,
+      "height": 277,
+      "aspect_ratio": 2.5992779783393503,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 5,
+      "final_224_content_occupancy": 0.38392857142857145,
+      "ink_color": {
+        "mean_ink_rgb": [
+          160.17442906574394,
+          153.33121107266436,
+          149.18432525951556
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -7.568494809688588
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_26.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 505030,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 714,
+      "height": 372,
+      "aspect_ratio": 1.9193548387096775,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 7,
+      "final_224_content_occupancy": 0.5,
+      "ink_color": {
+        "mean_ink_rgb": [
+          158.20851312196444,
+          156.22435536656036,
+          150.31565672357368
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -6.9007775206887345
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_27.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 15931483,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Adult/professional-level training notes (EMT-style material); handwriting quality and legibility are visually comparable to several 'normal'-folder samples, an internal inconsistency worth flagging.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 3024,
+      "height": 4032,
+      "aspect_ratio": 0.75,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 10,
+      "final_224_content_occupancy": 0.75,
+      "ink_color": {
+        "mean_ink_rgb": [
+          81.99610250209703,
+          78.69436649130786,
+          69.61740282716399
+        ],
+        "classified_ink_color": "other",
+        "blue_bias": -10.72783166953846
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_28.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 939441,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "A repeated pangram-copying exercise ('the quick brown fox...') -- a structured handwriting-assessment task, not free writing.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 1280,
+      "height": 486,
+      "aspect_ratio": 2.633744855967078,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 7,
+      "final_224_content_occupancy": 0.3794642857142857,
+      "ink_color": {
+        "mean_ink_rgb": [
+          116.53371989434693,
+          116.72656799462357,
+          113.76304643420909
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -2.867097510276153
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_29.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 1044986,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 1567,
+      "height": 620,
+      "aspect_ratio": 2.5274193548387096,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 7,
+      "final_224_content_occupancy": 0.39732142857142855,
+      "ink_color": {
+        "mean_ink_rgb": [
+          151.43535125367066,
+          150.2187335291017,
+          169.1480310217604
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 18.320988630374217
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_3.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 434665,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 588,
+      "height": 516,
+      "aspect_ratio": 1.1395348837209303,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 13,
+      "final_224_content_occupancy": 0.8482142857142857,
+      "ink_color": {
+        "mean_ink_rgb": [
+          132.40661729486754,
+          126.13580929221473,
+          133.02293577981652
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 3.7517224862753835
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_30.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 180381,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 762,
+      "height": 372,
+      "aspect_ratio": 2.0483870967741935,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 5,
+      "final_224_content_occupancy": 0.45089285714285715,
+      "ink_color": {
+        "mean_ink_rgb": [
+          155.90426959941595,
+          155.90426959941595,
+          155.90426959941595
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.0
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_4.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 1076009,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Signed 'Anna age 6' -- a commonly-recirculated stock example image of children's early handwriting, not necessarily an original/unique sample.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 900,
+      "height": 900,
+      "aspect_ratio": 1.0,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 15,
+      "final_224_content_occupancy": 1.0,
+      "ink_color": {
+        "mean_ink_rgb": [
+          67.00803234795913,
+          67.16503196546637,
+          67.08402546308945
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.0025066936233031356
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_5.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 1175871,
+      "excluded_exact_duplicate": false,
+      "provenance_note": "Visible text is a first-person narrative including a self-reported, non-clinical mention of dysgraphia ('What's dysgraphia?... I'm still trying to answer it') -- a self-report, not a diagnosis.",
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 969,
+      "height": 1024,
+      "aspect_ratio": 0.9462890625,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 23,
+      "final_224_content_occupancy": 0.9464285714285714,
+      "ink_color": {
+        "mean_ink_rgb": [
+          157.0704601746839,
+          156.86188241428758,
+          156.92001415349088
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -0.046157140994836254
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_6.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 242482,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 640,
+      "height": 334,
+      "aspect_ratio": 1.9161676646706587,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 9,
+      "final_224_content_occupancy": 0.5223214285714286,
+      "ink_color": {
+        "mean_ink_rgb": [
+          175.05774430281963,
+          173.87675881476576,
+          172.54146664459526
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": -1.9257849141974361
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_7.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 110338,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 685,
+      "height": 387,
+      "aspect_ratio": 1.7700258397932818,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 12,
+      "final_224_content_occupancy": 0.5625,
+      "ink_color": {
+        "mean_ink_rgb": [
+          95.17838473274806,
+          95.17838473274806,
+          95.17838473274806
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 0.0
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_8.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 83349,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 393,
+      "height": 148,
+      "aspect_ratio": 2.6554054054054053,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 3,
+      "final_224_content_occupancy": 0.375,
+      "ink_color": {
+        "mean_ink_rgb": [
+          149.84127952584328,
+          154.28196635579187,
+          168.32476248583632
+        ],
+        "classified_ink_color": "blue",
+        "blue_bias": 16.26313954501873
+      },
+      "corrupt": false
+    },
+    {
+      "filename": "dysgraphia_9.png",
+      "folder": "potential_dysgraphia",
+      "class_label": "potential_dysgraphia",
+      "file_size_bytes": 529804,
+      "excluded_exact_duplicate": false,
+      "provenance_note": null,
+      "content_type_proposed": "genuine_handwriting",
+      "content_type_rationale": "Visually confirmed handwritten content on paper/notebook.",
+      "format": "PNG",
+      "color_mode": "RGBA",
+      "width": 800,
+      "height": 497,
+      "aspect_ratio": 1.6096579476861168,
+      "content_occupancy_fraction": 1.0,
+      "estimated_line_count": 10,
+      "final_224_content_occupancy": 0.6205357142857143,
+      "ink_color": {
+        "mean_ink_rgb": [
+          150.40289277635975,
+          148.29554462636702,
+          150.6077113034095
+        ],
+        "classified_ink_color": "black_or_gray",
+        "blue_bias": 1.2584926020461182
+      },
+      "corrupt": false
+    }
+  ],
+  "content_type_counts_proposed": {
+    "genuine_handwriting": 55,
+    "printed_or_typeset": 3,
+    "font_rendered_placeholder": 1,
+    "unclear": 1
+  },
+  "split_summary": {
+    "dev": {
+      "count": 41,
+      "percentage": 70.6896551724138,
+      "class_counts": {
+        "low_potential_dysgraphia": 20,
+        "potential_dysgraphia": 21
+      }
+    },
+    "held_out": {
+      "count": 17,
+      "percentage": 29.310344827586203,
+      "class_counts": {
+        "potential_dysgraphia": 9,
+        "low_potential_dysgraphia": 8
+      }
+    }
+  },
+  "leakage_verification": {
+    "exact_duplicate_violations": 0,
+    "confirmed_duplicate_group_violations": 0,
+    "near_duplicate_group_violations": 0,
+    "offending_groups": {
+      "exact_duplicate": [],
+      "confirmed_group": [],
+      "near_duplicate_group": []
+    }
+  },
+  "grouping_method": "Visual/source proxy grouping (watermark/provenance signals, perceptual-hash near-duplicates) -- NOT confirmed participant metadata. See ml.analysis.external_evaluation.PROVENANCE_NOTES."
+}

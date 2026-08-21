@@ -1,0 +1,110 @@
+[
+  {
+    "filename": "commons_dysgraphia1_pangram.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.941647469997406,
+    "cnn_confidence": 0.941647469997406,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_dysgraphia_motor_effort.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.9893286824226379,
+    "cnn_confidence": 0.9893286824226379,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_dyslexia_handwriting_greek.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.8764072060585022,
+    "cnn_confidence": 0.8764072060585022,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_ukazka_rukopisu_dysgrafie.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.6973633766174316,
+    "cnn_confidence": 0.6973633766174316,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_cursive_notebook.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.6021741628646851,
+    "cnn_confidence": 0.6021741628646851,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_bullet_journal.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.9734268188476562,
+    "cnn_confidence": 0.9734268188476562,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_notiz.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.9664912819862366,
+    "cnn_confidence": 0.9664912819862366,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_georgian_handwriting.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.9862436652183533,
+    "cnn_confidence": 0.9862436652183533,
+    "cnn_error": null
+  },
+  {
+    "filename": "commons_2000_notebook.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.7799222469329834,
+    "cnn_confidence": 0.7799222469329834,
+    "cnn_error": null
+  },
+  {
+    "filename": "flickr_britney_homework.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.8928237557411194,
+    "cnn_confidence": 0.8928237557411194,
+    "cnn_error": null
+  },
+  {
+    "filename": "flickr_letter_to_santa_1990.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.9855452179908752,
+    "cnn_confidence": 0.9855452179908752,
+    "cnn_error": null
+  },
+  {
+    "filename": "flickr_mom_todo_list.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "cnn_predicted_class": "potential_dysgraphia",
+    "cnn_positive_class_probability": 0.8353782892227173,
+    "cnn_confidence": 0.8353782892227173,
+    "cnn_error": null
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "run_metadata": {
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "temperature": 0.2,
+    "run_started_utc": "2026-08-19T07:03:29.582494+00:00",
+    "n_held_out_total": 17,
+    "n_evaluated": 17,
+    "is_full_held_out_run": true,
+    "prompt_ablation_performed": false,
+    "prompt_ablation_skip_reason": "Skipped per Phase 7 scope decision (API cost/time); single fixed prompt used throughout."
+  },
+  "metrics": {
+    "labels_are_provisional_external_labels_not_ground_truth": true,
+    "n_total": 17,
+    "n_classified": 16,
+    "n_insufficient_evidence": 0,
+    "n_provider_errors": 1,
+    "insufficient_evidence_filenames": [],
+    "provider_error_filenames": [
+      "Normal_10.jpg"
+    ],
+    "binarization_rule": "risk_level in {high, moderate} = positive, {low} = negative (script-defined scoring rule, not an LLM output)",
+    "classification_vs_provisional_labels": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "low_potential_dysgraphia(0)",
+        "potential_dysgraphia(1)"
+      ]
+    },
+    "normal_stats": {
+      "n": 7,
+      "positive_prediction_rate_percent": 0.0,
+      "mean_risk_score": 0.055714285714285716,
+      "median_risk_score": 0.05
+    },
+    "potential_dysgraphia_stats": {
+      "n": 9,
+      "positive_prediction_rate_percent": 100.0,
+      "mean_risk_score": 0.6977777777777778,
+      "median_risk_score": 0.68
+    },
+    "confidence_distribution": {
+      "high": 13,
+      "moderate": 3
+    },
+    "ink_color_breakout": {
+      "black_or_gray": {
+        "n": 8,
+        "positive_prediction_rate_percent": 87.5
+      },
+      "blue": {
+        "n": 2,
+        "positive_prediction_rate_percent": 50.0
+      }
+    },
+    "cnn_vs_llm_agreement": {
+      "n_compared": 16,
+      "raw_agreement_rate": 0.5625,
+      "cohen_kappa": 0.0
+    }
+  },
+  "n_disagreements": 8,
+  "consistency_experiment_run": true
+}

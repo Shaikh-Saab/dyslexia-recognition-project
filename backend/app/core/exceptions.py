@@ -27,3 +27,28 @@ class InvalidTextError(AssessmentError):
 class ModelNotLoadedError(AssessmentError):
     status_code = 503
     error_code = "model_not_loaded"
+
+
+class VisionConfigError(AssessmentError):
+    status_code = 503
+    error_code = "vision_provider_not_configured"
+
+
+class VisionTimeoutError(AssessmentError):
+    status_code = 504
+    error_code = "vision_provider_timeout"
+
+
+class VisionRateLimitedError(AssessmentError):
+    status_code = 429
+    error_code = "vision_provider_rate_limited"
+
+
+class VisionInvalidResponseError(AssessmentError):
+    status_code = 502
+    error_code = "vision_invalid_response"
+
+
+class VisionProviderUnavailableError(AssessmentError):
+    status_code = 502
+    error_code = "vision_provider_unavailable"

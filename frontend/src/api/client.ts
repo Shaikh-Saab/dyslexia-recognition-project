@@ -2,6 +2,7 @@ import type {
   ApiErrorPayload,
   CombinedAssessmentResponse,
   HandwritingAssessmentResponse,
+  LLMVisionAssessment,
   TextAssessmentResponse,
 } from "../types/assessment";
 
@@ -25,6 +26,33 @@ export async function postHandwriting(file: File): Promise<HandwritingAssessment
     body: formData,
   });
   return handleResponse<HandwritingAssessmentResponse>(response);
+}
+
+// Phase 7 (experimental): sends the image to the LLM vision pathway instead
+// of the CNN. Separate from postHandwriting above -- the CNN pathway is
+// untouched by this addition.
+export async function postHandwritingLlm(file: File): Promise<LLMVisionAssessment> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const response = await fetch(`${API_BASE_URL}/assess/handwriting-llm`, {
+    method: "POST",
+    body: formData,
+  });
+  return handleResponse<LLMVisionAssessment>(response);
+}
+
+// Provider-configurable vision assessment (defaults to Gemini/frozen Prompt B
+// server-side -- see backend UNIFIED_VISION_PROVIDER). Used by the main flow
+// for image-only submissions, since the CNN was shown to collapse into a
+// near-constant-positive classifier on realistic photos.
+export async function postVision(file: File): Promise<LLMVisionAssessment> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const response = await fetch(`${API_BASE_URL}/assess/vision`, {
+    method: "POST",
+    body: formData,
+  });
+  return handleResponse<LLMVisionAssessment>(response);
 }
 
 export async function postText(text: string): Promise<TextAssessmentResponse> {

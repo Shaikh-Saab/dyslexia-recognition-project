@@ -1,0 +1,87 @@
+{
+  "run_metadata": {
+    "dataset": "phase8_external_eval",
+    "n_dataset_images_included": 12,
+    "n_predictions": 12
+  },
+  "metrics": {
+    "labels_are_provisional_external_labels_not_ground_truth": true,
+    "dataset": "phase8_external_eval",
+    "n_total": 12,
+    "n_classified": 12,
+    "n_insufficient_evidence": 0,
+    "n_provider_errors": 0,
+    "insufficient_evidence_rate": 0.0,
+    "provider_error_rate": 0.0,
+    "insufficient_evidence_filenames": [],
+    "provider_error_filenames": [],
+    "binarization_rule": "risk_level in {high, moderate} = positive, {low} = negative (script-defined scoring rule, not an LLM output)",
+    "classification_vs_provisional_labels": {
+      "n": 12,
+      "accuracy": 0.75,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285714,
+      "false_positive_rate": 0.125,
+      "false_negative_rate": 0.5,
+      "confusion_matrix": [
+        [
+          7,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "low_potential_dysgraphia(0)",
+        "potential_dysgraphia(1)"
+      ]
+    },
+    "normal_stats": {
+      "n": 8,
+      "positive_prediction_rate_percent": 12.5,
+      "mean_risk_score": 0.20500000000000002,
+      "median_risk_score": 0.125
+    },
+    "potential_dysgraphia_stats": {
+      "n": 4,
+      "positive_prediction_rate_percent": 50.0,
+      "mean_risk_score": 0.48,
+      "median_risk_score": 0.475
+    },
+    "confidence_distribution": {
+      "high": 8,
+      "moderate": 4
+    }
+  },
+  "cnn_comparison": {
+    "note": "The CNN's known domain-shift problem (Phases 4-6) means a low CNN score here does not by itself establish that Gemini is 'better' -- the question this comparison answers is whether Gemini performs robustly on this broader dataset, not whether it beats a weak baseline.",
+    "cnn_metrics_vs_provisional_labels": {
+      "n": 12,
+      "accuracy": 0.3333333333333333,
+      "false_positive_rate": 1.0,
+      "false_negative_rate": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    "cnn_vs_gemini_agreement": {
+      "n_compared": 12,
+      "raw_agreement_rate": 0.25,
+      "cohen_kappa": 0.0
+    }
+  },
+  "n_disagreements": 9,
+  "consistency_experiment_run": true,
+  "exploratory_test_run": true,
+  "sections_not_yet_run": []
+}

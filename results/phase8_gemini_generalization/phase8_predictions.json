@@ -1,0 +1,425 @@
+[
+  {
+    "filename": "commons_dysgraphia1_pangram.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.72,
+    "confidence": "high",
+    "observations": [
+      "Frequent mixing of uppercase and lowercase letters within words (e.g., 'qUicK', 'jUMPs', 'oVer').",
+      "Inconsistent spacing between words, leading to crowding and run-on text (e.g., 'overthelazydog' and 'overthela qzy dog').",
+      "Inconsistent letter sizing, with some lowercase letters written larger than adjacent uppercase letters.",
+      "Baseline inconsistency, where letters float above or sink below the printed lines on the paper.",
+      "Irregular letter formations and stroke connections, particularly visible in 'q', 'z', and 'y'.",
+      "Repeated patterns of spatial organization difficulties across all three written lines."
+    ],
+    "possible_indicators": [
+      "Inconsistent application of casing rules (mixed upper/lowercase).",
+      "Spatial organization difficulties (poor word spacing and boundary definition).",
+      "Potential motor planning or fine motor control inconsistencies (irregular shapes and sizes)."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "This is a preliminary screening based on a single static image and is not a clinical diagnostic assessment.",
+      "Normal handwriting variation, developmental stage, fatigue, or lack of formal instruction can produce similar characteristics.",
+      "No information is available regarding the writer's age, physical comfort, writing speed, or environmental conditions during the task."
+    ],
+    "timestamp_utc": "2026-08-19T13:45:11.422746+00:00",
+    "latency_seconds": 44.942575600001874,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_dysgraphia_motor_effort.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.7,
+    "confidence": "high",
+    "observations": [
+      "Two distinct writing samples are presented: a cursive style at the top and a mixed print/cursive style at the bottom.",
+      "The top cursive sample shows relatively consistent baseline alignment but exhibits minor variations in letter size and slant.",
+      "The bottom print sample shows significant irregularity in letter size, shape, and spacing.",
+      "Inconsistent baseline alignment is visible in the bottom sample, with words drifting upwards and downwards.",
+      "Mixed use of print and cursive letterforms within the same words in the lower text block.",
+      "Noticeable deterioration in legibility and stroke control towards the end of the lower text block."
+    ],
+    "possible_indicators": [
+      "Inconsistent letter size and spacing.",
+      "Difficulty maintaining a consistent baseline (baseline drift).",
+      "Rapid deterioration of handwriting quality/legibility across a short passage, potentially indicating fatigue.",
+      "Mixed script styles (cursive and print) within the same writing sample."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Slight image softness/blurriness",
+        "Moderate compression artifacts"
+      ]
+    },
+    "limitations": [
+      "The assessment is based on a single static image and cannot evaluate real-time writing speed, grip pressure, or physical discomfort.",
+      "Normal variations in handwriting due to fatigue, haste, or writing surface can mimic these characteristics.",
+      "This is a preliminary screening tool and not a clinical or diagnostic evaluation."
+    ],
+    "timestamp_utc": "2026-08-19T13:45:38.591930+00:00",
+    "latency_seconds": 27.167826799999602,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_dyslexia_handwriting_greek.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "Handwritten Greek text written on lined paper.",
+      "Letter formation is generally legible but shows some variations in size and shape.",
+      "Visible markings or circles around specific letters (e.g., '\u03c6' on the second line and '\u03b6' on the eighth line).",
+      "Baseline alignment is mostly maintained along the printed lines, with minor deviations.",
+      "Letter spacing is generally adequate, though some minor crowding is present in longer words."
+    ],
+    "possible_indicators": [
+      "Inconsistent letter sizing, with some characters appearing larger than surrounding letters.",
+      "Minor irregularities in letter shapes and stroke execution.",
+      "Presence of circled characters, which may indicate self-correction or external feedback on letter formation."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Slight blurriness and soft focus, particularly on the right side of the image."
+      ]
+    },
+    "limitations": [
+      "The image is slightly out of focus, limiting detailed stroke and pressure analysis.",
+      "The text is in Greek script, which may have different standard formation rules compared to Latin script.",
+      "A single sample of writing is insufficient to establish a persistent pattern of writing difficulties.",
+      "Normal developmental variation and learning stages can produce similar handwriting characteristics."
+    ],
+    "timestamp_utc": "2026-08-19T13:45:49.428741+00:00",
+    "latency_seconds": 10.833992400002899,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_ukazka_rukopisu_dysgrafie.jpg",
+    "folder": "potential_dysgraphia",
+    "provisional_label": "potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "high",
+    "observations": [
+      "The writing is executed in a cursive style on lined paper, showing clear legibility.",
+      "Letter sizes are relatively consistent throughout the sample.",
+      "The writing generally adheres to the horizontal lines, with only minor baseline drift.",
+      "Word spacing is mostly uniform and adequate.",
+      "A word is hyphenated at the end of the third line ('m-' to 'aj\u00ed'), indicating some spatial planning, though it splits a short word.",
+      "Some minor stroke shakiness is visible, particularly in longer words like 'narozeniny'."
+    ],
+    "possible_indicators": [
+      "Slight irregularity in letter shapes (e.g., variations in the letter 'r' and 'm').",
+      "Minor stroke tremor or hesitation, which is common in developing writers or normal variation."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The assessment is based on a single, brief handwriting sample.",
+      "The writer's age, developmental stage, and educational background are unknown.",
+      "Physical factors such as pen grip, writing speed, posture, and fatigue cannot be evaluated from a static image.",
+      "This analysis is for educational research purposes only and does not constitute a clinical or diagnostic evaluation."
+    ],
+    "timestamp_utc": "2026-08-19T13:46:22.367595+00:00",
+    "latency_seconds": 32.93418659999952,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_cursive_notebook.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.08,
+    "confidence": "high",
+    "observations": [
+      "Highly consistent letter size and spacing throughout both sentences.",
+      "Excellent baseline alignment, with letters resting consistently on the ruled lines.",
+      "Fluent and smooth cursive strokes indicating a confident and practiced hand.",
+      "Clear and standard letter formations with consistent slants and well-defined loops on descenders (e.g., 'g', 'y', 'j').",
+      "No evidence of crowding, erratic spacing, or unusual overwriting/corrections."
+    ],
+    "possible_indicators": [
+      "The handwriting demonstrates high legibility, strong spatial organization, and consistent motor control, which are typical characteristics of fluent writing."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "Analysis is limited to a single static image of a short, pre-written sample.",
+      "No real-time observation of writing speed, pencil grip, posture, or physical exertion was possible.",
+      "A static sample cannot capture the cognitive or motor processes involved in writing.",
+      "This screening tool is non-diagnostic and should not replace professional educational or clinical assessment."
+    ],
+    "timestamp_utc": "2026-08-19T13:47:18.734222+00:00",
+    "latency_seconds": 56.36303509999925,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_bullet_journal.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.08,
+    "confidence": "high",
+    "observations": [
+      "Highly organized layout with clear spatial planning across a two-page journal spread.",
+      "Consistent letter sizing and spacing within individual writing styles (cursive, print, and decorative lettering).",
+      "Straight baselines maintained consistently without printed guidelines.",
+      "Fluent, confident strokes with no signs of tremor, hesitation, or irregular letter formation.",
+      "Clear distinction between different functional scripts (e.g., cursive for headers, print for list items)."
+    ],
+    "possible_indicators": [
+      "No significant indicators of dysgraphia or fine motor difficulties are observed in this sample."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "Assessment is based on a highly structured, creative journaling context which may reflect maximum performance rather than natural, rapid writing.",
+      "The presence of decorative elements and multiple deliberate styles may mask typical handwriting variations.",
+      "This is a preliminary visual screening and cannot replace a comprehensive clinical or educational assessment."
+    ],
+    "timestamp_utc": "2026-08-19T13:47:27.485995+00:00",
+    "latency_seconds": 8.74533440000232,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_notiz.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "moderate",
+    "risk_score": 0.65,
+    "confidence": "moderate",
+    "observations": [
+      "Severe spatial crowding with text written over pre-printed form elements and overlapping other handwriting.",
+      "Inconsistent baseline alignment, with text written horizontally, vertically, and diagonally across the page.",
+      "Frequent corrections, heavy scribbling, and overwriting of letters and words.",
+      "Highly variable letter sizing and spacing, with some words squeezed tightly into margins.",
+      "Inconsistent letter formation shapes and stroke fluency across different sections."
+    ],
+    "possible_indicators": [
+      "Difficulty planning and organizing text within spatial boundaries (spatial disorganization).",
+      "Inconsistent letter size, shape, and spacing.",
+      "Frequent overwriting and corrections suggesting potential fine motor control or planning difficulties.",
+      "Inconsistent baseline adherence and multi-directional text orientation."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The writing appears to be informal notes or brainstorming on a scrap form, which naturally leads to highly disorganized layouts.",
+      "Cannot assess physical writing posture, grip, fatigue, or writing speed from a static image.",
+      "Normal variation in casual note-taking behavior can produce many of these same disorganized characteristics.",
+      "This assessment is preliminary, non-diagnostic, and for educational research purposes only."
+    ],
+    "timestamp_utc": "2026-08-19T13:47:35.487368+00:00",
+    "latency_seconds": 7.998160399998596,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_georgian_handwriting.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.1,
+    "confidence": "high",
+    "observations": [
+      "Highly consistent letter size and shape throughout the sample.",
+      "Excellent baseline alignment, closely following the printed lines on the page.",
+      "Consistent and appropriate spacing between words and individual characters.",
+      "Smooth, fluent strokes indicating high writing dexterity and motor control.",
+      "No visible signs of crowding, erratic corrections, or overwriting."
+    ],
+    "possible_indicators": [
+      "No significant indicators of dysgraphia or fine-motor difficulties observed in this sample."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "Assessment is based on a single static image of a non-Latin script (Georgian Mkhedruli).",
+      "Visual analysis cannot replace comprehensive clinical, cognitive, or motor-skills evaluations.",
+      "The angled perspective of the photograph may slightly distort geometric measurements, though not enough to impact the overall assessment."
+    ],
+    "timestamp_utc": "2026-08-19T13:47:59.027482+00:00",
+    "latency_seconds": 23.538000100001227,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "commons_2000_notebook.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.05,
+    "confidence": "high",
+    "observations": [
+      "Highly consistent letter size and shape across all written sections.",
+      "Excellent baseline alignment, adhering closely to the grid paper lines.",
+      "Clear, uniform spacing between individual letters, words, and lines of text.",
+      "Extremely well-organized page layout with neat diagrams, structured columns, and boxed formulas.",
+      "High legibility and fluent stroke execution with minimal corrections or overwriting."
+    ],
+    "possible_indicators": [
+      "No visible indicators of dysgraphia or fine-motor writing difficulties."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "Static image analysis cannot evaluate real-time writing speed, pencil grip, or physical fatigue.",
+      "The use of grid paper provides external structural support which may assist with spacing and alignment.",
+      "This assessment is preliminary and non-diagnostic."
+    ],
+    "timestamp_utc": "2026-08-19T13:48:08.063101+00:00",
+    "latency_seconds": 9.03328959999999,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_britney_homework.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.15,
+    "confidence": "high",
+    "observations": [
+      "Highly consistent letter size and spacing throughout the entire page.",
+      "Excellent baseline adherence, following the lined paper closely.",
+      "Fluent cursive-print hybrid style with consistent slant and stroke pressure.",
+      "Clear organization on the page, including centered title, right-aligned author name, and consistent left margin.",
+      "Standard editing marks are present, such as crossing out words ('roomer' corrected to 'rumor') and circling text, which represent normal drafting behavior rather than motor control issues."
+    ],
+    "possible_indicators": [
+      "No significant indicators of dysgraphia or fine-motor difficulties are observed in this sample."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "This assessment is based on a static image and cannot evaluate real-time writing speed, grip, posture, or physical fatigue.",
+      "Normal handwriting variation can easily be mistaken for or mask subtle indicators of learning difficulties.",
+      "This analysis is strictly non-diagnostic and intended solely for preliminary educational research purposes."
+    ],
+    "timestamp_utc": "2026-08-19T13:48:32.645678+00:00",
+    "latency_seconds": 24.58020419999957,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_letter_to_santa_1990.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.28,
+    "confidence": "moderate",
+    "observations": [
+      "Significant size discrepancy between the large header name 'SARAH' and the list text below.",
+      "Inconsistent letter casing within words, such as capital letters appearing mid-word in 'BeachTaxi' and 'PlaySet'.",
+      "Occasional spatial crowding, particularly around the ampersand in 'barks&flips' and the run-together words in 'BeachTaxi'.",
+      "Generally straight baseline alignment across the list items, demonstrating basic spatial control.",
+      "A green crayon strike-through correction is present on the first line ('Baby Grows')."
+    ],
+    "possible_indicators": [
+      "Inconsistent letter sizing and mixed casing within words.",
+      "Minor spatial organization and word-spacing irregularities."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": []
+    },
+    "limitations": [
+      "The writer's age and developmental stage are unknown, which is a primary confounding factor as these characteristics are typical of emergent writers.",
+      "The use of thick crayon/colored pencil can naturally restrict fine motor precision and stroke consistency.",
+      "Normal variation in early writing development frequently overlaps with potential indicators of dysgraphia."
+    ],
+    "timestamp_utc": "2026-08-19T13:49:41.476534+00:00",
+    "latency_seconds": 68.828485799997,
+    "retries": 0,
+    "error": null
+  },
+  {
+    "filename": "flickr_mom_todo_list.jpg",
+    "folder": "normal",
+    "provisional_label": "low_potential_dysgraphia",
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash",
+    "risk_level": "low",
+    "risk_score": 0.25,
+    "confidence": "moderate",
+    "observations": [
+      "The writing is a mix of cursive and print styles, demonstrating a relatively fluid and rapid stroke execution.",
+      "Letter sizes show some inconsistency, with exaggerated loops on descenders and ascenders, such as the 'g' in 'kugel' and 'p' in 'soup'.",
+      "Baseline alignment is generally maintained horizontally across the main list items.",
+      "There is minor spatial crowding on the left margin where 'apple & honey' is written vertically to fit the available space.",
+      "The writer has used functional markings, including circling specific words ('lentil soup', 'apple pie', 'honey cake') and crossing out characters next to 'potato kugel'."
+    ],
+    "possible_indicators": [
+      "Slight spatial organization adjustments (squeezing text into margins) and irregular letter sizing, which can be associated with minor fine-motor coordination variation but are also highly typical of rapid, casual adult handwriting."
+    ],
+    "image_quality": {
+      "adequate": true,
+      "issues": [
+        "Slight perspective distortion",
+        "Uneven warm lighting"
+      ]
+    },
+    "limitations": [
+      "The sample is a single, casual list, which naturally exhibits more irregularity and less precision than formal writing.",
+      "No context is available regarding the writing environment, surface, or physical posture of the writer.",
+      "A single brief sample is insufficient to establish a persistent pattern of writing difficulties."
+    ],
+    "timestamp_utc": "2026-08-19T13:50:10.469141+00:00",
+    "latency_seconds": 28.99020929999824,
+    "retries": 0,
+    "error": null
+  }
+]

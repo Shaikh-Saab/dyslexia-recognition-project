@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { CombinedAssessmentResponse } from "../types/assessment";
+import type { AssessmentResult } from "../types/assessment";
 
 interface AssessmentState {
   consentAcknowledged: boolean;
@@ -7,7 +7,7 @@ interface AssessmentState {
   textSample: string;
   loading: boolean;
   error: string | null;
-  result: CombinedAssessmentResponse | null;
+  result: AssessmentResult | null;
 }
 
 interface AssessmentContextValue extends AssessmentState {
@@ -16,7 +16,7 @@ interface AssessmentContextValue extends AssessmentState {
   setTextSample: (text: string) => void;
   setLoading: (value: boolean) => void;
   setError: (error: string | null) => void;
-  setResult: (result: CombinedAssessmentResponse | null) => void;
+  setResult: (result: AssessmentResult | null) => void;
   reset: () => void;
 }
 

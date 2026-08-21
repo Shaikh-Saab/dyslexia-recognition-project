@@ -6,9 +6,13 @@ import { Header } from "./components/layout/Header";
 import { AssessmentProvider, useAssessmentContext } from "./context/AssessmentContext";
 import { AnalysisPage } from "./pages/AnalysisPage";
 import { DisclaimerPage } from "./pages/DisclaimerPage";
+import { ExperimentalLlmAssessmentPage } from "./pages/ExperimentalLlmAssessmentPage";
 import { InputPage } from "./pages/InputPage";
 import { LandingPage } from "./pages/LandingPage";
 import { ResultsPage } from "./pages/ResultsPage";
+
+// Phase 7 (experimental): off by default, does not affect the main flow.
+const LLM_VISION_ENABLED = import.meta.env.VITE_ENABLE_LLM_VISION === "true";
 
 function RequireConsent({ children }: { children: ReactNode }) {
   const { consentAcknowledged } = useAssessmentContext();
@@ -50,6 +54,9 @@ function AppShell() {
             </RequireConsent>
           }
         />
+        {LLM_VISION_ENABLED && (
+          <Route path="/experimental/llm-assessment" element={<ExperimentalLlmAssessmentPage />} />
+        )}
       </Routes>
       <Footer />
     </div>

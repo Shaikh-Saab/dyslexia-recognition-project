@@ -1,0 +1,56 @@
+{
+  "C_linegroup": {
+    "internal_accuracy_vs_baseline": {
+      "model": 0.5675675675675675,
+      "baseline": 0.8648648648648649,
+      "improved": false
+    },
+    "b_class_balance_check": {
+      "low_potential_dysgraphia": 18,
+      "potential_dysgraphia": 20
+    },
+    "d_duplicate_crop_check": {
+      "applicable": true,
+      "n_crop_files_checked": 751,
+      "n_near_duplicate_pairs_hamming_le_5": 3100,
+      "note": "Near-duplicate crops (very low Hamming distance) add training file count without adding independent information."
+    },
+    "note": "See PHASE6_DOMAIN_ADAPTATION_REPORT.md for the full (a)-(e) causal-attribution discussion using these measurements plus representation_consistency.json and external_held_out_results.json."
+  },
+  "D_mixed": {
+    "internal_accuracy_vs_baseline": {
+      "model": 0.5135135135135135,
+      "baseline": 0.8648648648648649,
+      "improved": false
+    },
+    "b_class_balance_check": {
+      "low_potential_dysgraphia": 18,
+      "potential_dysgraphia": 20
+    },
+    "d_duplicate_crop_check": {
+      "applicable": true,
+      "n_crop_files_checked": 751,
+      "n_near_duplicate_pairs_hamming_le_5": 3100,
+      "note": "Near-duplicate crops (very low Hamming distance) add training file count without adding independent information."
+    },
+    "note": "See PHASE6_DOMAIN_ADAPTATION_REPORT.md for the full (a)-(e) causal-attribution discussion using these measurements plus representation_consistency.json and external_held_out_results.json."
+  },
+  "D_augmented": {
+    "internal_accuracy_vs_baseline": {
+      "model": 0.5675675675675675,
+      "baseline": 0.8648648648648649,
+      "improved": false
+    },
+    "b_class_balance_check": {
+      "low_potential_dysgraphia": 18,
+      "potential_dysgraphia": 20
+    },
+    "d_duplicate_crop_check": {
+      "applicable": true,
+      "n_crop_files_checked": 751,
+      "n_near_duplicate_pairs_hamming_le_5": 3100,
+      "note": "Near-duplicate crops (very low Hamming distance) add training file count without adding independent information."
+    },
+    "note": "See PHASE6_DOMAIN_ADAPTATION_REPORT.md for the full (a)-(e) causal-attribution discussion using these measurements plus representation_consistency.json and external_held_out_results.json."
+  }
+}

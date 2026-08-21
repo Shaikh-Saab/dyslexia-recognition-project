@@ -1,0 +1,13 @@
+provider,subset,n_total,n_classified,n_insufficient_evidence,n_provider_errors,both_classes_actually_predicted,n_normal_examples,n_false_positives,false_positive_rate,n_positive_examples,n_true_positives_recalled,n_false_negatives,recall
+cnn,phase6_held_out,17,17,0,0,False,8,8,1.0,9,9,0,1.0
+cnn,phase8_external,12,12,0,0,False,8,8,1.0,4,4,0,1.0
+cnn,primary_pool_combined,29,29,0,0,False,16,16,1.0,13,13,0,1.0
+cnn,phase8_followup_supporting_allnormal,6,6,0,0,False,6,6,1.0,0,0,0,
+gemini_prompt_a,phase6_held_out,17,16,0,1,True,7,0,0.0,9,9,0,1.0
+gemini_prompt_a,phase8_external,12,12,0,0,True,8,1,0.125,4,2,2,0.5
+gemini_prompt_a,primary_pool_combined,29,28,0,1,True,15,1,0.06666666666666667,13,11,2,0.8461538461538461
+gemini_prompt_a,phase8_followup_supporting_allnormal,6,3,3,0,True,3,2,0.6666666666666666,0,0,0,
+gemini_prompt_b,phase6_held_out,17,17,0,0,True,8,0,0.0,9,9,0,1.0
+gemini_prompt_b,phase8_external,12,12,0,0,True,8,1,0.125,4,3,1,0.75
+gemini_prompt_b,primary_pool_combined,29,29,0,0,True,16,1,0.0625,13,12,1,0.9230769230769231
+gemini_prompt_b,phase8_followup_supporting_allnormal,6,5,1,0,True,5,1,0.2,0,0,0,

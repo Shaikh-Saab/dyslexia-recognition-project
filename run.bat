@@ -65,6 +65,24 @@ if not exist "frontend\.env" (
     )
 )
 
+REM --- Pre-warm ML models ------------------------------------------------
+REM The NLP (DistilBERT) and OCR (EasyOCR) models download their weights
+REM into a per-machine cache the first time they're ever loaded on this
+REM computer. That download doesn't transfer via git pull, so it happens
+REM here -- visibly, with a clear pass/fail -- instead of silently inside
+REM the backend's startup, where a slow/failed download would otherwise
+REM leave the server permanently unready with no visible explanation.
+echo [backend] Preparing ML models ^(downloads on first run, this can take a while^)...
+pushd backend
+.venv\Scripts\python.exe -c "from ml.nlp.model import get_nlp_model_and_tokenizer; from ml.ocr.detection import get_ocr_reader; get_nlp_model_and_tokenizer(); get_ocr_reader(); print('[backend] Models ready.')"
+if errorlevel 1 (
+    echo [backend] ERROR: failed to download/load the ML models. Check your internet connection and try again.
+    popd
+    pause
+    exit /b 1
+)
+popd
+
 REM --- Start servers -----------------------------------------------------
 echo.
 echo [backend] Starting FastAPI server on http://localhost:8000 ...

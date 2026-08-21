@@ -27,12 +27,14 @@ async def lifespan(app: FastAPI):
         get_nlp_model_and_tokenizer()
         get_ocr_reader()  # warms the no-text-detected gate's OCR model too
         app.state.models_loaded = True
+        app.state.models_load_error = None
         logger.info(
             "Models loaded successfully. CNN model_status=%s checkpoint=%s",
             current_model_status().value, checkpoint_path or "(none, untrained backbone)",
         )
-    except Exception:
+    except Exception as exc:
         app.state.models_loaded = False
+        app.state.models_load_error = str(exc)
         logger.exception("Failed to load one or more models at startup.")
     yield
 

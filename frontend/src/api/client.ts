@@ -29,18 +29,27 @@ const HEALTH_POLL_TIMEOUT_MS = 60000;
 // failures here mean "not listening yet", not a real error -- keep polling.
 export async function waitForBackendReady(): Promise<void> {
   const deadline = Date.now() + HEALTH_POLL_TIMEOUT_MS;
+  let lastLoadError: string | null = null;
   for (;;) {
     try {
       const response = await fetch(`${API_BASE_URL}/health`);
       if (response.ok) {
-        const payload = (await response.json().catch(() => null)) as { models_loaded?: boolean } | null;
+        const payload = (await response.json().catch(() => null)) as {
+          models_loaded?: boolean;
+          models_load_error?: string | null;
+        } | null;
         if (payload?.models_loaded) return;
+        lastLoadError = payload?.models_load_error ?? null;
       }
     } catch {
       // Backend not accepting connections yet -- keep polling.
     }
     if (Date.now() >= deadline) {
-      throw new Error("The analysis server is taking longer than expected to start. Please try again.");
+      throw new Error(
+        lastLoadError
+          ? `The analysis server failed to start: ${lastLoadError}`
+          : "The analysis server is taking longer than expected to start. Please try again.",
+      );
     }
     await new Promise((resolve) => setTimeout(resolve, HEALTH_POLL_INTERVAL_MS));
   }

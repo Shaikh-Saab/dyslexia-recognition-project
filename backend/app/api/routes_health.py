@@ -16,6 +16,7 @@ def health(request: Request) -> dict:
     return {
         "status": "ok",
         "models_loaded": getattr(request.app.state, "models_loaded", False),
+        "models_load_error": getattr(request.app.state, "models_load_error", None),
         "vision_provider_configured": bool(get_settings().gemini_api_key),
     }
 

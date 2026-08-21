@@ -18,6 +18,34 @@ async function handleResponse<T>(response: Response): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+const HEALTH_POLL_INTERVAL_MS = 1000;
+const HEALTH_POLL_TIMEOUT_MS = 60000;
+
+// On first launch the backend loads its models (CNN/DistilBERT/EasyOCR)
+// before it accepts connections, which can take a while. A request that
+// lands during that window fails at the connection level with a generic
+// "Failed to fetch" instead of a useful error, so we wait for /health to
+// report models_loaded before sending the real request. Connection
+// failures here mean "not listening yet", not a real error -- keep polling.
+export async function waitForBackendReady(): Promise<void> {
+  const deadline = Date.now() + HEALTH_POLL_TIMEOUT_MS;
+  for (;;) {
+    try {
+      const response = await fetch(`${API_BASE_URL}/health`);
+      if (response.ok) {
+        const payload = (await response.json().catch(() => null)) as { models_loaded?: boolean } | null;
+        if (payload?.models_loaded) return;
+      }
+    } catch {
+      // Backend not accepting connections yet -- keep polling.
+    }
+    if (Date.now() >= deadline) {
+      throw new Error("The analysis server is taking longer than expected to start. Please try again.");
+    }
+    await new Promise((resolve) => setTimeout(resolve, HEALTH_POLL_INTERVAL_MS));
+  }
+}
+
 export async function postHandwriting(file: File): Promise<HandwritingAssessmentResponse> {
   const formData = new FormData();
   formData.append("file", file);

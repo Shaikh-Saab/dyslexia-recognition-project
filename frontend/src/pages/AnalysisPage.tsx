@@ -7,7 +7,7 @@ import { useAssessment } from "../hooks/useAssessment";
 
 export function AnalysisPage() {
   const navigate = useNavigate();
-  const { loading, error, result } = useAssessmentContext();
+  const { loading, loadingMessage, error, result } = useAssessmentContext();
   const { runAssessment } = useAssessment();
   const hasStarted = useRef(false);
 
@@ -29,7 +29,7 @@ export function AnalysisPage() {
       {loading && (
         <>
           <Spinner />
-          <p className="mt-4 text-slate-600">Analyzing your sample...</p>
+          <p className="mt-4 text-slate-600">{loadingMessage ?? "Analyzing your sample..."}</p>
           <p className="mt-1 text-xs text-slate-400">
             Running handwriting and/or text analysis. This may take a few seconds.
           </p>

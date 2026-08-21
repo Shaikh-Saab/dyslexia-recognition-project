@@ -6,6 +6,7 @@ interface AssessmentState {
   imageFile: File | null;
   textSample: string;
   loading: boolean;
+  loadingMessage: string | null;
   error: string | null;
   result: AssessmentResult | null;
 }
@@ -15,6 +16,7 @@ interface AssessmentContextValue extends AssessmentState {
   setImageFile: (file: File | null) => void;
   setTextSample: (text: string) => void;
   setLoading: (value: boolean) => void;
+  setLoadingMessage: (message: string | null) => void;
   setError: (error: string | null) => void;
   setResult: (result: AssessmentResult | null) => void;
   reset: () => void;
@@ -25,6 +27,7 @@ const initialState: AssessmentState = {
   imageFile: null,
   textSample: "",
   loading: false,
+  loadingMessage: null,
   error: null,
   result: null,
 };
@@ -40,6 +43,7 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
     setImageFile: (file) => setState((s) => ({ ...s, imageFile: file })),
     setTextSample: (text) => setState((s) => ({ ...s, textSample: text })),
     setLoading: (value) => setState((s) => ({ ...s, loading: value })),
+    setLoadingMessage: (message) => setState((s) => ({ ...s, loadingMessage: message })),
     setError: (error) => setState((s) => ({ ...s, error })),
     setResult: (result) => setState((s) => ({ ...s, result })),
     reset: () => setState(initialState),

@@ -5,10 +5,13 @@ interface ErrorBannerProps {
 
 export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
   return (
-    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
+    <div className="rounded-lg border border-error-border bg-error-bg px-4 py-3 text-error-text">
       <p className="text-sm">{message}</p>
       {onRetry && (
-        <button onClick={onRetry} className="mt-2 text-sm font-medium underline hover:no-underline">
+        <button
+          onClick={onRetry}
+          className="mt-2 text-sm font-medium underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+        >
           Try again
         </button>
       )}

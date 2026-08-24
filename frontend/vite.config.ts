@@ -1,9 +1,14 @@
 import { networkInterfaces } from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import basicSsl from '@vitejs/plugin-basic-ssl'
 import qrcode from 'qrcode-terminal'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // Machines often expose several network adapters (real Wi-Fi/Ethernet,
 // plus virtual ones from VMs, WSL, VPNs, etc). Only a real Wi-Fi/Ethernet
@@ -47,6 +52,11 @@ function printNetworkQrCode(): Plugin {
         if (!bestUrl) return
         qrcode.generate(bestUrl, { small: true }, (qr) => {
           console.log(`\nScan to open on your phone (same Wi-Fi): ${bestUrl}\n${qr}`)
+          console.log(
+            `Your phone will warn that the certificate isn't trusted -- tap "Advanced" / ` +
+              `"Proceed anyway" to continue. This is expected for a local dev cert and is ` +
+              `required for the camera to work (camera access needs HTTPS).\n`,
+          )
           if (networkUrls.length > 1) {
             console.log(
               `If that doesn't work, try one of the other network URLs printed above instead.\n`,
@@ -60,8 +70,22 @@ function printNetworkQrCode(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), printNetworkQrCode()],
+  plugins: [react(), tailwindcss(), basicSsl(), printNetworkQrCode()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
   server: {
     host: true,
+    port: 5173,
+    strictPort: true,
+    // Proxy backend calls through this same HTTPS origin instead of hitting
+    // http://<lan-ip>:8000 directly -- once the page is HTTPS, a plain-HTTP
+    // fetch to the backend would be blocked as mixed content.
+    proxy: {
+      '/health': 'http://127.0.0.1:8000',
+      '/assess': 'http://127.0.0.1:8000',
+    },
   },
 })

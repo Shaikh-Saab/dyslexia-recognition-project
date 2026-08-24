@@ -88,17 +88,20 @@ echo.
 echo [backend] Starting FastAPI server on http://localhost:8000 ...
 start "Dyslexia Backend" cmd /k "cd /d "%ROOT%backend" && .venv\Scripts\uvicorn.exe app.main:app --reload"
 
-echo [frontend] Starting Vite dev server on http://localhost:5173 ...
+echo [frontend] Starting Vite dev server on https://localhost:5173 ...
 start "Dyslexia Frontend" cmd /k "cd /d "%ROOT%frontend" && npm run dev"
 
 echo.
 echo Waiting for the frontend to boot before opening your browser...
 timeout /t 5 /nobreak >nul
-start "" "http://localhost:5173"
+start "" "https://localhost:5173"
 
 echo.
 echo Both servers are starting in their own windows.
-echo   Frontend: http://localhost:5173
+echo   Frontend: https://localhost:5173
+echo     (your browser will warn the certificate isn't trusted -- click
+echo      "Advanced" / "Proceed anyway". This is expected for the local
+echo      dev cert and is required for camera access to work.)
 echo   Backend docs: http://localhost:8000/docs
 echo Close those windows (or press Ctrl+C in each) to stop the servers.
 echo.

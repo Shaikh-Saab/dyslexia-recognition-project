@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../components/common/Button";
 import { ConfidenceMeter } from "../components/results/ConfidenceMeter";
@@ -7,6 +8,8 @@ import { RiskLevelBadge } from "../components/results/RiskLevelBadge";
 import { VisionResultPanel } from "../components/results/VisionResultPanel";
 import { useAssessmentContext } from "../context/AssessmentContext";
 import type { AssessmentResult, LLMVisionAssessment } from "../types/assessment";
+
+const HeroBackdrop = lazy(() => import("../components/ui/hero/HeroBackdrop"));
 
 const MODEL_STATUS_LABELS: Record<string, string> = {
   untrained_backbone: "Untrained model (architecture demo only — not yet trained on real data)",
@@ -21,17 +24,34 @@ function isVisionResult(result: AssessmentResult): result is LLMVisionAssessment
   return "provider" in result;
 }
 
+function ResultsBackdrop() {
+  return (
+    <>
+      <Suspense fallback={null}>
+        <HeroBackdrop intensity="reduced" className="fixed inset-0 z-0 h-full w-full" />
+      </Suspense>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-background/10 via-background/35 to-background/60"
+      />
+    </>
+  );
+}
+
 export function ResultsPage() {
   const navigate = useNavigate();
   const { result, reset } = useAssessmentContext();
 
   if (!result) {
     return (
-      <div className="mx-auto flex max-w-2xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-        <p className="text-slate-500">No result to show yet.</p>
-        <Button className="mt-4" onClick={() => navigate("/input")}>
-          Start an assessment
-        </Button>
+      <div className="relative flex flex-1 flex-col">
+        <ResultsBackdrop />
+        <div className="relative z-10 mx-auto flex max-w-2xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+          <p className="text-text-secondary">No result to show yet.</p>
+          <Button className="mt-4" onClick={() => navigate("/input")}>
+            Start an assessment
+          </Button>
+        </div>
       </div>
     );
   }
@@ -43,76 +63,90 @@ export function ResultsPage() {
 
   if (isVisionResult(result)) {
     return (
-      <div className="mx-auto flex max-w-2xl flex-1 flex-col gap-6 px-6 py-12">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Assessment Result</h1>
+      <div className="relative flex flex-1 flex-col">
+        <ResultsBackdrop />
+        <div
+          className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-12"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div>
+            <h1 className="text-2xl font-bold text-text-primary">Assessment Result</h1>
+          </div>
+
+          <VisionResultPanel result={result} />
+
+          <Button variant="secondary" className="self-start" onClick={handleStartOver}>
+            Start a new assessment
+          </Button>
         </div>
-
-        <VisionResultPanel result={result} />
-
-        <Button variant="secondary" className="self-start" onClick={handleStartOver}>
-          Start a new assessment
-        </Button>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-1 flex-col gap-6 px-6 py-12">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Assessment Result</h1>
-        <div className="mt-3 flex items-center gap-3">
-          <RiskLevelBadge level={result.risk_level} />
-        </div>
-        <div className="mt-4">
-          <ConfidenceMeter value={result.confidence} label="Overall fused score" />
-        </div>
-      </div>
-
-      <ExplanationPanel explanation={result.fusion_explanation} />
-
-      {result.handwriting && (
-        <section className="rounded-lg border border-slate-200 bg-white p-4">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-800">Handwriting Analysis</h2>
-            <span className="text-xs text-slate-400">{MODEL_STATUS_LABELS[result.handwriting.model_status]}</span>
-          </div>
-          <RiskLevelBadge level={result.handwriting.risk_level} />
-          <p className="mt-2 text-xs text-slate-500">
-            Model predicted class: <span className="font-mono">{result.handwriting.predicted_class}</span>
-          </p>
-          <div className="mt-3">
-            <ConfidenceMeter value={result.handwriting.confidence} />
+    <div className="relative flex flex-1 flex-col">
+      <ResultsBackdrop />
+      <div
+        className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-12"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div>
+          <h1 className="text-2xl font-bold text-text-primary">Assessment Result</h1>
+          <div className="mt-3 flex items-center gap-3">
+            <RiskLevelBadge level={result.risk_level} />
           </div>
           <div className="mt-4">
-            <IndicatorList indicators={result.handwriting.indicators} title="Indicators" />
+            <ConfidenceMeter value={result.confidence} label="Overall fused score" />
           </div>
-        </section>
-      )}
+        </div>
 
-      {result.text && (
-        <section className="rounded-lg border border-slate-200 bg-white p-4">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-800">Text Analysis</h2>
-            <span className="text-xs text-slate-400">{MODEL_STATUS_LABELS[result.text.model_status]}</span>
-          </div>
-          <RiskLevelBadge level={result.text.risk_level} />
-          <div className="mt-3">
-            <ConfidenceMeter value={result.text.confidence} />
-          </div>
-          <div className="mt-4">
-            <IndicatorList indicators={result.text.indicators} title="Indicators" />
-          </div>
-        </section>
-      )}
+        <ExplanationPanel explanation={result.fusion_explanation} />
 
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-        {result.disclaimer.text}
+        {result.handwriting && (
+          <section className="rounded-lg border border-border bg-surface p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-text-primary">Handwriting Analysis</h2>
+              <span className="text-xs text-text-muted">{MODEL_STATUS_LABELS[result.handwriting.model_status]}</span>
+            </div>
+            <RiskLevelBadge level={result.handwriting.risk_level} />
+            <p className="mt-2 text-xs text-text-muted">
+              Model predicted class: <span className="font-mono">{result.handwriting.predicted_class}</span>
+            </p>
+            <div className="mt-3">
+              <ConfidenceMeter value={result.handwriting.confidence} />
+            </div>
+            <div className="mt-4">
+              <IndicatorList indicators={result.handwriting.indicators} title="Indicators" />
+            </div>
+          </section>
+        )}
+
+        {result.text && (
+          <section className="rounded-lg border border-border bg-surface p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-text-primary">Text Analysis</h2>
+              <span className="text-xs text-text-muted">{MODEL_STATUS_LABELS[result.text.model_status]}</span>
+            </div>
+            <RiskLevelBadge level={result.text.risk_level} />
+            <div className="mt-3">
+              <ConfidenceMeter value={result.text.confidence} />
+            </div>
+            <div className="mt-4">
+              <IndicatorList indicators={result.text.indicators} title="Indicators" />
+            </div>
+          </section>
+        )}
+
+        <div className="rounded-lg border border-warning-border bg-warning-bg p-4 text-sm text-warning-text">
+          {result.disclaimer.text}
+        </div>
+
+        <Button variant="secondary" className="self-start" onClick={handleStartOver}>
+          Start a new assessment
+        </Button>
       </div>
-
-      <Button variant="secondary" className="self-start" onClick={handleStartOver}>
-        Start a new assessment
-      </Button>
     </div>
   );
 }

@@ -79,8 +79,8 @@ export function CameraCapture({ onCapture, onCancel }: CameraCaptureProps) {
 
   if (error) {
     return (
-      <div className="rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-        <p className="text-sm text-red-600">{error}</p>
+      <div className="rounded-lg border-2 border-dashed border-border bg-surface p-6 text-center">
+        <p className="text-sm text-error-text">{error}</p>
         <Button variant="secondary" className="mt-3" onClick={onCancel}>
           Back to upload
         </Button>
@@ -89,7 +89,7 @@ export function CameraCapture({ onCapture, onCancel }: CameraCaptureProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border-2 border-slate-300 bg-slate-900">
+    <div className="overflow-hidden rounded-lg border-2 border-border bg-background">
       <video
         ref={videoRef}
         autoPlay
@@ -97,7 +97,7 @@ export function CameraCapture({ onCapture, onCancel }: CameraCaptureProps) {
         muted
         className="mx-auto max-h-72 w-full object-contain"
       />
-      <div className="flex items-center justify-center gap-3 bg-slate-100 p-3">
+      <div className="flex items-center justify-center gap-3 bg-surface p-3">
         <Button onClick={handleCapture} disabled={!ready}>
           Capture
         </Button>

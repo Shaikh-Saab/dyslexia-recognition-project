@@ -6,9 +6,11 @@ import type {
   TextAssessmentResponse,
 } from "../types/assessment";
 
-// Falls back to whichever host served this page (localhost on the PC,
-// or a LAN IP when opened on a phone) so it works without extra config.
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? `http://${window.location.hostname}:8000`;
+// Falls back to a same-origin relative URL, which the Vite dev server proxies
+// to the backend (see server.proxy in vite.config.ts). This works unchanged
+// whether the page is opened via localhost or a LAN IP/HTTPS on a phone, and
+// avoids mixed-content blocking (an HTTPS page can't plain-fetch HTTP).
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
@@ -19,7 +21,11 @@ async function handleResponse<T>(response: Response): Promise<T> {
 }
 
 const HEALTH_POLL_INTERVAL_MS = 1000;
-const HEALTH_POLL_TIMEOUT_MS = 60000;
+// CNN + DistilBERT + EasyOCR all load into memory on every fresh backend
+// process start (not just downloaded once) -- on CPU-only hardware that
+// routinely takes well over a minute, so give it real headroom before
+// giving up.
+const HEALTH_POLL_TIMEOUT_MS = 180000;
 
 // On first launch the backend loads its models (CNN/DistilBERT/EasyOCR)
 // before it accepts connections, which can take a while. A request that

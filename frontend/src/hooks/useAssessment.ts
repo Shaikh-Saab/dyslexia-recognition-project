@@ -12,7 +12,7 @@ export function useAssessment() {
       // On first launch the backend may still be loading its models; wait
       // for it to report ready instead of racing it and surfacing a raw
       // "Failed to fetch" for what's really just a startup delay.
-      setLoadingMessage("Starting up the analysis server — this can take a little while on first launch...");
+      setLoadingMessage("Starting up the analysis server — this can take a couple of minutes on first launch...");
       await waitForBackendReady();
 
       setLoadingMessage("Analyzing your sample...");

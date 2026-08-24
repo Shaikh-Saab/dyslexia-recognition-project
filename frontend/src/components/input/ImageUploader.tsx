@@ -41,25 +41,42 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
   return (
     <div>
       <div
+        role="button"
+        tabIndex={0}
+        aria-label="Upload a handwriting image"
         onClick={() => inputRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setIsDragging(true);
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition-colors ${
-          isDragging ? "border-indigo-400 bg-indigo-50" : "border-slate-300 bg-slate-50 hover:bg-slate-100"
+        className={`cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+          isDragging ? "border-accent bg-accent/10" : "border-border bg-surface hover:bg-surface-elevated"
         }`}
       >
         {previewUrl ? (
           <img src={previewUrl} alt="Handwriting sample preview" className="mx-auto max-h-56 rounded" />
         ) : (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-text-secondary">
             Drag and drop a handwriting image here, or click to browse.
           </p>
         )}
-        <input ref={inputRef} type="file" accept="image/*" onChange={handleInputChange} className="hidden" />
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleInputChange}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="sr-only"
+        />
       </div>
 
       <div className="mt-2 flex items-center gap-3">
@@ -69,7 +86,7 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
             e.stopPropagation();
             setShowCamera(true);
           }}
-          className="text-xs font-medium text-indigo-600 underline hover:no-underline"
+          className="text-xs font-medium text-accent underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
         >
           Take photo with camera
         </button>
@@ -77,14 +94,14 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="text-xs text-slate-500 underline hover:no-underline"
+            className="text-xs text-text-secondary underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
           >
             Remove image
           </button>
         )}
       </div>
 
-      <p className="mt-2 text-xs text-slate-400">
+      <p className="mt-2 text-xs text-text-muted">
         For the most reliable result, photograph a single line of handwriting with even lighting. This is a
         research prototype, not a diagnostic tool.
       </p>

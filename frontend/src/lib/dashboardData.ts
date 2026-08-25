@@ -1,0 +1,305 @@
+import type { StaffRole, AccountStatus } from "../context/AuthContext";
+import type { LLMConfidence, LLMRiskLevel } from "../types/assessment";
+import { supabase } from "./supabaseClient";
+
+// One module, every dashboard query. No component may query Supabase
+// directly -- see Phase 3B. Aggregates are computed in Postgres (see
+// supabase/migrations/20260826000000_...) rather than fetched row-by-row
+// and reduced here: that works at ten records and falls over at ten
+// thousand.
+//
+// This project has no generated Database types (no linked Supabase CLI
+// project), so .rpc() calls are untyped ({}) by default -- every call
+// below is explicitly typed via .returns<T>() against a Row interface
+// matching the migration's actual column names, rather than left as `any`.
+
+export interface Screening {
+  id: string;
+  reference: string;
+  verdict: LLMRiskLevel;
+  score: number;
+  confidence: LLMConfidence;
+  flags: string[];
+  possibleIndicators: string[];
+  reviewedAt: string | null;
+  reviewedBy: string | null;
+  createdAt: string;
+}
+
+export interface ScreeningWithSubmitter extends Screening {
+  createdByName: string;
+}
+
+export interface OverviewStats {
+  submitted: number;
+  awaitingReview: number;
+  suggestFollowUp: number;
+  qualityFlags: number;
+}
+
+export interface WeeklyTrendPoint {
+  weekStart: string;
+  submissions: number;
+}
+
+export interface ConfidenceAndFlagSummary {
+  lowConfidence: number;
+  moderateConfidence: number;
+  highConfidence: number;
+  qualityFlagged: number;
+  total: number;
+}
+
+export interface StaffMember {
+  id: string;
+  username: string;
+  fullName: string | null;
+  email: string;
+  role: StaffRole;
+  status: AccountStatus;
+  requestedRole: StaffRole | null;
+  lastActiveAt: string | null;
+}
+
+// What admin_update_staff() actually returns -- a profiles row, which does
+// not carry email (that lives on auth.users, joined only inside
+// get_staff()). Callers that need the fresh email alongside the update
+// should re-fetch getStaff() rather than treat this as a StaffMember.
+export interface AdminUpdatedProfile {
+  id: string;
+  username: string;
+  fullName: string | null;
+  role: StaffRole;
+  status: AccountStatus;
+  requestedRole: StaffRole | null;
+  schoolId: string;
+}
+
+export type ScreeningStatusFilter = "all" | "awaiting" | "flagged";
+
+const EMPTY_OVERVIEW_STATS: OverviewStats = { submitted: 0, awaitingReview: 0, suggestFollowUp: 0, qualityFlags: 0 };
+const EMPTY_CONFIDENCE_SUMMARY: ConfidenceAndFlagSummary = {
+  lowConfidence: 0,
+  moderateConfidence: 0,
+  highConfidence: 0,
+  qualityFlagged: 0,
+  total: 0,
+};
+
+// Raw row shapes exactly matching the SQL functions'/tables' column names.
+// bigint columns (every count(*)/count(*) filter result) come back from
+// PostgREST as JSON strings, not numbers -- Postgres's int8 exceeds JSON's
+// safe integer precision, so PostgREST serialises it as text. Number(...)
+// below handles either representation.
+
+interface ScreeningRow {
+  id: string;
+  reference: string;
+  verdict: LLMRiskLevel;
+  score: number;
+  confidence: LLMConfidence;
+  flags: string[];
+  possible_indicators: string[];
+  reviewed_at: string | null;
+  reviewed_by: string | null;
+  created_at: string;
+}
+
+interface ScreeningWithSubmitterRow extends ScreeningRow {
+  created_by_name: string;
+}
+
+interface OverviewStatsRow {
+  submitted: string;
+  awaiting_review: string;
+  suggest_follow_up: string;
+  quality_flags: string;
+}
+
+interface WeeklyTrendRow {
+  week_start: string;
+  submissions: string;
+}
+
+interface ConfidenceSummaryRow {
+  low_confidence: string;
+  moderate_confidence: string;
+  high_confidence: string;
+  quality_flagged: string;
+  total: string;
+}
+
+interface StaffRow {
+  id: string;
+  username: string;
+  full_name: string | null;
+  email: string;
+  role: StaffRole;
+  status: AccountStatus;
+  requested_role: StaffRole | null;
+  last_active_at: string | null;
+}
+
+interface AdminUpdatedProfileRow {
+  id: string;
+  username: string;
+  full_name: string | null;
+  role: StaffRole;
+  status: AccountStatus;
+  requested_role: StaffRole | null;
+  school_id: string;
+}
+
+function toScreening(row: ScreeningRow): Screening {
+  return {
+    id: row.id,
+    reference: row.reference,
+    verdict: row.verdict,
+    score: row.score,
+    confidence: row.confidence,
+    flags: row.flags,
+    possibleIndicators: row.possible_indicators,
+    reviewedAt: row.reviewed_at,
+    reviewedBy: row.reviewed_by,
+    createdAt: row.created_at,
+  };
+}
+
+const SCREENING_COLUMNS =
+  "id, reference, verdict, score, confidence, flags, possible_indicators, reviewed_at, reviewed_by, created_at";
+
+export async function getOverviewStats(): Promise<OverviewStats> {
+  if (!supabase) return EMPTY_OVERVIEW_STATS;
+  const { data, error } = await supabase.rpc("get_overview_stats").single().returns<OverviewStatsRow>();
+  if (error || !data) return EMPTY_OVERVIEW_STATS;
+  return {
+    submitted: Number(data.submitted),
+    awaitingReview: Number(data.awaiting_review),
+    suggestFollowUp: Number(data.suggest_follow_up),
+    qualityFlags: Number(data.quality_flags),
+  };
+}
+
+// Unreviewed records only, no staff-name join -- the Overview's queue
+// table doesn't show a submitter column (unlike the Screenings page's
+// table, which does -- see getScreenings below).
+export async function getReviewQueue(): Promise<Screening[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("screenings")
+    .select(SCREENING_COLUMNS)
+    .is("reviewed_at", null)
+    .order("created_at", { ascending: false })
+    .returns<ScreeningRow[]>();
+  if (error || !data) return [];
+  return data.map(toScreening);
+}
+
+export async function getScreening(id: string): Promise<Screening | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("screenings")
+    .select(SCREENING_COLUMNS)
+    .eq("id", id)
+    .maybeSingle()
+    .returns<ScreeningRow>();
+  if (error || !data) return null;
+  return toScreening(data);
+}
+
+export async function getScreenings(
+  searchTerm: string,
+  statusFilter: ScreeningStatusFilter,
+): Promise<ScreeningWithSubmitter[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc("search_screenings", {
+    search_term: searchTerm.trim().length > 0 ? searchTerm.trim() : null,
+    status_filter: statusFilter,
+  });
+  if (error || !data) return [];
+  // .returns<T[]>() rejects this: without generated Database types, the
+  // builder's default Result isn't recognised as array-shaped, and its
+  // CheckMatchingArrayTypes guard refuses to wrap it. Casting the resolved
+  // value directly (rather than fighting the builder's generic) sidesteps
+  // that without losing the actual runtime shape, which the migration's
+  // `returns table (...)` guarantees.
+  return (data as ScreeningWithSubmitterRow[]).map((row) => ({
+    ...toScreening(row),
+    createdByName: row.created_by_name,
+  }));
+}
+
+export async function markReviewed(id: string): Promise<Screening | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc("mark_reviewed", { screening_id: id }).single().returns<ScreeningRow>();
+  if (error || !data) return null;
+  return toScreening(data);
+}
+
+export async function getWeeklyTrend(): Promise<WeeklyTrendPoint[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc("get_weekly_trend");
+  if (error || !data) return [];
+  return (data as WeeklyTrendRow[]).map((row) => ({ weekStart: row.week_start, submissions: Number(row.submissions) }));
+}
+
+export async function getConfidenceAndFlagSummary(): Promise<ConfidenceAndFlagSummary> {
+  if (!supabase) return EMPTY_CONFIDENCE_SUMMARY;
+  const { data, error } = await supabase
+    .rpc("get_confidence_and_flag_summary")
+    .single()
+    .returns<ConfidenceSummaryRow>();
+  if (error || !data) return EMPTY_CONFIDENCE_SUMMARY;
+  return {
+    lowConfidence: Number(data.low_confidence),
+    moderateConfidence: Number(data.moderate_confidence),
+    highConfidence: Number(data.high_confidence),
+    qualityFlagged: Number(data.quality_flagged),
+    total: Number(data.total),
+  };
+}
+
+// Administrators only -- enforced inside get_staff() itself (see the
+// migration), not just by this function's caller being gated behind
+// RequireRole in the router.
+export async function getStaff(): Promise<StaffMember[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc("get_staff");
+  if (error || !data) return [];
+  return (data as StaffRow[]).map((row) => ({
+    id: row.id,
+    username: row.username,
+    fullName: row.full_name,
+    email: row.email,
+    role: row.role,
+    status: row.status,
+    requestedRole: row.requested_role,
+    lastActiveAt: row.last_active_at,
+  }));
+}
+
+// Calls admin_update_staff() -- never a raw .update() on profiles. Both
+// role and status are required (not a partial patch): the RPC's own
+// signature takes both, and profiles_update_own's column grant means a
+// direct client update couldn't reach these columns at all even if this
+// function tried.
+export async function updateStaffMember(
+  id: string,
+  patch: { role: StaffRole; status: AccountStatus },
+): Promise<AdminUpdatedProfile | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .rpc("admin_update_staff", { target_id: id, new_role: patch.role, new_status: patch.status })
+    .single()
+    .returns<AdminUpdatedProfileRow>();
+  if (error || !data) return null;
+  return {
+    id: data.id,
+    username: data.username,
+    fullName: data.full_name,
+    role: data.role,
+    status: data.status,
+    requestedRole: data.requested_role,
+    schoolId: data.school_id,
+  };
+}

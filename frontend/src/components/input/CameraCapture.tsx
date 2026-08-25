@@ -80,7 +80,7 @@ export function CameraCapture({ onCapture, onCancel }: CameraCaptureProps) {
   if (error) {
     return (
       <div className="rounded-lg border-2 border-dashed border-border bg-surface p-6 text-center">
-        <p className="text-sm text-error-text">{error}</p>
+        <p className="text-sm text-flag">{error}</p>
         <Button variant="secondary" className="mt-3" onClick={onCancel}>
           Back to upload
         </Button>

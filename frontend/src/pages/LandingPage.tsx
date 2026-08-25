@@ -102,7 +102,7 @@ export function LandingPage() {
         <motion.section {...revealProps(0.1)} className="mx-auto flex w-full max-w-2xl flex-col px-6 py-20">
           <div className="rounded-2xl border border-border bg-surface-elevated/80 p-8 backdrop-blur-md">
             <h2 className="text-2xl font-bold text-text-primary">Before you continue</h2>
-            <div className="mt-4 space-y-3 rounded-lg border border-warning-border bg-warning-bg p-4 text-sm text-warning-text">
+            <div className="mt-4 space-y-3 rounded-lg border border-line bg-raised p-4 text-sm text-ink-2">
               <p>
                 This tool provides an <strong>AI-generated preliminary risk screening</strong>, based on
                 handwriting and/or writing-sample patterns. It is <strong>not a medical or clinical diagnosis</strong>.

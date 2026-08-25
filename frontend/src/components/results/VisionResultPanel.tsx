@@ -1,13 +1,17 @@
 import { ConfidenceMeter } from "./ConfidenceMeter";
 import type { LLMRiskLevel, LLMVisionAssessment } from "../../types/assessment";
 
-const RISK_STYLES: Record<LLMRiskLevel, string> = {
-  low: "bg-risk-low-bg text-risk-low-text border-risk-low-border",
-  moderate: "bg-warning-bg text-warning-text border-warning-border",
-  high: "bg-risk-high-bg text-risk-high-text border-risk-high-border",
-  insufficient_evidence: "bg-risk-neutral-bg text-risk-neutral-text border-risk-neutral-border",
-};
+// Verdicts are stated in words only -- same neutral badge for every level,
+// never color-coded by severity, permanently -- when IndicatorBand lands
+// (Phase 5) it becomes the visual differentiator alongside this label
+// text; do not reintroduce color coding here even then. Superseded
+// outright by ResultCard's text-only verdict block once that lands
+// (Phase 5/6).
+const RISK_BADGE_STYLE = "bg-raised text-ink border-line";
 
+// TODO(Phase 6): swap these for the copy-deck labels --
+// insufficient_evidence -> "Insufficient evidence", low -> "Few indicators",
+// moderate -> "Some indicators", high -> "Multiple indicators".
 const RISK_LABELS: Record<LLMRiskLevel, string> = {
   low: "Low Risk",
   moderate: "Moderate Risk",
@@ -17,7 +21,7 @@ const RISK_LABELS: Record<LLMRiskLevel, string> = {
 
 function LlmRiskBadge({ level }: { level: LLMRiskLevel }) {
   return (
-    <span className={`inline-block rounded-full border px-4 py-1.5 text-sm font-semibold ${RISK_STYLES[level]}`}>
+    <span className={`inline-block rounded-full border px-4 py-1.5 text-sm font-semibold ${RISK_BADGE_STYLE}`}>
       {RISK_LABELS[level]}
     </span>
   );
@@ -56,7 +60,7 @@ export function VisionResultPanel({ result }: { result: LLMVisionAssessment }) {
         </div>
 
         {!result.image_quality.adequate && (
-          <div className="mt-3 rounded-lg border border-warning-border bg-warning-bg p-3 text-sm text-warning-text">
+          <div className="mt-3 rounded-lg border border-flag bg-flag-dim p-3 text-sm text-flag">
             <p className="font-semibold">Image quality flagged as inadequate</p>
             {result.image_quality.issues.length > 0 && (
               <ul className="mt-1 list-disc pl-4">
@@ -79,7 +83,7 @@ export function VisionResultPanel({ result }: { result: LLMVisionAssessment }) {
         </div>
       </section>
 
-      <div className="rounded-lg border border-warning-border bg-warning-bg p-4 text-sm text-warning-text">
+      <div className="rounded-lg border border-line bg-raised p-4 text-sm text-ink-2">
         {result.disclaimer.text}
       </div>
     </div>

@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "ghost";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -10,6 +10,7 @@ const variantClasses: Record<Variant, string> = {
   primary: "bg-accent text-accent-foreground hover:bg-accent/90 disabled:bg-accent/40",
   secondary:
     "bg-surface text-text-primary border border-border hover:bg-surface-elevated disabled:text-text-muted disabled:hover:bg-surface",
+  ghost: "bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-elevated disabled:text-text-muted",
 };
 
 export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {

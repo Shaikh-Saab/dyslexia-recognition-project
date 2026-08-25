@@ -139,7 +139,7 @@ export function ResultsPage() {
           </section>
         )}
 
-        <div className="rounded-lg border border-warning-border bg-warning-bg p-4 text-sm text-warning-text">
+        <div className="rounded-lg border border-line bg-raised p-4 text-sm text-ink-2">
           {result.disclaimer.text}
         </div>
 

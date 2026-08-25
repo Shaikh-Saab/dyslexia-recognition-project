@@ -1,39 +1,95 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0a0b0f;
-  --color-surface: #14161c;
-  --color-surface-elevated: #1c1f27;
-  --color-border: #2a2e37;
+  /* ERAS dark system -- canonical palette. Nothing downstream should
+     hardcode a hex value; add new tokens here instead. */
+  --color-void: #06070a;
+  --color-base: #0a0c10;
+  --color-surface: #111419;
+  --color-raised: #181c22;
+  --color-line: #262c34;
+  --color-line-soft: #1c2129;
 
-  --color-text-primary: #f2f3f5;
-  --color-text-secondary: #b7bcc7;
-  --color-text-muted: #7d8290;
+  --color-ink: #e8ebef;
+  --color-ink-2: #a2abb5;
+  --color-ink-3: #69727c;
 
-  --color-accent: #6d7bf7;
-  --color-accent-foreground: #ffffff;
+  --color-sig: #7b96d4;
+  --color-sig-dim: #2c3750;
+  --color-sig-foreground: #ffffff;
+  --color-pulse: #6fc7be;
+  --color-pulse-dim: #1e3a38;
+  --color-flag: #c2974e;
+  --color-flag-dim: #362d1c;
 
-  --color-warning-bg: #241d10;
-  --color-warning-border: #4d3a15;
-  --color-warning-text: #f0c674;
+  /* ==========================================================================
+     TRANSITIONAL ALIASES -- temporary, tracked, must reach zero.
+     Old token names kept live so components not yet touched by this
+     refactor keep resolving to a real color instead of going unstyled.
+     Do not add new class usages against the names on the left. Each row
+     is retired (deleted from this file, and every remaining class usage
+     of the old name renamed to the new one) at the point in the ORDER OF
+     WORK noted below:
 
-  --color-risk-low-bg: #151f1c;
-  --color-risk-low-border: #2b3f38;
-  --color-risk-low-text: #a8c9be;
+       --color-background        -> --color-base    | retired restyling Header/Footer/DisclaimerBanner (dashboard shell + Phase 17 public-page pass)
+       --color-surface-elevated  -> --color-raised   | retired restyling ConfidenceMeter/VisionResultPanel into ResultCard (Phase 5/6) and the input/auth forms (Phase 6, Phase 17)
+       --color-border            -> --color-line     | retired same passes as above -- every bordered surface in the app
+       --color-text-primary      -> --color-ink      | retired same passes as above
+       --color-text-secondary    -> --color-ink-2    | retired same passes as above
+       --color-text-muted        -> --color-ink-3    | retired same passes as above
+       --color-accent            -> --color-sig      | retired restyling Button.tsx and every form input's focus ring (Phase 6, Phase 17)
+       --color-accent-foreground -> --color-sig-foreground | retired alongside --color-accent (Button.tsx)
 
-  --color-risk-high-bg: #241715;
-  --color-risk-high-border: #4a2c28;
-  --color-risk-high-text: #d99a90;
+     ACCEPTANCE CRITERION (Phase 17): grep the built CSS for every alias
+     name above -- zero matches. A transitional alias still present at
+     Phase 17 sign-off is a bug, not a style choice. */
+  --color-background: var(--color-base);
+  --color-surface-elevated: var(--color-raised);
+  --color-border: var(--color-line);
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-ink-2);
+  --color-text-muted: var(--color-ink-3);
+  --color-accent: var(--color-sig);
+  --color-accent-foreground: var(--color-sig-foreground);
 
-  --color-risk-neutral-bg: #171b22;
-  --color-risk-neutral-border: #2e3540;
-  --color-risk-neutral-text: #9aa4b2;
+  /* --color-warning-*, --color-risk-low-*, --color-risk-high-*,
+     --color-risk-neutral-*, and --color-error-* are gone on purpose --
+     the palette has no red or green. Sample-quality problems and system
+     errors both route through --color-flag now; verdicts never carry a
+     semantic color at all (see ResultCard, Phase 5). */
 
-  --color-error-bg: #2a1414;
-  --color-error-border: #5c2323;
-  --color-error-text: #f2a6a6;
+  /* Type: Atkinson Hyperlegible NEXT for display+body (kept -- chosen for
+     this project's dyslexia-legibility goal, not swapped for Space
+     Grotesk/IBM Plex Sans). Confirmed on Google Fonts with real static
+     instances at 200/300/400/500/600/700/800 -- 400/500/600/700 are all
+     genuine files, not browser-synthesised. There is no 450 instance in
+     this family (the original spec's "450" was presumably written against
+     a different face); body text uses 400 and 500 rather than an
+     invented 450. IBM Plex Mono is for numeric/data readouts only: scores,
+     IDs, timestamps, monospace labels. */
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --font-sans: "Atkinson Hyperlegible", system-ui, "Segoe UI", Roboto, sans-serif;
+  /* Type scale */
+  --text-heading-page: 28px;
+  --text-heading-page--line-height: 1.12;
+  --text-heading-section: 20px;
+  --text-heading-section--line-height: 1.12;
+  --text-body: 15px;
+  --text-body--line-height: 1.65;
+  --text-secondary: 14px;
+  --text-secondary--line-height: 1.65;
+  --text-small: 13px;
+  --text-small--line-height: 1.65;
+  --text-hint: 12.5px;
+  --text-hint--line-height: 1.65;
+  --text-eyebrow: 10.5px;
+  --text-eyebrow--line-height: 1.4;
+
+  /* Shape and depth */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-chip: 5px;
 }
 
 :root {
@@ -47,14 +103,32 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
+  background-color: var(--color-base);
+  color: var(--color-ink);
   line-height: 1.65;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
-  color: var(--color-text-primary);
+  background-color: color-mix(in srgb, var(--color-sig) 45%, transparent);
+  color: var(--color-ink);
+}
+
+/* Recurring "eyebrow" label style: mono, uppercase, wide tracking, muted. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* Cards: translucent surface + blur so the ambient backdrop reads through. */
+.card-surface {
+  background: rgba(17, 20, 25, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-card);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -170,6 +170,44 @@ npm run dev
 
 Frontend runs at `http://localhost:5173` and talks to the backend via `VITE_API_BASE_URL`.
 
+## Authentication
+
+Login/Sign Up is handled entirely by [Supabase Auth](https://supabase.com/docs/guides/auth) from
+the frontend — the FastAPI backend has no knowledge of accounts or sessions and is unaffected by
+this section.
+
+### Setup
+
+1. Create a Supabase project (or use an existing one).
+2. Run the migration in [`supabase/migrations/`](supabase/migrations/) once, via the Supabase
+   dashboard's SQL Editor (there's no Supabase CLI project linked in this repo, so this is a
+   manual copy-paste-run rather than `supabase db push`). It creates `public.profiles` (one row
+   per user, auto-created on signup via a trigger), enables Row Level Security so a user can only
+   read/update their own profile, and an optional `public.assessments` table (unused by the app
+   today, RLS-scoped per user, kept for future assessment-history features).
+3. In `frontend/.env` (copy from `frontend/.env.example`), set `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_ANON_KEY` from your project's Settings > API page — **use the anon/publishable
+   key, never the secret/service_role key** (see the warning in `.env.example`; the anon key is
+   safe to ship in frontend code, the secret key is not).
+4. Optional: in the Supabase dashboard under Auth > Providers > Email, decide whether "Confirm
+   email" is on. Both settings work with the sign-up flow (unconfirmed accounts see a "check your
+   email" message; confirmation-disabled accounts are signed in immediately).
+
+### Public vs. protected routes
+
+| Route | Access |
+|---|---|
+| `/` (landing/consent) | Public |
+| `/login`, `/signup` | Public (redirects to `/` if already logged in) |
+| `/input`, `/analysis`, `/results` | Requires login (redirects to `/login`, then back after signing in) |
+| `/experimental/llm-assessment` | Requires login (feature-flagged, see `VITE_ENABLE_LLM_VISION` above) |
+
+The landing/consent page stays public by design — it's informational and asks for the existing
+non-diagnostic-use consent acknowledgment before anything else. The rest of the assessment flow
+requires a signed-in user. If `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` aren't set, the public
+pages still work; the protected pages show a clear "authentication isn't configured" message
+instead of the assessment UI.
+
 ## Running dataset preparation
 
 Requires the dataset already placed at `data/raw/Dataset_Dysgraphia_Handwriting/` (never

@@ -5,7 +5,7 @@ interface ErrorBannerProps {
 
 export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
   return (
-    <div className="rounded-lg border border-error-border bg-error-bg px-4 py-3 text-error-text">
+    <div className="rounded-lg border border-flag bg-flag-dim px-4 py-3 text-flag">
       <p className="text-sm">{message}</p>
       {onRetry && (
         <button

@@ -1,12 +1,17 @@
 import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import type { ReactNode } from "react";
+import { DashboardShell } from "./components/dashboard/DashboardShell";
 import { DisclaimerBanner } from "./components/layout/DisclaimerBanner";
 import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
-import { RequireAuth, RedirectIfAuthenticated } from "./components/auth/RequireAuth";
+import { RequireAuth, RequireDashboard, RequireRole, RedirectIfAuthenticated } from "./components/auth/RequireAuth";
 import { AssessmentProvider, useAssessmentContext } from "./context/AssessmentContext";
 import { AuthProvider } from "./context/AuthContext";
 import { AnalysisPage } from "./pages/AnalysisPage";
+import { OverviewPage } from "./pages/dashboard/OverviewPage";
+import { ScreeningsPage } from "./pages/dashboard/ScreeningsPage";
+import { SettingsPage } from "./pages/dashboard/SettingsPage";
+import { StaffPage } from "./pages/dashboard/StaffPage";
 import { ExperimentalLlmAssessmentPage } from "./pages/ExperimentalLlmAssessmentPage";
 import { InputPage } from "./pages/InputPage";
 import { LandingPage } from "./pages/LandingPage";
@@ -116,6 +121,34 @@ function App() {
                 </RequireAuth>
               }
             />
+            {/* The dashboard has its own persistent chrome (Sidebar/TopBar,
+                see DashboardShell) -- a sibling of AppShell, not nested in
+                it, so the public site's Header/Footer/DisclaimerBanner
+                never render alongside it. RequireDashboard on the parent
+                covers session + active-status for every child route;
+                /dashboard/staff additionally needs RequireRole, since
+                RequireDashboard only guarantees an active account, not a
+                specific one. */}
+            <Route
+              path="/dashboard"
+              element={
+                <RequireDashboard>
+                  <DashboardShell />
+                </RequireDashboard>
+              }
+            >
+              <Route index element={<OverviewPage />} />
+              <Route path="screenings" element={<ScreeningsPage />} />
+              <Route
+                path="staff"
+                element={
+                  <RequireRole role="Administrator">
+                    <StaffPage />
+                  </RequireRole>
+                }
+              />
+              <Route path="settings" element={<SettingsPage />} />
+            </Route>
             <Route path="/*" element={<AppShell />} />
           </Routes>
         </AssessmentProvider>

@@ -180,6 +180,18 @@ export async function getOverviewStats(): Promise<OverviewStats> {
   };
 }
 
+// All-time count, for the Screenings nav item -- distinct from
+// getOverviewStats(), whose fields are either unreviewed-backlog or
+// current-week. A plain count-only select: RLS (screenings_select_school)
+// scopes it to the caller's school, and Postgres computes the count
+// server-side (count: "exact", head: true fetches no rows).
+export async function getScreeningsCount(): Promise<number> {
+  if (!supabase) return 0;
+  const { count, error } = await supabase.from("screenings").select("id", { count: "exact", head: true });
+  if (error || count === null) return 0;
+  return count;
+}
+
 // Unreviewed records only, no staff-name join -- the Overview's queue
 // table doesn't show a submitter column (unlike the Screenings page's
 // table, which does -- see getScreenings below).

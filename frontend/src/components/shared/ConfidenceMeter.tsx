@@ -21,10 +21,14 @@ const CONFIDENCE_LABELS: Record<LLMConfidence, string> = {
   high: "High",
 };
 
+// label="" omits the label and colon entirely (not just blanks the text) --
+// for contexts like a table's own "Confidence" column header, where
+// repeating the label on every row would be redundant.
 export function ConfidenceMeter({ value, label = "Model confidence" }: { value: LLMConfidence; label?: string }) {
   return (
     <p className="text-small text-ink-2">
-      {label}: <span className="font-medium text-ink">{CONFIDENCE_LABELS[value]}</span>
+      {label && `${label}: `}
+      <span className="font-medium text-ink">{CONFIDENCE_LABELS[value]}</span>
     </p>
   );
 }

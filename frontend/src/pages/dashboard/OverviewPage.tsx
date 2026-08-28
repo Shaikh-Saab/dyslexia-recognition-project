@@ -1,5 +1,228 @@
-// Stub for step 8 (dashboard shell) -- heading only. Stat tiles, the trend
-// chart, the confidence/flags card, and the review queue land in step 10.
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../../components/common/Button";
+import { ConfidenceMeter } from "../../components/shared/ConfidenceMeter";
+import { Chip } from "../../components/shared/Chip";
+import { IndicatorBand } from "../../components/shared/IndicatorBand";
+import { StatTile } from "../../components/shared/StatTile";
+import { Trend } from "../../components/shared/Trend";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import {
+  getConfidenceAndFlagSummary,
+  getOverviewStats,
+  getReviewQueue,
+  getWeeklyTrend,
+  type ConfidenceAndFlagSummary,
+  type OverviewStats,
+  type Screening,
+  type WeeklyTrendPoint,
+} from "../../lib/dashboardData";
+import { getVerdictLabel } from "../../lib/verdictLabels";
+
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+function LiveDot() {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  return (
+    <span className="flex items-center gap-1.5">
+      <span className={`size-1.5 rounded-full bg-pulse ${prefersReducedMotion ? "" : "animate-pulse"}`} aria-hidden="true" />
+      <span className="eyebrow">Live</span>
+    </span>
+  );
+}
+
+// Overview is checked here against a genuinely empty database (0
+// screenings) -- getOverviewStats() must read as all zeros, getReviewQueue()
+// must produce the queue's empty state, getWeeklyTrend() must produce
+// Trend's empty state (12 weeks, all zero), and getConfidenceAndFlagSummary()
+// needs its own empty state below, reusing the original spec's
+// DomainProfile empty copy since it's replacing that slot and the message
+// ("no aggregate signal yet") applies just as well to this card.
 export function OverviewPage() {
-  return <h1 className="text-heading-page font-bold text-ink">Overview</h1>;
+  const navigate = useNavigate();
+  const [stats, setStats] = useState<OverviewStats | null>(null);
+  const [queue, setQueue] = useState<Screening[] | null>(null);
+  const [trend, setTrend] = useState<WeeklyTrendPoint[] | null>(null);
+  const [confidenceSummary, setConfidenceSummary] = useState<ConfidenceAndFlagSummary | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    getOverviewStats().then((s) => {
+      if (!cancelled) setStats(s);
+    });
+    getReviewQueue().then((q) => {
+      if (!cancelled) setQueue(q);
+    });
+    getWeeklyTrend().then((t) => {
+      if (!cancelled) setTrend(t);
+    });
+    getConfidenceAndFlagSummary().then((c) => {
+      if (!cancelled) setConfidenceSummary(c);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleRunScreening = () => {
+    // Not /input directly: /input is gated by RequireConsent, and a
+    // dashboard visitor hasn't been through the landing page's consent
+    // checkbox. Consent to AI screening is a separate act from signing in
+    // (see LandingPage) -- this must not skip it, only reach it.
+    navigate("/");
+  };
+
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-heading-page font-bold text-ink">Overview</h1>
+        <Button onClick={handleRunScreening}>Run a screening</Button>
+      </div>
+
+      <div className="grid grid-cols-2 gap-[1px] bg-line-soft sm:grid-cols-4">
+        <StatTile label="Submitted" value={stats?.submitted ?? 0} caption="since Monday" loading={!stats} />
+        <StatTile label="Awaiting review" value={stats?.awaitingReview ?? 0} caption="in your school" loading={!stats} />
+        <StatTile
+          label="Suggest follow-up"
+          value={stats?.suggestFollowUp ?? 0}
+          caption="one or more indicators"
+          loading={!stats}
+        />
+        <StatTile
+          label="Quality flags"
+          value={stats?.qualityFlags ?? 0}
+          caption="sample unusable or degraded"
+          loading={!stats}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
+        <div className="card-surface p-5">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-heading-section font-bold text-ink">Last 12 weeks</h2>
+            <LiveDot />
+          </div>
+          <Trend
+            data={(trend ?? []).map((p) => ({ label: p.weekStart, value: p.submissions }))}
+            loading={!trend}
+          />
+        </div>
+
+        <div className="card-surface p-5">
+          <h2 className="text-heading-section font-bold text-ink">Confidence &amp; flags</h2>
+          {!confidenceSummary ? (
+            <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
+              {Array.from({ length: 4 }, (_, i) => (
+                <div key={i} className="h-5 w-full animate-pulse rounded-[2px] bg-raised" />
+              ))}
+            </div>
+          ) : confidenceSummary.total === 0 ? (
+            <div className="mt-6 flex flex-col items-center justify-center gap-1 py-6 text-center">
+              <p className="text-body text-ink-2">No aggregate signal yet.</p>
+              <p className="text-hint text-ink-3">This averages across your school's screenings.</p>
+            </div>
+          ) : (
+            <div className="mt-4 flex flex-col">
+              <div className="flex items-center justify-between border-b border-line-soft py-2">
+                <span className="text-body text-ink-2">Low confidence</span>
+                <span className="font-mono text-body text-ink">{confidenceSummary.lowConfidence}</span>
+              </div>
+              <div className="flex items-center justify-between border-b border-line-soft py-2">
+                <span className="text-body text-ink-2">Moderate confidence</span>
+                <span className="font-mono text-body text-ink">{confidenceSummary.moderateConfidence}</span>
+              </div>
+              <div className="flex items-center justify-between border-b border-line-soft py-2">
+                <span className="text-body text-ink-2">High confidence</span>
+                <span className="font-mono text-body text-ink">{confidenceSummary.highConfidence}</span>
+              </div>
+              <div className="flex items-center justify-between pt-2">
+                <span className="text-body text-ink-2">Quality flags</span>
+                <span className="font-mono text-body text-ink">{confidenceSummary.qualityFlagged}</span>
+              </div>
+              <p className="mt-3 text-hint text-ink-3">Out of {confidenceSummary.total} this week.</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="card-surface p-5">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-heading-section font-bold text-ink">Review queue</h2>
+          {queue && <Chip tone="sig">{queue.length} open</Chip>}
+        </div>
+
+        {!queue ? (
+          <div className="flex flex-col gap-2" aria-hidden="true">
+            {Array.from({ length: 3 }, (_, i) => (
+              <div key={i} className="h-12 w-full animate-pulse rounded-[2px] bg-raised" />
+            ))}
+          </div>
+        ) : queue.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-1 py-10 text-center">
+            <p className="text-body text-ink-2">The queue is clear.</p>
+            <p className="text-hint text-ink-3">New screenings appear here as staff submit them.</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-small">
+              <thead>
+                <tr className="border-b border-line-soft text-hint text-ink-3">
+                  <th className="pb-2 font-normal">Reference</th>
+                  <th className="pb-2 font-normal">Result</th>
+                  <th className="pb-2 font-normal">Indicator</th>
+                  <th className="pb-2 font-normal">Confidence</th>
+                  <th className="pb-2 font-normal">Submitted</th>
+                </tr>
+              </thead>
+              <tbody>
+                {/* Inert rows -- no click/Enter-to-open-drawer yet, that's
+                    step 12. */}
+                {queue.map((screening) => {
+                  const verdict = getVerdictLabel(screening.verdict);
+                  return (
+                    <tr key={screening.id} className="border-b border-line-soft last:border-b-0">
+                      <td className="py-3">
+                        <div className="flex flex-col">
+                          <span className="font-mono text-hint text-ink-3">{screening.id.slice(0, 8)}</span>
+                          <span className="text-ink">{screening.reference}</span>
+                        </div>
+                      </td>
+                      <td className="py-3">
+                        <div className="flex flex-col gap-1">
+                          <span className="text-ink">{verdict.label}</span>
+                          {screening.flags.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {screening.flags.map((flag) => (
+                                <Chip key={flag} tone="flag">
+                                  {flag}
+                                </Chip>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-3">
+                        <IndicatorBand score={screening.score} verdict={screening.verdict} />
+                      </td>
+                      <td className="py-3">
+                        <ConfidenceMeter value={screening.confidence} label="" />
+                      </td>
+                      <td className="py-3 text-ink-2">{formatDate(screening.createdAt)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <p className="text-hint text-ink-3">
+        Scores are uncalibrated and are not comparable between pupils. Treat a high indicator as a prompt to look
+        more closely, and a low one as no evidence either way.
+      </p>
+    </div>
+  );
 }

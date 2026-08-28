@@ -19,14 +19,36 @@ export interface Screening {
   verdict: LLMRiskLevel;
   score: number;
   confidence: LLMConfidence;
+  inputs: string[];
   flags: string[];
   possibleIndicators: string[];
+  observations: string[];
+  limitations: string[];
+  model: string;
   reviewedAt: string | null;
   reviewedBy: string | null;
   createdAt: string;
 }
 
-export interface ScreeningWithSubmitter extends Screening {
+// Deliberately NOT "extends Screening": search_screenings() (the RPC
+// backing getScreenings() below) does not return inputs/observations/
+// limitations/model -- its RETURNS TABLE is a stored shape, so widening it
+// needs a migration (drop + recreate), unlike the plain .select() paths
+// above where those columns already existed live and needed no schema
+// change at all. Extending the wider Screening here would claim fields
+// this type doesn't actually carry. ResultCard (step 9) takes its full
+// data shape as its own explicit prop type for exactly this reason.
+export interface ScreeningWithSubmitter {
+  id: string;
+  reference: string;
+  verdict: LLMRiskLevel;
+  score: number;
+  confidence: LLMConfidence;
+  flags: string[];
+  possibleIndicators: string[];
+  reviewedAt: string | null;
+  reviewedBy: string | null;
+  createdAt: string;
   createdByName: string;
 }
 
@@ -98,14 +120,31 @@ interface ScreeningRow {
   verdict: LLMRiskLevel;
   score: number;
   confidence: LLMConfidence;
+  inputs: string[];
   flags: string[];
   possible_indicators: string[];
+  observations: string[];
+  limitations: string[];
+  model: string;
   reviewed_at: string | null;
   reviewed_by: string | null;
   created_at: string;
 }
 
-interface ScreeningWithSubmitterRow extends ScreeningRow {
+// Not "extends ScreeningRow" -- search_screenings() genuinely returns a
+// narrower row than the plain .select() paths do right now (see the
+// ScreeningWithSubmitter comment above).
+interface ScreeningWithSubmitterRow {
+  id: string;
+  reference: string;
+  verdict: LLMRiskLevel;
+  score: number;
+  confidence: LLMConfidence;
+  flags: string[];
+  possible_indicators: string[];
+  reviewed_at: string | null;
+  reviewed_by: string | null;
+  created_at: string;
   created_by_name: string;
 }
 
@@ -157,16 +196,36 @@ function toScreening(row: ScreeningRow): Screening {
     verdict: row.verdict,
     score: row.score,
     confidence: row.confidence,
+    inputs: row.inputs,
     flags: row.flags,
     possibleIndicators: row.possible_indicators,
+    observations: row.observations,
+    limitations: row.limitations,
+    model: row.model,
     reviewedAt: row.reviewed_at,
     reviewedBy: row.reviewed_by,
     createdAt: row.created_at,
   };
 }
 
+function toScreeningWithSubmitter(row: ScreeningWithSubmitterRow): ScreeningWithSubmitter {
+  return {
+    id: row.id,
+    reference: row.reference,
+    verdict: row.verdict,
+    score: row.score,
+    confidence: row.confidence,
+    flags: row.flags,
+    possibleIndicators: row.possible_indicators,
+    reviewedAt: row.reviewed_at,
+    reviewedBy: row.reviewed_by,
+    createdAt: row.created_at,
+    createdByName: row.created_by_name,
+  };
+}
+
 const SCREENING_COLUMNS =
-  "id, reference, verdict, score, confidence, flags, possible_indicators, reviewed_at, reviewed_by, created_at";
+  "id, reference, verdict, score, confidence, inputs, flags, possible_indicators, observations, limitations, model, reviewed_at, reviewed_by, created_at";
 
 export async function getOverviewStats(): Promise<OverviewStats> {
   if (!supabase) return EMPTY_OVERVIEW_STATS;
@@ -235,10 +294,7 @@ export async function getScreenings(
   // value directly (rather than fighting the builder's generic) sidesteps
   // that without losing the actual runtime shape, which the migration's
   // `returns table (...)` guarantees.
-  return (data as ScreeningWithSubmitterRow[]).map((row) => ({
-    ...toScreening(row),
-    createdByName: row.created_by_name,
-  }));
+  return (data as ScreeningWithSubmitterRow[]).map(toScreeningWithSubmitter);
 }
 
 export async function markReviewed(id: string): Promise<Screening | null> {

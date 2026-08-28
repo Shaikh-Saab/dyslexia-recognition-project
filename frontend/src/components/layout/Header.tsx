@@ -3,12 +3,19 @@ import { useAuth } from "../../context/AuthContext";
 
 export function Header() {
   const navigate = useNavigate();
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
 
   const handleSignOut = async () => {
     await signOut();
-    navigate("/");
+    navigate("/sign-in");
   };
+
+  // Same target for both -- RequireDashboard is what actually branches to
+  // the holding screen for a pending/disabled account, so the link doesn't
+  // need to know that itself. profile can be briefly null right after
+  // sign-in (see AuthContext); hide the link rather than guess its label
+  // until it resolves.
+  const dashboardLinkLabel = profile?.status === "active" ? "Dashboard" : "Account status";
 
   return (
     <header className="relative z-20 w-full border-b border-border bg-surface px-6 py-4">
@@ -20,7 +27,14 @@ export function Header() {
         <nav className="flex items-center gap-4 text-sm">
           {user ? (
             <>
-              <span className="hidden text-text-secondary sm:inline">{user.email}</span>
+              {profile && (
+                <Link
+                  to="/dashboard"
+                  className="font-medium text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                >
+                  {dashboardLinkLabel}
+                </Link>
+              )}
               <button
                 onClick={handleSignOut}
                 className="font-medium text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"

@@ -27,7 +27,7 @@ function StuckState({ message }: { message: string }) {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate("/");
+    navigate("/sign-in");
   };
 
   return (
@@ -82,7 +82,15 @@ export function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
   }
 
   if (user) {
-    return <Navigate to="/" replace />;
+    // Not "/" -- this fires the instant AuthContext's user becomes truthy,
+    // which races the in-page navigate() inside SignInPage's own
+    // handleSignIn (both are triggered by the same signIn() call). Whichever
+    // one wins used to matter, landing the user on "/" instead of the
+    // dashboard they just signed in for; pointing both at the same
+    // destination makes the race harmless instead of trying to eliminate it.
+    // RequireDashboard still branches correctly from here for a pending/
+    // disabled account.
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <>{children}</>;

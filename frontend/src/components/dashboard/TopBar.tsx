@@ -44,7 +44,7 @@ export function TopBar() {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate("/");
+    navigate("/sign-in");
   };
 
   return (

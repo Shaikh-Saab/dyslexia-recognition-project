@@ -1,28 +1,23 @@
-import { ConfidenceMeter } from "./ConfidenceMeter";
+import { getVerdictLabel } from "../../lib/verdictLabels";
+import { ConfidenceMeter } from "../shared/ConfidenceMeter";
+import { IndicatorBand } from "../shared/IndicatorBand";
 import type { LLMRiskLevel, LLMVisionAssessment } from "../../types/assessment";
 
 // Verdicts are stated in words only -- same neutral badge for every level,
-// never color-coded by severity, permanently -- when IndicatorBand lands
-// (Phase 5) it becomes the visual differentiator alongside this label
-// text; do not reintroduce color coding here even then. Superseded
-// outright by ResultCard's text-only verdict block once that lands
-// (Phase 5/6).
+// never color-coded by severity, permanently -- IndicatorBand (below) is
+// the visual differentiator alongside this label text; do not reintroduce
+// color coding here even so. Superseded outright by ResultCard's text-only
+// verdict block for the dashboard; this component remains the standalone
+// /results page's own presentation for the same API response shape.
 const RISK_BADGE_STYLE = "bg-raised text-ink border-line";
 
-// TODO(Phase 6): swap these for the copy-deck labels --
-// insufficient_evidence -> "Insufficient evidence", low -> "Few indicators",
-// moderate -> "Some indicators", high -> "Multiple indicators".
-const RISK_LABELS: Record<LLMRiskLevel, string> = {
-  low: "Low Risk",
-  moderate: "Moderate Risk",
-  high: "High Risk",
-  insufficient_evidence: "Insufficient Evidence",
-};
-
 function LlmRiskBadge({ level }: { level: LLMRiskLevel }) {
+  // getVerdictLabel() is the one verdict-label mapping in the codebase --
+  // this used to keep its own separate, outdated copy ("Low Risk" etc.).
+  const { label } = getVerdictLabel(level);
   return (
     <span className={`inline-block rounded-full border px-4 py-1.5 text-sm font-semibold ${RISK_BADGE_STYLE}`}>
-      {RISK_LABELS[level]}
+      {label}
     </span>
   );
 }
@@ -54,9 +49,16 @@ export function VisionResultPanel({ result }: { result: LLMVisionAssessment }) {
           </span>
         </div>
         <LlmRiskBadge level={result.risk_level} />
-        <p className="mt-2 text-sm text-text-secondary">Model confidence: {result.confidence}</p>
+
+        {/* Two distinct values, kept visually distinct: the uncalibrated
+            score goes through IndicatorBand with its own hint line; model
+            confidence is a separate, plain-text categorical value below. */}
         <div className="mt-3">
-          <ConfidenceMeter value={result.risk_score} label="Preliminary risk score (uncalibrated, not a probability)" />
+          <IndicatorBand score={result.risk_score} verdict={result.risk_level} />
+          <p className="mt-1 text-xs text-text-muted">Uncalibrated. Not a probability, and not comparable between pupils.</p>
+        </div>
+        <div className="mt-2">
+          <ConfidenceMeter value={result.confidence} />
         </div>
 
         {!result.image_quality.adequate && (

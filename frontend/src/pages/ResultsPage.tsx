@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../components/common/Button";
-import { ConfidenceMeter } from "../components/results/ConfidenceMeter";
 import { ExplanationPanel } from "../components/results/ExplanationPanel";
 import { IndicatorList } from "../components/results/IndicatorList";
 import { RiskLevelBadge } from "../components/results/RiskLevelBadge";
@@ -16,6 +15,20 @@ const MODEL_STATUS_LABELS: Record<string, string> = {
   pretrained_heuristic: "Pretrained embeddings + heuristic rules (not fine-tuned)",
   fine_tuned: "Fine-tuned on labeled data",
 };
+
+// The CNN/text pathway's confidence is a genuine 0-1 float, unlike the
+// Gemini pathway's low/moderate/high category (see ConfidenceMeter.tsx) --
+// deliberately shown here as plain, explicitly-labelled percentage text
+// rather than routed through ConfidenceMeter or bucketed into a category
+// that doesn't exist for this pathway. This is a difference in what kind
+// of value each pathway returns, not an inconsistency to unify later.
+function ModelConfidence({ value }: { value: number }) {
+  return (
+    <p className="text-xs text-text-muted">
+      Model confidence: <span className="font-medium text-text-secondary">{Math.round(value * 100)}%</span>
+    </p>
+  );
+}
 
 // Only LLMVisionAssessment (the /assess/vision response, used for image-only
 // submissions) carries a `provider` field -- CombinedAssessmentResponse never
@@ -98,7 +111,7 @@ export function ResultsPage() {
             <RiskLevelBadge level={result.risk_level} />
           </div>
           <div className="mt-4">
-            <ConfidenceMeter value={result.confidence} label="Overall fused score" />
+            <ModelConfidence value={result.confidence} />
           </div>
         </div>
 
@@ -115,7 +128,7 @@ export function ResultsPage() {
               Model predicted class: <span className="font-mono">{result.handwriting.predicted_class}</span>
             </p>
             <div className="mt-3">
-              <ConfidenceMeter value={result.handwriting.confidence} />
+              <ModelConfidence value={result.handwriting.confidence} />
             </div>
             <div className="mt-4">
               <IndicatorList indicators={result.handwriting.indicators} title="Indicators" />
@@ -131,7 +144,7 @@ export function ResultsPage() {
             </div>
             <RiskLevelBadge level={result.text.risk_level} />
             <div className="mt-3">
-              <ConfidenceMeter value={result.text.confidence} />
+              <ModelConfidence value={result.text.confidence} />
             </div>
             <div className="mt-4">
               <IndicatorList indicators={result.text.indicators} title="Indicators" />

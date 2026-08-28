@@ -12,6 +12,7 @@ import { OverviewPage } from "./pages/dashboard/OverviewPage";
 import { ScreeningsPage } from "./pages/dashboard/ScreeningsPage";
 import { SettingsPage } from "./pages/dashboard/SettingsPage";
 import { StaffPage } from "./pages/dashboard/StaffPage";
+import { ComponentGallery } from "./pages/dev/ComponentGallery";
 import { ExperimentalLlmAssessmentPage } from "./pages/ExperimentalLlmAssessmentPage";
 import { InputPage } from "./pages/InputPage";
 import { LandingPage } from "./pages/LandingPage";
@@ -121,6 +122,12 @@ function App() {
                 </RequireAuth>
               }
             />
+            {/* TEMPORARY -- step 9 only. No auth guard: it renders only
+                mock data, never touches Supabase. Not linked from any nav.
+                Remove this route and pages/dev/ComponentGallery.tsx at
+                step 11 once every component in it is wired into real
+                pages. */}
+            <Route path="/dev/components" element={<ComponentGallery />} />
             {/* The dashboard has its own persistent chrome (Sidebar/TopBar,
                 see DashboardShell) -- a sibling of AppShell, not nested in
                 it, so the public site's Header/Footer/DisclaimerBanner

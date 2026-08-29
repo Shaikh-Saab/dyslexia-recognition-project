@@ -1,8 +1,8 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { Button } from "../components/common/Button";
+import { ConsentSection } from "../components/assessment/ConsentSection";
 import { useAssessmentContext } from "../context/AssessmentContext";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { HOME_SHOWCASE_ITEMS } from "../data/homeShowcaseItems";
@@ -17,7 +17,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function LandingPage() {
   const navigate = useNavigate();
   const { setConsentAcknowledged } = useAssessmentContext();
-  const [checked, setChecked] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const handleStart = () => {
@@ -98,42 +97,11 @@ export function LandingPage() {
           </div>
         </motion.section>
 
-        {/* Section 3: consent */}
+        {/* Section 3: consent -- ConsentSection is the single source of
+            this copy, shared with RequireConsent's inline gate at /input.
+            Do not fork this text back apart. */}
         <motion.section {...revealProps(0.1)} className="mx-auto flex w-full max-w-2xl flex-col px-6 py-20">
-          <div className="rounded-2xl border border-border bg-surface-elevated/80 p-8 backdrop-blur-md">
-            <h2 className="text-2xl font-bold text-text-primary">Before you continue</h2>
-            <div className="mt-4 space-y-3 rounded-lg border border-line bg-raised p-4 text-sm text-ink-2">
-              <p>
-                This tool provides an <strong>AI-generated preliminary risk screening</strong>, based on
-                handwriting and/or writing-sample patterns. It is <strong>not a medical or clinical diagnosis</strong>.
-              </p>
-              <p>
-                Results should be treated as an early indicator only. Please consult a qualified educational
-                psychologist or medical professional for a formal evaluation.
-              </p>
-              <p>
-                Uploaded samples are processed in memory to generate your result and are <strong>not stored</strong>{" "}
-                by default.
-              </p>
-            </div>
-            <label className="mt-6 flex items-start gap-2 text-sm text-text-secondary">
-              <input
-                type="checkbox"
-                checked={checked}
-                onChange={(e) => setChecked(e.target.checked)}
-                className="mt-1 h-5 w-5 rounded border-border bg-surface text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              />
-              I understand this is not a diagnosis, and I consent to submitting a sample for AI-based screening.
-            </label>
-            <Button className="mt-6 self-start" disabled={!checked} onClick={handleStart}>
-              Start Assessment
-            </Button>
-            {!checked && (
-              <p className="mt-2 text-xs text-text-muted">
-                Check the box above to enable the Start Assessment button.
-              </p>
-            )}
-          </div>
+          <ConsentSection ctaLabel="Start Assessment" onSubmit={handleStart} />
         </motion.section>
       </div>
     </div>

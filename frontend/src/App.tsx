@@ -1,5 +1,6 @@
-import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import type { ReactNode } from "react";
+import { ConsentSection } from "./components/assessment/ConsentSection";
 import { DashboardShell } from "./components/dashboard/DashboardShell";
 import { DisclaimerBanner } from "./components/layout/DisclaimerBanner";
 import { Footer } from "./components/layout/Footer";
@@ -23,10 +24,23 @@ import { UpdatePasswordPage } from "./pages/UpdatePasswordPage";
 // Phase 7 (experimental): off by default, does not affect the main flow.
 const LLM_VISION_ENABLED = import.meta.env.VITE_ENABLE_LLM_VISION === "true";
 
+// Renders the consent gate inline rather than redirecting to "/" -- a
+// signed-in dashboard visitor clicking "Run a screening" has no reason to
+// be bounced to the public marketing page to find a checkbox. ConsentSection
+// is the same component and copy LandingPage renders; setConsentAcknowledged
+// is the same setter LandingPage calls, so the lifecycle is unchanged --
+// reset() (called by ResultsPage's "start over") still clears it, since
+// that's a property of AssessmentContext's state, not of which component
+// happened to flip it to true. See docs/progress.md for why this stays a
+// fresh, per-screening acknowledgment rather than a stored/expiring record.
 function RequireConsent({ children }: { children: ReactNode }) {
-  const { consentAcknowledged } = useAssessmentContext();
+  const { consentAcknowledged, setConsentAcknowledged } = useAssessmentContext();
   if (!consentAcknowledged) {
-    return <Navigate to="/" replace />;
+    return (
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-6 py-16">
+        <ConsentSection ctaLabel="Continue" onSubmit={() => setConsentAcknowledged(true)} />
+      </div>
+    );
   }
   return <>{children}</>;
 }

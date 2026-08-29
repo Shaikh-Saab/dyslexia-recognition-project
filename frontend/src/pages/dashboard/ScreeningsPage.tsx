@@ -1,5 +1,184 @@
-// Stub for step 8 (dashboard shell) -- heading only. The search/filter row
-// and the full records table land in step 11.
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Search } from "lucide-react";
+import { Button } from "../../components/common/Button";
+import { Chip } from "../../components/shared/Chip";
+import { ConfidenceMeter } from "../../components/shared/ConfidenceMeter";
+import { IndicatorBand } from "../../components/shared/IndicatorBand";
+import { getScreenings, type ScreeningStatusFilter, type ScreeningWithSubmitter } from "../../lib/dashboardData";
+import { getVerdictLabel } from "../../lib/verdictLabels";
+
+const SEARCH_DEBOUNCE_MS = 300;
+
+const STATUS_OPTIONS: { value: ScreeningStatusFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "awaiting", label: "Awaiting" },
+  { value: "flagged", label: "Flagged" },
+];
+
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+// NOTE for whoever picks this back up: this table does not yet show
+// observations, limitations, or model -- search_screenings() doesn't
+// return them. See supabase/migrations/
+// 20260829000000_search_screenings_full_shape_and_get_screening.sql (drawn
+// up, NOT applied) -- once that's run, add an Observations column here.
 export function ScreeningsPage() {
-  return <h1 className="text-heading-page font-bold text-ink">Screenings</h1>;
+  const navigate = useNavigate();
+  const [searchInput, setSearchInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<ScreeningStatusFilter>("all");
+  const [screenings, setScreenings] = useState<ScreeningWithSubmitter[] | null>(null);
+  const [error, setError] = useState(false);
+  const [reloadToken, setReloadToken] = useState(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchInput.trim()), SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setScreenings((prev) => (cancelled ? prev : null));
+    setError(false);
+    getScreenings(debouncedSearch, statusFilter)
+      .then((rows) => {
+        if (!cancelled) setScreenings(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch, statusFilter, reloadToken]);
+
+  const isUnfiltered = debouncedSearch === "" && statusFilter === "all";
+
+  return (
+    <div className="flex flex-col gap-6">
+      <h1 className="text-heading-page font-bold text-ink">Screenings</h1>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-xs">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" aria-hidden="true" />
+          <input
+            type="text"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search by record, reference, or staff name"
+            className="w-full rounded-control border border-line bg-raised py-2 pl-9 pr-3 text-small text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig"
+          />
+        </div>
+
+        <div aria-label="Filter by status" className="inline-flex gap-1 rounded-control bg-raised p-1">
+          {STATUS_OPTIONS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={statusFilter === option.value}
+              onClick={() => setStatusFilter(option.value)}
+              className={`rounded-control px-3 py-1.5 text-small transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig ${
+                statusFilter === option.value ? "bg-sig-dim text-sig" : "text-ink-2 hover:text-ink"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="card-surface p-5">
+        {error ? (
+          <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
+            <p className="text-body text-ink-2">Couldn't load this.</p>
+            <Button variant="ghost" onClick={() => setReloadToken((t) => t + 1)}>
+              Try again
+            </Button>
+          </div>
+        ) : !screenings ? (
+          <div className="flex flex-col gap-2" aria-hidden="true">
+            {Array.from({ length: 5 }, (_, i) => (
+              <div key={i} className="h-12 w-full animate-pulse rounded-[2px] bg-raised" />
+            ))}
+          </div>
+        ) : screenings.length === 0 && isUnfiltered ? (
+          <div className="flex flex-col items-center justify-center gap-3 py-14 text-center">
+            <p className="text-body text-ink-2">No screenings yet.</p>
+            <Button onClick={() => navigate("/input")}>Run a screening</Button>
+          </div>
+        ) : screenings.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-1 py-14 text-center">
+            <p className="text-body text-ink-2">No screenings match that.</p>
+            <p className="text-hint text-ink-3">Try a shorter search, or clear the filter.</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-small">
+              <thead>
+                <tr className="border-b border-line-soft text-hint text-ink-3">
+                  <th className="pb-2 font-normal">Reference</th>
+                  <th className="pb-2 font-normal">Submitted by</th>
+                  <th className="pb-2 font-normal">Result</th>
+                  <th className="pb-2 font-normal">Indicator</th>
+                  <th className="pb-2 font-normal">Confidence</th>
+                  <th className="pb-2 font-normal">Status</th>
+                  <th className="pb-2 font-normal">Submitted</th>
+                </tr>
+              </thead>
+              <tbody>
+                {/* Inert rows -- no click/Enter-to-open-drawer yet, that's
+                    step 12. */}
+                {screenings.map((screening) => {
+                  const verdict = getVerdictLabel(screening.verdict);
+                  return (
+                    <tr key={screening.id} className="border-b border-line-soft last:border-b-0">
+                      <td className="py-3">
+                        <div className="flex flex-col">
+                          <span className="font-mono text-hint text-ink-3">{screening.id.slice(0, 8)}</span>
+                          <span className="text-ink">{screening.reference}</span>
+                        </div>
+                      </td>
+                      <td className="py-3 text-ink-2">{screening.createdByName}</td>
+                      <td className="py-3">
+                        <div className="flex flex-col gap-1">
+                          <span className="text-ink">{verdict.label}</span>
+                          {screening.flags.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {screening.flags.map((flag) => (
+                                <Chip key={flag} tone="flag">
+                                  {flag}
+                                </Chip>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-3">
+                        <IndicatorBand score={screening.score} verdict={screening.verdict} />
+                      </td>
+                      <td className="py-3">
+                        <ConfidenceMeter value={screening.confidence} label="" />
+                      </td>
+                      <td className="py-3">
+                        {screening.reviewedAt ? (
+                          <Chip tone="pulse">Reviewed</Chip>
+                        ) : (
+                          <Chip tone="sig">Awaiting</Chip>
+                        )}
+                      </td>
+                      <td className="py-3 text-ink-2">{formatDate(screening.createdAt)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }

@@ -251,6 +251,27 @@ export async function getScreeningsCount(): Promise<number> {
   return count;
 }
 
+// The model name shown on the Settings page's "Model" card. There is no
+// standing config endpoint exposing the backend's currently-configured
+// vision model (see backend/app/services/vision_assessment_service.py,
+// settings.vision_model) -- rather than invent one for a single read-only
+// display, this sources the name from the most recent real screening,
+// which is the actual model that most recently ran. RLS
+// (screenings_select_school, current_user_is_active()) scopes it exactly
+// like getScreeningsCount(). Returns null with zero screenings -- the card
+// shows its own empty state rather than a fabricated default.
+export async function getCurrentModel(): Promise<string | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("screenings")
+    .select("model")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle<{ model: string }>();
+  if (error || !data) return null;
+  return data.model;
+}
+
 // Unreviewed records only, no staff-name join -- the Overview's queue
 // table doesn't show a submitter column (unlike the Screenings page's
 // table, which does -- see getScreenings below).

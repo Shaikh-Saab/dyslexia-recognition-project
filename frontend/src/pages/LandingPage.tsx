@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { ConsentSection } from "../components/assessment/ConsentSection";
 import { useAssessmentContext } from "../context/AssessmentContext";
+import { useMotionPreference } from "../context/MotionPreferenceContext";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { HOME_SHOWCASE_ITEMS } from "../data/homeShowcaseItems";
 
@@ -17,6 +18,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function LandingPage() {
   const navigate = useNavigate();
   const { setConsentAcknowledged } = useAssessmentContext();
+  const { motionEnabled } = useMotionPreference();
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const handleStart = () => {
@@ -37,7 +39,7 @@ export function LandingPage() {
   return (
     <div className="relative flex-1">
       <Suspense fallback={null}>
-        <HeroBackdrop intensity="full" className="fixed inset-0 z-0 h-full w-full" />
+        <HeroBackdrop intensity="full" motionEnabled={motionEnabled} className="fixed inset-0 z-0 h-full w-full" />
       </Suspense>
 
       <div className="relative z-10 flex flex-col">

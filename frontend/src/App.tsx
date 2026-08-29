@@ -8,12 +8,12 @@ import { Header } from "./components/layout/Header";
 import { RequireAuth, RequireDashboard, RequireRole, RedirectIfAuthenticated } from "./components/auth/RequireAuth";
 import { AssessmentProvider, useAssessmentContext } from "./context/AssessmentContext";
 import { AuthProvider } from "./context/AuthContext";
+import { MotionPreferenceProvider } from "./context/MotionPreferenceContext";
 import { AnalysisPage } from "./pages/AnalysisPage";
 import { OverviewPage } from "./pages/dashboard/OverviewPage";
 import { ScreeningsPage } from "./pages/dashboard/ScreeningsPage";
 import { SettingsPage } from "./pages/dashboard/SettingsPage";
 import { StaffPage } from "./pages/dashboard/StaffPage";
-import { ComponentGallery } from "./pages/dev/ComponentGallery";
 import { ExperimentalLlmAssessmentPage } from "./pages/ExperimentalLlmAssessmentPage";
 import { InputPage } from "./pages/InputPage";
 import { LandingPage } from "./pages/LandingPage";
@@ -109,71 +109,67 @@ function AppShell() {
 function App() {
   return (
     <Router>
-      <AuthProvider>
-        <AssessmentProvider>
-          {/* /sign-in is a sibling of AppShell, not nested inside it -- the
-              auth screen spec calls for a full-viewport layout with no app
-              chrome (no DisclaimerBanner/Header/Footer). Everything else
-              keeps the existing chromed layout via AppShell's own nested
-              Routes. */}
-          <Routes>
-            <Route
-              path="/sign-in"
-              element={
-                <RedirectIfAuthenticated>
-                  <SignInPage />
-                </RedirectIfAuthenticated>
-              }
-            />
-            {/* Landing page for the resetPasswordForEmail() link -- needs
-                *a* session (RequireAuth), not an active/approved one, since
-                password reset must work regardless of account status. */}
-            <Route
-              path="/reset-password"
-              element={
-                <RequireAuth>
-                  <UpdatePasswordPage />
-                </RequireAuth>
-              }
-            />
-            {/* TEMPORARY -- step 9 only. No auth guard: it renders only
-                mock data, never touches Supabase. Not linked from any nav.
-                Remove this route and pages/dev/ComponentGallery.tsx at
-                step 11 once every component in it is wired into real
-                pages. */}
-            <Route path="/dev/components" element={<ComponentGallery />} />
-            {/* The dashboard has its own persistent chrome (Sidebar/TopBar,
-                see DashboardShell) -- a sibling of AppShell, not nested in
-                it, so the public site's Header/Footer/DisclaimerBanner
-                never render alongside it. RequireDashboard on the parent
-                covers session + active-status for every child route;
-                /dashboard/staff additionally needs RequireRole, since
-                RequireDashboard only guarantees an active account, not a
-                specific one. */}
-            <Route
-              path="/dashboard"
-              element={
-                <RequireDashboard>
-                  <DashboardShell />
-                </RequireDashboard>
-              }
-            >
-              <Route index element={<OverviewPage />} />
-              <Route path="screenings" element={<ScreeningsPage />} />
+      <MotionPreferenceProvider>
+        <AuthProvider>
+          <AssessmentProvider>
+            {/* /sign-in is a sibling of AppShell, not nested inside it -- the
+                auth screen spec calls for a full-viewport layout with no app
+                chrome (no DisclaimerBanner/Header/Footer). Everything else
+                keeps the existing chromed layout via AppShell's own nested
+                Routes. */}
+            <Routes>
               <Route
-                path="staff"
+                path="/sign-in"
                 element={
-                  <RequireRole role="Administrator">
-                    <StaffPage />
-                  </RequireRole>
+                  <RedirectIfAuthenticated>
+                    <SignInPage />
+                  </RedirectIfAuthenticated>
                 }
               />
-              <Route path="settings" element={<SettingsPage />} />
-            </Route>
-            <Route path="/*" element={<AppShell />} />
-          </Routes>
-        </AssessmentProvider>
-      </AuthProvider>
+              {/* Landing page for the resetPasswordForEmail() link -- needs
+                  *a* session (RequireAuth), not an active/approved one, since
+                  password reset must work regardless of account status. */}
+              <Route
+                path="/reset-password"
+                element={
+                  <RequireAuth>
+                    <UpdatePasswordPage />
+                  </RequireAuth>
+                }
+              />
+              {/* The dashboard has its own persistent chrome (Sidebar/TopBar,
+                  see DashboardShell) -- a sibling of AppShell, not nested in
+                  it, so the public site's Header/Footer/DisclaimerBanner
+                  never render alongside it. RequireDashboard on the parent
+                  covers session + active-status for every child route;
+                  /dashboard/staff additionally needs RequireRole, since
+                  RequireDashboard only guarantees an active account, not a
+                  specific one. */}
+              <Route
+                path="/dashboard"
+                element={
+                  <RequireDashboard>
+                    <DashboardShell />
+                  </RequireDashboard>
+                }
+              >
+                <Route index element={<OverviewPage />} />
+                <Route path="screenings" element={<ScreeningsPage />} />
+                <Route
+                  path="staff"
+                  element={
+                    <RequireRole role="Administrator">
+                      <StaffPage />
+                    </RequireRole>
+                  }
+                />
+                <Route path="settings" element={<SettingsPage />} />
+              </Route>
+              <Route path="/*" element={<AppShell />} />
+            </Routes>
+          </AssessmentProvider>
+        </AuthProvider>
+      </MotionPreferenceProvider>
     </Router>
   );
 }

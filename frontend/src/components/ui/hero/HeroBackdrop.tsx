@@ -17,6 +17,10 @@ export interface HeroBackdropHandle {
 export interface HeroBackdropProps {
   intensity?: HeroBackdropIntensity;
   className?: string;
+  // Settings page toggle (MotionPreferenceContext), independent of the OS
+  // prefers-reduced-motion signal below -- either one being "off" renders a
+  // single static frame instead of running the animation loop.
+  motionEnabled?: boolean;
 }
 
 interface MatrixNode {
@@ -116,11 +120,11 @@ function hexToRgbChannels(hex: string): string {
 }
 
 export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
-  function HeroBackdrop({ intensity = "full", className = "" }, ref) {
+  function HeroBackdrop({ intensity = "full", className = "", motionEnabled = true }, ref) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-    const prefersReducedMotion = usePrefersReducedMotion();
+    const prefersReducedMotion = usePrefersReducedMotion() || !motionEnabled;
     const isIntersectingRef = useRef(true);
     const isTabVisibleRef = useRef(true);
     const isRunningRef = useRef(true);

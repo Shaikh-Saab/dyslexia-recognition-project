@@ -20,10 +20,13 @@ export function Header() {
   return (
     <header className="relative z-20 w-full border-b border-border bg-surface px-6 py-4">
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
-        <div className="flex flex-col">
+        <Link
+          to="/"
+          className="flex flex-col rounded no-underline transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
           <span className="font-semibold text-text-primary">Early Risk Assessment System</span>
           <span className="text-xs text-text-muted">for Learning Disabilities &middot; SDG 4</span>
-        </div>
+        </Link>
         <nav className="flex items-center gap-4 text-sm">
           {user ? (
             <>

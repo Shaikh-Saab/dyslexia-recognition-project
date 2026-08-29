@@ -67,11 +67,13 @@ export function OverviewPage() {
   }, []);
 
   const handleRunScreening = () => {
-    // Not /input directly: /input is gated by RequireConsent, and a
-    // dashboard visitor hasn't been through the landing page's consent
-    // checkbox. Consent to AI screening is a separate act from signing in
-    // (see LandingPage) -- this must not skip it, only reach it.
-    navigate("/");
+    // Straight to /input: RequireConsent (App.tsx) renders the consent
+    // gate inline when consentAcknowledged is false, instead of redirecting
+    // to "/" -- so a dashboard visitor who hasn't consented yet sees the
+    // checkbox right here, not on the public marketing page. This used to
+    // navigate to "/" before that inline gate existed; it must not still do
+    // that now that /input handles it directly.
+    navigate("/input");
   };
 
   return (

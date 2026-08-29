@@ -1,21 +1,12 @@
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { ClipboardList, LayoutDashboard, Network, Settings, Users, type LucideIcon } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { getOverviewStats, getScreeningsCount } from "../../lib/dashboardData";
-import { cn } from "../../lib/utils";
+import { cn, getInitials } from "../../lib/utils";
 
 function padCount(n: number | null): string {
   return n === null ? "--" : String(n).padStart(2, "0");
-}
-
-function getInitials(name: string): string {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]!.toUpperCase())
-    .join("");
 }
 
 interface NavItemProps {
@@ -80,13 +71,16 @@ export function Sidebar() {
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[240px] shrink-0 flex-col border-r border-line-soft bg-surface/82 backdrop-blur-[14px] min-[980px]:flex">
-      <div className="flex items-center gap-2 border-b border-line-soft px-[18px] py-[21px]">
+      <Link
+        to="/dashboard"
+        className="flex items-center gap-2 rounded-control border-b border-line-soft px-[18px] py-[21px] no-underline transition-colors hover:bg-raised/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig"
+      >
         <Network className="size-5 text-sig" aria-hidden="true" />
         <div className="flex flex-col">
           <span className="text-body font-bold text-ink">ERAS</span>
           <span className="eyebrow">Practitioner console</span>
         </div>
-      </div>
+      </Link>
 
       <nav className="flex flex-1 flex-col gap-1 p-3">
         <NavItem to="/dashboard" end icon={LayoutDashboard} label="Overview" count={padCount(unreviewedCount)} />

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
-import { cn } from "../../lib/utils";
+import { cn, getInitials } from "../../lib/utils";
 
 const PAGE_LABELS: Record<string, string> = {
   "/dashboard": "Overview",
@@ -10,15 +10,6 @@ const PAGE_LABELS: Record<string, string> = {
   "/dashboard/staff": "Staff accounts",
   "/dashboard/settings": "Settings",
 };
-
-function getInitials(name: string): string {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]!.toUpperCase())
-    .join("");
-}
 
 export function TopBar() {
   const location = useLocation();

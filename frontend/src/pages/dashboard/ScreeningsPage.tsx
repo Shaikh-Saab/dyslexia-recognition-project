@@ -2,10 +2,16 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 import { Button } from "../../components/common/Button";
+import { ScreeningDrawer } from "../../components/dashboard/ScreeningDrawer";
 import { Chip } from "../../components/shared/Chip";
 import { ConfidenceMeter } from "../../components/shared/ConfidenceMeter";
 import { IndicatorBand } from "../../components/shared/IndicatorBand";
-import { getScreenings, type ScreeningStatusFilter, type ScreeningWithSubmitter } from "../../lib/dashboardData";
+import {
+  getScreenings,
+  type Screening,
+  type ScreeningStatusFilter,
+  type ScreeningWithSubmitter,
+} from "../../lib/dashboardData";
 import { getVerdictLabel } from "../../lib/verdictLabels";
 
 const SEARCH_DEBOUNCE_MS = 300;
@@ -28,6 +34,7 @@ export function ScreeningsPage() {
   const [screenings, setScreenings] = useState<ScreeningWithSubmitter[] | null>(null);
   const [error, setError] = useState(false);
   const [reloadToken, setReloadToken] = useState(0);
+  const [openScreeningId, setOpenScreeningId] = useState<string | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(searchInput.trim()), SEARCH_DEBOUNCE_MS);
@@ -53,6 +60,25 @@ export function ScreeningsPage() {
   }, [debouncedSearch, statusFilter, reloadToken]);
 
   const isUnfiltered = debouncedSearch === "" && statusFilter === "all";
+
+  // Unlike Overview's queue, a screening doesn't leave this list just for
+  // being reviewed -- this page shows every status, not only unreviewed
+  // ones. Update the row in place so its Status chip flips immediately;
+  // only actually remove it if the active filter is specifically
+  // "awaiting", since a just-reviewed row no longer matches that filter
+  // and leaving it visible would contradict the filter it's supposedly
+  // narrowed to.
+  const handleReviewed = (updated: Screening) => {
+    setScreenings((prev) => {
+      if (!prev) return prev;
+      if (statusFilter === "awaiting") {
+        return prev.filter((s) => s.id !== updated.id);
+      }
+      return prev.map((s) =>
+        s.id === updated.id ? { ...s, reviewedAt: updated.reviewedAt, reviewedBy: updated.reviewedBy } : s,
+      );
+    });
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -127,12 +153,21 @@ export function ScreeningsPage() {
                 </tr>
               </thead>
               <tbody>
-                {/* Inert rows -- no click/Enter-to-open-drawer yet, that's
-                    step 12. */}
                 {screenings.map((screening) => {
                   const verdict = getVerdictLabel(screening.verdict);
                   return (
-                    <tr key={screening.id} className="border-b border-line-soft last:border-b-0">
+                    <tr
+                      key={screening.id}
+                      tabIndex={0}
+                      onClick={() => setOpenScreeningId(screening.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          setOpenScreeningId(screening.id);
+                        }
+                      }}
+                      className="cursor-pointer border-b border-line-soft transition-colors last:border-b-0 hover:bg-raised/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig focus-visible:ring-inset"
+                    >
                       <td className="py-3">
                         <div className="flex flex-col">
                           <span className="font-mono text-hint text-ink-3">{screening.id.slice(0, 8)}</span>
@@ -195,6 +230,12 @@ export function ScreeningsPage() {
           </div>
         )}
       </div>
+
+      <ScreeningDrawer
+        screeningId={openScreeningId}
+        onClose={() => setOpenScreeningId(null)}
+        onReviewed={handleReviewed}
+      />
     </div>
   );
 }

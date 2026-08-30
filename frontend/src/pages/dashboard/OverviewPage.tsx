@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/common/Button";
+import { ScreeningDrawer } from "../../components/dashboard/ScreeningDrawer";
 import { ConfidenceMeter } from "../../components/shared/ConfidenceMeter";
 import { Chip } from "../../components/shared/Chip";
 import { IndicatorBand } from "../../components/shared/IndicatorBand";
@@ -46,6 +47,7 @@ export function OverviewPage() {
   const [queue, setQueue] = useState<Screening[] | null>(null);
   const [trend, setTrend] = useState<WeeklyTrendPoint[] | null>(null);
   const [confidenceSummary, setConfidenceSummary] = useState<ConfidenceAndFlagSummary | null>(null);
+  const [openScreeningId, setOpenScreeningId] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -74,6 +76,15 @@ export function OverviewPage() {
     // navigate to "/" before that inline gate existed; it must not still do
     // that now that /input handles it directly.
     navigate("/input");
+  };
+
+  // Marking a screening reviewed removes it from the queue entirely rather
+  // than flipping some local "reviewed" flag on it -- getReviewQueue()
+  // only ever returns unreviewed rows in the first place, so a row that's
+  // now reviewed genuinely doesn't belong in this list anymore. The
+  // "{n} open" chip reads queue.length directly, so it updates for free.
+  const handleReviewed = (updated: Screening) => {
+    setQueue((prev) => (prev ? prev.filter((s) => s.id !== updated.id) : prev));
   };
 
   return (
@@ -191,12 +202,21 @@ export function OverviewPage() {
                 </tr>
               </thead>
               <tbody>
-                {/* Inert rows -- no click/Enter-to-open-drawer yet, that's
-                    step 12. */}
                 {queue.map((screening) => {
                   const verdict = getVerdictLabel(screening.verdict);
                   return (
-                    <tr key={screening.id} className="border-b border-line-soft last:border-b-0">
+                    <tr
+                      key={screening.id}
+                      tabIndex={0}
+                      onClick={() => setOpenScreeningId(screening.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          setOpenScreeningId(screening.id);
+                        }
+                      }}
+                      className="cursor-pointer border-b border-line-soft transition-colors last:border-b-0 hover:bg-raised/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig focus-visible:ring-inset"
+                    >
                       <td className="py-3">
                         <div className="flex flex-col">
                           <span className="font-mono text-hint text-ink-3">{screening.id.slice(0, 8)}</span>
@@ -237,6 +257,12 @@ export function OverviewPage() {
         Scores are uncalibrated and are not comparable between pupils. Treat a high indicator as a prompt to look
         more closely, and a low one as no evidence either way.
       </p>
+
+      <ScreeningDrawer
+        screeningId={openScreeningId}
+        onClose={() => setOpenScreeningId(null)}
+        onReviewed={handleReviewed}
+      />
     </div>
   );
 }

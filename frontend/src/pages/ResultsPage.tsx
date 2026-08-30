@@ -54,7 +54,7 @@ function ResultsBackdrop() {
 
 export function ResultsPage() {
   const navigate = useNavigate();
-  const { result, reset, saveStatus, attemptSave } = useAssessmentContext();
+  const { result, reference, reset, saveStatus, attemptSave } = useAssessmentContext();
   // Local, not context state: dismissing this banner is a per-view
   // presentation choice, not something that needs to survive a page
   // transition. reset() ("Start a new assessment") already clears
@@ -102,7 +102,10 @@ export function ResultsPage() {
             <ErrorBanner
               message="This result wasn't saved to your school's records."
               onRetry={() => {
-                void attemptSave();
+                // `result` here is ResultsPage's own fresh read of context
+                // at this render, not a stale closure -- this component
+                // only ever renders once `result` is non-null.
+                void attemptSave(result, reference);
               }}
               onDismiss={() => setSaveBannerDismissed(true)}
             />

@@ -57,6 +57,12 @@ export function ScreeningDrawer({ screeningId, onClose, onReviewed }: ScreeningD
   const [data, setData] = useState<ScreeningWithSubmitter | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [marking, setMarking] = useState(false);
+  // 2026-08-31: handleMarkReviewed used to do `if (!updated) return;` here
+  // -- the same swallowed-error shape flagged project-wide this same day.
+  // A failed mark-as-reviewed looked identical to a slow-but-successful
+  // one: "Marking…" just reverted to "Mark as reviewed" with no
+  // indication it hadn't actually worked.
+  const [markError, setMarkError] = useState<string | null>(null);
   const [entered, setEntered] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -126,9 +132,13 @@ export function ScreeningDrawer({ screeningId, onClose, onReviewed }: ScreeningD
   const handleMarkReviewed = async () => {
     if (!data) return;
     setMarking(true);
+    setMarkError(null);
     const updated = await markReviewed(data.id);
     setMarking(false);
-    if (!updated) return;
+    if (!updated) {
+      setMarkError("Couldn't mark this as reviewed. Try again.");
+      return;
+    }
     setData((prev) => (prev ? { ...prev, reviewedAt: updated.reviewedAt, reviewedBy: updated.reviewedBy } : prev));
     onReviewed(updated);
   };
@@ -175,19 +185,22 @@ export function ScreeningDrawer({ screeningId, onClose, onReviewed }: ScreeningD
           <ResultCard
             data={toResultCardData(data)}
             actions={
-              <>
-                <Button onClick={handleMarkReviewed} disabled={Boolean(data.reviewedAt) || marking}>
-                  {data.reviewedAt ? "Already reviewed" : marking ? "Marking…" : "Mark as reviewed"}
-                </Button>
-                {/* Explicitly allowed as non-functional stubs in this task
-                    (Phase 6's Detail drawer spec). */}
-                <Button variant="ghost" disabled title="Not implemented in this task">
-                  Export as PDF
-                </Button>
-                <Button variant="ghost" disabled title="Not implemented in this task">
-                  Add a note
-                </Button>
-              </>
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={handleMarkReviewed} disabled={Boolean(data.reviewedAt) || marking}>
+                    {data.reviewedAt ? "Already reviewed" : marking ? "Marking…" : "Mark as reviewed"}
+                  </Button>
+                  {/* Explicitly allowed as non-functional stubs in this task
+                      (Phase 6's Detail drawer spec). */}
+                  <Button variant="ghost" disabled title="Not implemented in this task">
+                    Export as PDF
+                  </Button>
+                  <Button variant="ghost" disabled title="Not implemented in this task">
+                    Add a note
+                  </Button>
+                </div>
+                {markError && <p className="text-hint text-flag">{markError}</p>}
+              </div>
             }
           />
         )}

@@ -1,14 +1,20 @@
 import { useCallback } from "react";
 import { postCombined, postVision, waitForBackendReady } from "../api/client";
 import { useAssessmentContext } from "../context/AssessmentContext";
+import type { AssessmentResult } from "../types/assessment";
 
 export function useAssessment() {
-  const { imageFile, textSample, setLoading, setLoadingMessage, setError, setResult, attemptSave } =
+  const { imageFile, textSample, reference, setLoading, setLoadingMessage, setError, setResult, attemptSave } =
     useAssessmentContext();
 
   const runAssessment = useCallback(async () => {
     setLoading(true);
     setError(null);
+    // Declared outside the try block so it's still in scope afterward --
+    // attemptSave() needs the exact value just received here, not
+    // whatever's sitting in context state (see AssessmentContext.tsx's
+    // 2026-08-31 bugfix note for why that distinction matters).
+    let result: AssessmentResult;
     try {
       // On first launch the backend may still be loading its models; wait
       // for it to report ready instead of racing it and surfacing a raw
@@ -21,7 +27,7 @@ export function useAssessment() {
       // Image-only submissions go through the vision pathway (Gemini by
       // default) -- the CNN-driven /assess/combined fusion path is reserved
       // for when a text sample is also provided, unchanged from before.
-      const result = imageFile && !text ? await postVision(imageFile) : await postCombined(imageFile, text);
+      result = imageFile && !text ? await postVision(imageFile) : await postCombined(imageFile, text);
       setResult(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong while running the assessment.");
@@ -40,9 +46,11 @@ export function useAssessment() {
     // block above, or delay/block the result the user already has -- by
     // this point setResult() has already run and the result is already
     // visible to whatever's watching it (AnalysisPage's navigate-on-result
-    // effect fires well before this resolves).
-    await attemptSave();
-  }, [imageFile, textSample, setLoading, setLoadingMessage, setError, setResult, attemptSave]);
+    // effect fires well before this resolves). Passing the local `result`
+    // and the current `reference` directly, not reading them back out of
+    // context -- see AssessmentContext.tsx's attemptSave() for why.
+    await attemptSave(result, reference);
+  }, [imageFile, textSample, reference, setLoading, setLoadingMessage, setError, setResult, attemptSave]);
 
   return { runAssessment };
 }

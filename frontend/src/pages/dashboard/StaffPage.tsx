@@ -137,6 +137,12 @@ export function StaffPage() {
   const [reloadToken, setReloadToken] = useState(0);
   const [managingId, setManagingId] = useState<string | null>(null);
   const [approvingId, setApprovingId] = useState<string | null>(null);
+  // 2026-08-31: handleApprove used to do `if (!result) return;` here --
+  // exactly the swallowed-error shape flagged project-wide this same day.
+  // A failed approve looked identical to a slow-but-successful one: the
+  // button just stopped saying "Approving…" and went back to "Approve",
+  // with nothing telling the admin it hadn't worked.
+  const [approveError, setApproveError] = useState<{ memberId: string; message: string } | null>(null);
 
   useEffect(() => {
     // Aborts the in-flight request on cleanup instead of merely ignoring
@@ -157,12 +163,16 @@ export function StaffPage() {
 
   const handleApprove = async (member: StaffMember) => {
     setApprovingId(member.id);
+    setApproveError(null);
     const result = await updateStaffMember(member.id, {
       role: member.requestedRole ?? "Teacher",
       status: "active",
     });
     setApprovingId(null);
-    if (!result) return;
+    if (!result) {
+      setApproveError({ memberId: member.id, message: "Couldn't approve. Try again." });
+      return;
+    }
     setStaff((prev) =>
       prev ? prev.map((m) => (m.id === member.id ? { ...m, role: result.role, status: result.status } : m)) : prev,
     );
@@ -231,13 +241,18 @@ export function StaffPage() {
                             You
                           </span>
                         ) : member.status === "pending" ? (
-                          <Button
-                            variant="ghost"
-                            onClick={() => handleApprove(member)}
-                            disabled={approvingId === member.id}
-                          >
-                            {approvingId === member.id ? "Approving…" : "Approve"}
-                          </Button>
+                          <div className="flex flex-col items-end gap-1">
+                            <Button
+                              variant="ghost"
+                              onClick={() => handleApprove(member)}
+                              disabled={approvingId === member.id}
+                            >
+                              {approvingId === member.id ? "Approving…" : "Approve"}
+                            </Button>
+                            {approveError?.memberId === member.id && (
+                              <p className="text-hint text-flag">{approveError.message}</p>
+                            )}
+                          </div>
                         ) : (
                           <Button variant="ghost" onClick={() => setManagingId(member.id)}>
                             Manage

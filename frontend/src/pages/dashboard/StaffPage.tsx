@@ -131,18 +131,20 @@ export function StaffPage() {
   const [approvingId, setApprovingId] = useState<string | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
+    // Aborts the in-flight request on cleanup instead of merely ignoring
+    // its result -- StrictMode's dev-only mount->cleanup->remount cycle (and
+    // any genuine remount before this resolves) would otherwise each leave
+    // their own real, uncancelled network call running. This is the fix for
+    // get_staff() firing repeatedly on a single page load.
+    const controller = new AbortController();
     setError(false);
-    getStaff()
-      .then((rows) => {
-        if (!cancelled) setStaff(rows);
-      })
-      .catch(() => {
-        if (!cancelled) setError(true);
+    getStaff(controller.signal)
+      .then((rows) => setStaff(rows))
+      .catch((err) => {
+        if (err?.name === "AbortError") return;
+        setError(true);
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, [reloadToken]);
 
   const handleApprove = async (member: StaffMember) => {

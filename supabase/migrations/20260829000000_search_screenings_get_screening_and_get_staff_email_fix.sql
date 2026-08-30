@@ -14,6 +14,24 @@
 -- future single-record view) currently does a plain table select with no
 -- submitter name at all -- this gives it a real, RLS-safe source for one.
 --
+-- Also fixes get_staff(): a second, independent bug found only after the
+-- requested_role migration landed and unmasked it. get_staff() declares
+-- `email text` in its RETURNS TABLE, but auth.users.email (Supabase's own
+-- GoTrue schema, not this project's) is `character varying(255)`, not
+-- text. RETURN QUERY against a hand-declared RETURNS TABLE requires an
+-- exact type match, not an implicit cast, so this was always going to
+-- fail at execution time -- it just couldn't get that far while
+-- requested_role was still missing and failing at parse time first (error
+-- 42703). Once that column existed, the real error underneath it surfaced
+-- (42804, "Returned type character varying(255) does not match expected
+-- type text in column 4"). Every other column get_staff() selects (id,
+-- username, full_name, role, status, requested_role, last_active_at) comes
+-- from public.profiles, which really is text/uuid/timestamptz throughout
+-- (confirmed against the CREATE TABLE / ALTER TABLE statements) -- email
+-- is the only column from a table this project doesn't own, and the only
+-- one with a mismatched type. Fixed with an explicit cast, not a change to
+-- the declared return shape.
+--
 -- DRAFT -- NOT APPLIED. Per the standing rule, nothing here runs against
 -- the live database until you review it and run it yourself: Supabase
 -- dashboard > SQL Editor > New query > paste and run.
@@ -127,5 +145,51 @@ from
 
 grant
 execute on function public.get_screening (uuid) to authenticated;
+
+-- ============================================================================
+-- get_staff() -- same declared shape (create or replace only, no drop:
+-- the RETURNS TABLE signature itself is unchanged, only the body's SELECT
+-- now casts the one mismatched column). Everything else -- the active/
+-- Administrator checks, the school scoping, the ordering -- is identical
+-- to the version in 20260826000000.
+-- ============================================================================
+
+create or replace function public.get_staff () returns table (
+  id uuid,
+  username text,
+  full_name text,
+  email text,
+  role text,
+  status text,
+  requested_role text,
+  last_active_at timestamptz
+) language plpgsql security definer stable
+set
+  search_path = public as $$
+begin
+  if not public.current_user_is_active() then
+    raise exception 'Your account is not yet active.' using errcode = '42501';
+  end if;
+
+  if public.current_user_role() <> 'Administrator' then
+    raise exception 'Only an Administrator can view staff accounts.' using errcode = '42501';
+  end if;
+
+  return query
+  select p.id, p.username, p.full_name, u.email::text, p.role, p.status, p.requested_role, p.last_active_at
+  from public.profiles p
+  join auth.users u on u.id = p.id
+  where p.school_id = public.current_school_id()
+  order by (p.status = 'pending') desc, p.full_name nulls last, p.username;
+end;
+$$;
+
+revoke execute on function public.get_staff ()
+from
+  public,
+  anon;
+
+grant
+execute on function public.get_staff () to authenticated;
 
 commit;

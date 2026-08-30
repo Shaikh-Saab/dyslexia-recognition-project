@@ -83,19 +83,31 @@ export function OverviewPage() {
         <Button onClick={handleRunScreening}>Run a screening</Button>
       </div>
 
-      <div className="grid grid-cols-2 gap-[1px] bg-line-soft sm:grid-cols-4">
+      {/* "Awaiting review" used to sit in this row too, but it's a standing,
+          all-time backlog count (get_overview_stats() has no date filter on
+          it -- no per-reviewer assignment exists, so time-boxing it to
+          "this week" would hide older unreviewed items instead of
+          surfacing them), and putting an all-time number in a row of
+          this-week numbers under one heading reads as a set that should
+          arithmetically reconcile even with an honest caption on each --
+          "Submitted 07" next to "Awaiting review 09" fails that gut-check
+          before anyone reads either caption. Moved to the Review queue
+          card below instead, which already needed this exact number for
+          its own header -- see the "{n} open" chip, reading the same
+          stats.awaitingReview value. These three tiles are now genuinely a
+          matched set: all this week, no exceptions. */}
+      <div className="grid grid-cols-1 gap-[1px] bg-line-soft sm:grid-cols-3">
         <StatTile label="Submitted" value={stats?.submitted ?? 0} caption="since Monday" loading={!stats} />
-        <StatTile label="Awaiting review" value={stats?.awaitingReview ?? 0} caption="in your school" loading={!stats} />
         <StatTile
           label="Suggest follow-up"
           value={stats?.suggestFollowUp ?? 0}
-          caption="one or more indicators"
+          caption="this week, one or more indicators"
           loading={!stats}
         />
         <StatTile
           label="Quality flags"
           value={stats?.qualityFlags ?? 0}
-          caption="sample unusable or degraded"
+          caption="this week, sample unusable or degraded"
           loading={!stats}
         />
       </div>

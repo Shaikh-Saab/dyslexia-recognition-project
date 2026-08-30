@@ -40,20 +40,21 @@ export function ScreeningsPage() {
   }, [searchInput]);
 
   useEffect(() => {
-    let cancelled = false;
-    setScreenings((prev) => (cancelled ? prev : null));
+    // Aborts the in-flight request on cleanup (a new search/filter value, or
+    // this component unmounting) instead of merely ignoring its result --
+    // otherwise every keystroke or StrictMode remount leaves its own real,
+    // uncancelled request running against the API. See the identical
+    // comment on StaffPage's effect, which is where this was first caught.
+    const controller = new AbortController();
+    setScreenings(null);
     setError(false);
-    getScreenings(debouncedSearch, statusFilter)
-      .then((rows) => {
-        if (!cancelled) setScreenings(rows);
-      })
-      .catch(() => {
-        if (!cancelled) setError(true);
+    getScreenings(debouncedSearch, statusFilter, controller.signal)
+      .then((rows) => setScreenings(rows))
+      .catch((err) => {
+        if (err?.name === "AbortError") return;
+        setError(true);
       });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => controller.abort();
   }, [debouncedSearch, statusFilter, reloadToken]);
 
   const isUnfiltered = debouncedSearch === "" && statusFilter === "all";

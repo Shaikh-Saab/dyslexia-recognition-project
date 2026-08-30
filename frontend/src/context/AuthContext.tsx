@@ -1,5 +1,5 @@
 import type { Session, User } from "@supabase/supabase-js";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { mapAuthError } from "../lib/authErrors";
 import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
 
@@ -88,16 +88,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(isSupabaseConfigured);
+  // getSession() below and onAuthStateChange's own immediate "INITIAL_SESSION"
+  // event both resolve for the SAME signed-in user on every page load -- two
+  // independent code paths, each unconditionally calling fetchProfile() and
+  // then setProfile() with a brand-new object. Under StrictMode's
+  // mount->cleanup->remount dev cycle that alone is up to 4 real network
+  // requests before anything else even runs, and every downstream component
+  // whose effect depends on `profile` re-fires once per one of those object
+  // swaps rather than once per actual sign-in. This ref makes a refetch for
+  // the same user id a no-op; it survives StrictMode's synthetic remount
+  // (refs aren't reset by it), so that cycle becomes a real no-op instead of
+  // a real duplicate request.
+  const fetchedForUserId = useRef<string | null>(null);
 
   useEffect(() => {
     if (!supabase) return;
     let cancelled = false;
 
-    supabase.auth.getSession().then(async ({ data }) => {
-      setSession(data.session);
-      const nextProfile = data.session ? await fetchProfile(data.session.user.id) : null;
+    const resolveProfile = async (userId: string | null) => {
+      if (userId === null) {
+        fetchedForUserId.current = null;
+        setProfile(null);
+        return;
+      }
+      if (fetchedForUserId.current === userId) return;
+      fetchedForUserId.current = userId;
+      const nextProfile = await fetchProfile(userId);
       if (cancelled) return;
       setProfile(nextProfile);
+    };
+
+    supabase.auth.getSession().then(async ({ data }) => {
+      setSession(data.session);
+      await resolveProfile(data.session?.user.id ?? null);
+      if (cancelled) return;
       setLoading(false);
     });
 
@@ -106,13 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // TOKEN_REFRESHED keeps the same user -- profile can't have changed,
       // so skip the round-trip rather than refetch on every silent refresh.
       if (event === "TOKEN_REFRESHED") return;
-      if (!newSession) {
-        setProfile(null);
-        return;
-      }
-      fetchProfile(newSession.user.id).then((nextProfile) => {
-        if (!cancelled) setProfile(nextProfile);
-      });
+      resolveProfile(newSession?.user.id ?? null);
     });
 
     return () => {

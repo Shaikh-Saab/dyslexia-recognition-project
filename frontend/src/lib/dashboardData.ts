@@ -299,16 +299,42 @@ export async function getScreening(id: string): Promise<Screening | null> {
   return toScreening(data);
 }
 
+// supabase-js does not reject on an aborted request by default (only with
+// .throwOnError(), which this module doesn't use) -- it resolves with
+// { data: null, error: { message: "AbortError: ...", ... } }, an ordinary
+// object with no .name, so a caller checking `err?.name === "AbortError"`
+// (the normal way to tell "I cancelled this on purpose" apart from "this
+// really failed") would never match it. Checking signal.aborted directly,
+// rather than inspecting the error's shape, works regardless of exactly how
+// the library wraps it.
+function throwIfError(error: unknown, signal?: AbortSignal): void {
+  if (!error) return;
+  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+  throw error;
+}
+
+// Throws on a real query failure (a 42703-class schema mismatch, an RLS
+// denial, a network error) rather than swallowing it to [] the way most of
+// this module's read functions do -- ScreeningsPage has a real "Couldn't
+// load this / Try again" state that depends on being able to tell "the
+// query failed" apart from "the query succeeded with zero rows", and a
+// silently-swallowed failure would render as an empty table instead.
+// Accepts an AbortSignal so the caller can cancel an in-flight request
+// (see ScreeningsPage's effect) instead of letting every mount/re-run leave
+// its own request running uncancelled.
 export async function getScreenings(
   searchTerm: string,
   statusFilter: ScreeningStatusFilter,
+  signal?: AbortSignal,
 ): Promise<ScreeningWithSubmitter[]> {
   if (!supabase) return [];
-  const { data, error } = await supabase.rpc("search_screenings", {
+  let query = supabase.rpc("search_screenings", {
     search_term: searchTerm.trim().length > 0 ? searchTerm.trim() : null,
     status_filter: statusFilter,
   });
-  if (error || !data) return [];
+  if (signal) query = query.abortSignal(signal);
+  const { data, error } = await query;
+  throwIfError(error, signal);
   // .returns<T[]>() rejects this: without generated Database types, the
   // builder's default Result isn't recognised as array-shaped, and its
   // CheckMatchingArrayTypes guard refuses to wrap it. Casting the resolved
@@ -351,10 +377,19 @@ export async function getConfidenceAndFlagSummary(): Promise<ConfidenceAndFlagSu
 // Administrators only -- enforced inside get_staff() itself (see the
 // migration), not just by this function's caller being gated behind
 // RequireRole in the router.
-export async function getStaff(): Promise<StaffMember[]> {
+//
+// Throws on a real query failure instead of swallowing it to [] -- same
+// reasoning as getScreenings() above. This is the function that surfaced
+// "column p.requested_role does not exist" (42703) when get_staff() was
+// applied against a database that never ran the requested_role migration;
+// swallowing that to an empty array would have rendered as "no staff
+// members" instead of a visible error, which is worse, not safer.
+export async function getStaff(signal?: AbortSignal): Promise<StaffMember[]> {
   if (!supabase) return [];
-  const { data, error } = await supabase.rpc("get_staff");
-  if (error || !data) return [];
+  let query = supabase.rpc("get_staff");
+  if (signal) query = query.abortSignal(signal);
+  const { data, error } = await query;
+  throwIfError(error, signal);
   return (data as StaffRow[]).map((row) => ({
     id: row.id,
     username: row.username,

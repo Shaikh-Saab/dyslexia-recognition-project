@@ -6,7 +6,15 @@ import { getStaff, updateStaffMember, type StaffMember } from "../../lib/dashboa
 import { getInitials } from "../../lib/utils";
 
 const ROLES: StaffRole[] = ["Teacher", "Counsellor", "Administrator"];
-const STATUS_TONE: Record<AccountStatus, ChipTone> = { pending: "sig", active: "pulse", disabled: "neutral" };
+
+// pulse used to stand in for "active" -- its actual colour (a teal that
+// reads as green at chip size) made ACTIVE look like a "good" verdict next
+// to PENDING/DISABLED, which is exactly the traffic-light reading colour
+// is never allowed to carry on this project (see docs/progress.md). Only
+// pending gets an accent colour now: it's the one status that genuinely
+// needs an administrator's attention. active and disabled are both
+// colourless, told apart by weight instead of hue.
+const STATUS_TONE: Record<AccountStatus, ChipTone> = { pending: "sig", active: "neutral", disabled: "ghost" };
 
 function formatLastActive(iso: string | null): string {
   if (!iso) return "—";

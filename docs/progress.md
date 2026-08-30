@@ -52,3 +52,58 @@ which one the visitor went through. If this component is ever duplicated
 instead of shared, or if the acknowledgment is moved out of
 `AssessmentContext` into something with its own lifecycle, stop and
 reconsider against this entry first.
+
+## 2026-08-30 — Colour may signal "needs attention", never "good" or "bad"
+
+**Decision**: anywhere this app uses colour to represent a status (an
+account's state, a screening's review state, a sample-quality problem --
+not just a screening verdict), that colour may only ever mean "this needs
+your attention." It may never mean "this is good" or "this is bad." A
+state that doesn't need attention gets no colour at all, not a second,
+"positive" colour.
+
+**Why this is a rule and not a one-off fix**: the written Hard Constraint
+("No red or green appears anywhere in result presentation") is scoped to
+screening verdicts -- the risk-level output shown to a practitioner about a
+child. It does not, by its letter, cover an account-status chip like
+ACTIVE/PENDING/DISABLED, which isn't a result. But the reasoning behind
+that constraint is broader than its literal scope: this app has gone out
+of its way everywhere else (`ConfidenceMeter`'s rewrite away from a
+percentage bar, `IndicatorBand` replacing a gauge, `RiskLevelBadge`'s
+permanently-neutral verdict badges) to stop colour from carrying a
+judgment. `StaffPage`'s status chip briefly violated that spirit without
+violating the letter: ACTIVE rendered in `--color-pulse` (`#6fc7be`, a teal
+that reads as green at chip size) sitting next to PENDING in blue was a
+traffic light regardless of whether "account status" technically counts as
+"a result." `ScreeningsPage`'s "Reviewed" chip had the identical shape --
+pulse/green for the settled state, sig/blue for the one needing action.
+Neither was a deliberate colour choice; both came from picking a `Chip`
+tone by its semantic label ("completion") without checking what hue it
+actually rendered as, or asking whether a resting status value should ever
+get a "positive" colour at all. Once you've built a whole design system
+around colour never being a verdict, an accidental exception reads as a
+choice to anyone who notices it later -- so this is written down as a rule
+precisely so it doesn't recur the next time someone (including a future
+version of the assistant) reaches for a tone by its label instead of its
+actual rendered colour and meaning.
+
+**What the code actually does now**: `Chip`'s tone vocabulary
+(`frontend/src/components/shared/Chip.tsx`) is `sig` (an accent colour,
+reserved for "needs attention" -- a pending account, an open/unreviewed
+screening, i.e. `queue.length` on Overview), `flag` (a second accent,
+reserved for sample-quality problems specifically -- never a verdict or
+anything about the child, per the pre-existing Hard Constraint), and two
+colourless tones for anything that doesn't need attention: `neutral`
+(filled, for the ordinary/settled case -- an active account, a reviewed
+screening) and `ghost` (outlined, for a de-emphasized case that still
+needs to read as visually distinct from `neutral` -- a disabled account).
+`neutral` vs `ghost` are told apart by weight (filled vs outlined), not
+hue, on purpose: inventing a second colour to distinguish two non-
+attention-needing states would just relocate the traffic-light problem
+rather than remove it. `pulse` (the actual teal/green token) is reserved
+for genuinely live or in-progress signals -- the model-ready dot, an
+animation actually running -- never a resting status value, no matter how
+positive that value sounds. Any new status chip added anywhere in this
+app, including the detail drawer, must be chosen against this vocabulary
+by what it actually renders as, not by what its label sounds like it
+should mean.

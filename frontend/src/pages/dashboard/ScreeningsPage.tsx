@@ -20,11 +20,6 @@ function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
-// NOTE for whoever picks this back up: this table does not yet show
-// observations, limitations, or model -- search_screenings() doesn't
-// return them. See supabase/migrations/
-// 20260829000000_search_screenings_full_shape_and_get_screening.sql (drawn
-// up, NOT applied) -- once that's run, add an Observations column here.
 export function ScreeningsPage() {
   const navigate = useNavigate();
   const [searchInput, setSearchInput] = useState("");
@@ -127,6 +122,7 @@ export function ScreeningsPage() {
                   <th className="pb-2 font-normal">Indicator</th>
                   <th className="pb-2 font-normal">Confidence</th>
                   <th className="pb-2 font-normal">Status</th>
+                  <th className="pb-2 font-normal">Observations</th>
                   <th className="pb-2 font-normal">Submitted</th>
                 </tr>
               </thead>
@@ -166,9 +162,28 @@ export function ScreeningsPage() {
                       </td>
                       <td className="py-3">
                         {screening.reviewedAt ? (
-                          <Chip tone="pulse">Reviewed</Chip>
+                          // neutral, not pulse -- "reviewed" is a settled
+                          // state, not a "good" one, per docs/progress.md.
+                          <Chip tone="neutral">Reviewed</Chip>
                         ) : (
                           <Chip tone="sig">Awaiting</Chip>
+                        )}
+                      </td>
+                      <td className="max-w-xs py-3">
+                        {/* Deliberately not truncated -- the point of this
+                            column right now is to see how real observation
+                            text actually behaves in a table cell (a single
+                            ~400-character entry vs. three shorter ones),
+                            not to make every row a uniform height. Wraps
+                            within max-w-xs; the row grows to fit. */}
+                        {screening.observations.length > 0 ? (
+                          <div className="flex flex-col gap-1 text-ink-2">
+                            {screening.observations.map((observation, i) => (
+                              <p key={i}>{observation}</p>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="text-ink-3">None noted.</span>
                         )}
                       </td>
                       <td className="py-3 text-ink-2">{formatDate(screening.createdAt)}</td>

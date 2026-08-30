@@ -30,25 +30,13 @@ export interface Screening {
   createdAt: string;
 }
 
-// Deliberately NOT "extends Screening": search_screenings() (the RPC
-// backing getScreenings() below) does not return inputs/observations/
-// limitations/model -- its RETURNS TABLE is a stored shape, so widening it
-// needs a migration (drop + recreate), unlike the plain .select() paths
-// above where those columns already existed live and needed no schema
-// change at all. Extending the wider Screening here would claim fields
-// this type doesn't actually carry. ResultCard (step 9) takes its full
-// data shape as its own explicit prop type for exactly this reason.
-export interface ScreeningWithSubmitter {
-  id: string;
-  reference: string;
-  verdict: LLMRiskLevel;
-  score: number;
-  confidence: LLMConfidence;
-  flags: string[];
-  possibleIndicators: string[];
-  reviewedAt: string | null;
-  reviewedBy: string | null;
-  createdAt: string;
+// Now genuinely "extends Screening": search_screenings() and get_screening()
+// (20260829000000) both widened their RETURNS TABLE to the full set of
+// columns Screening already carries, plus created_by_name. Before that
+// migration this type was deliberately narrower than Screening -- it isn't
+// anymore, and claiming a subset of fields the RPC actually returns would
+// be its own kind of lie.
+export interface ScreeningWithSubmitter extends Screening {
   createdByName: string;
 }
 
@@ -131,20 +119,9 @@ interface ScreeningRow {
   created_at: string;
 }
 
-// Not "extends ScreeningRow" -- search_screenings() genuinely returns a
-// narrower row than the plain .select() paths do right now (see the
-// ScreeningWithSubmitter comment above).
-interface ScreeningWithSubmitterRow {
-  id: string;
-  reference: string;
-  verdict: LLMRiskLevel;
-  score: number;
-  confidence: LLMConfidence;
-  flags: string[];
-  possible_indicators: string[];
-  reviewed_at: string | null;
-  reviewed_by: string | null;
-  created_at: string;
+// Now genuinely "extends ScreeningRow" -- search_screenings() and
+// get_screening() both return every ScreeningRow column plus this one.
+interface ScreeningWithSubmitterRow extends ScreeningRow {
   created_by_name: string;
 }
 
@@ -210,16 +187,7 @@ function toScreening(row: ScreeningRow): Screening {
 
 function toScreeningWithSubmitter(row: ScreeningWithSubmitterRow): ScreeningWithSubmitter {
   return {
-    id: row.id,
-    reference: row.reference,
-    verdict: row.verdict,
-    score: row.score,
-    confidence: row.confidence,
-    flags: row.flags,
-    possibleIndicators: row.possible_indicators,
-    reviewedAt: row.reviewed_at,
-    reviewedBy: row.reviewed_by,
-    createdAt: row.created_at,
+    ...toScreening(row),
     createdByName: row.created_by_name,
   };
 }
@@ -287,16 +255,25 @@ export async function getReviewQueue(): Promise<Screening[]> {
   return data.map(toScreening);
 }
 
-export async function getScreening(id: string): Promise<Screening | null> {
+// Calls get_screening() (20260829000000), not a plain .select() -- a plain
+// select's join to profiles for the submitter's name would be silently
+// filtered by the CALLER's own RLS on profiles, same reasoning as
+// search_screenings() being SECURITY DEFINER in the first place. Returns
+// null for a missing id or one outside the caller's school (the function
+// itself returns zero rows rather than raising -- see the migration).
+// Still swallows a real query error to null rather than throwing, matching
+// this file's other unconsumed-as-yet read functions; whoever wires this
+// into the step 12 drawer should decide whether it needs the throw-on-
+// error treatment getStaff()/getScreenings() have, based on what error UI
+// the drawer actually needs.
+export async function getScreening(id: string): Promise<ScreeningWithSubmitter | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
-    .from("screenings")
-    .select(SCREENING_COLUMNS)
-    .eq("id", id)
+    .rpc("get_screening", { screening_id: id })
     .maybeSingle()
-    .returns<ScreeningRow>();
+    .returns<ScreeningWithSubmitterRow>();
   if (error || !data) return null;
-  return toScreening(data);
+  return toScreeningWithSubmitter(data);
 }
 
 // supabase-js does not reject on an aborted request by default (only with

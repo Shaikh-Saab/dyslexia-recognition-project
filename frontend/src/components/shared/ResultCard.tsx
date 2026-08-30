@@ -6,15 +6,11 @@ import { ConfidenceMeter } from "./ConfidenceMeter";
 import { IndicatorBand } from "./IndicatorBand";
 
 // The complete shape of a stored screening record, as this component needs
-// it -- broader than dashboardData.ts's Screening/ScreeningWithSubmitter
-// right now. getReviewQueue()/getScreening() already select inputs/
-// observations/limitations/model (extended in this same step); search_
-// screenings() (getScreenings()) still needs a follow-up migration before
-// it can supply all of these -- see the comments in dashboardData.ts.
-// submittedByName has no source yet on the single-record fetch path either
-// (only the search RPC joins profiles for a name) -- whoever wires the
-// drawer in a later step needs to resolve that, e.g. by having the drawer
-// reuse the name from the list row it was opened from.
+// it. dashboardData.ts's ScreeningWithSubmitter (returned by both
+// getScreenings() and getScreening()) now carries every field here,
+// including submittedByName -- resolved by get_screening() (20260829000000)
+// joining profiles the same way search_screenings() already did, rather
+// than the drawer needing to reuse a name passed down from a list row.
 export interface ResultCardData {
   id: string;
   reference: string;

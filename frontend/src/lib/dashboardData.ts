@@ -1,5 +1,5 @@
 import type { StaffRole, AccountStatus } from "../context/AuthContext";
-import type { LLMConfidence, LLMRiskLevel } from "../types/assessment";
+import type { LLMConfidence, LLMRiskLevel, LLMVisionAssessment } from "../types/assessment";
 import { supabase } from "./supabaseClient";
 
 // One module, every dashboard query. No component may query Supabase
@@ -7,6 +7,12 @@ import { supabase } from "./supabaseClient";
 // supabase/migrations/20260826000000_...) rather than fetched row-by-row
 // and reduced here: that works at ten records and falls over at ten
 // thousand.
+//
+// saveScreening() (step 13) is the one exception to "dashboard" in this
+// module's name -- it's called from the assessment flow (useAssessment.ts),
+// not a dashboard page. Same table, same column shapes, same "no component
+// queries Supabase directly" discipline, so it lives here rather than
+// fragmenting screenings-table knowledge across two files.
 //
 // This project has no generated Database types (no linked Supabase CLI
 // project), so .rpc() calls are untyped ({}) by default -- every call
@@ -324,6 +330,68 @@ export async function getScreenings(
 export async function markReviewed(id: string): Promise<Screening | null> {
   if (!supabase) return null;
   const { data, error } = await supabase.rpc("mark_reviewed", { screening_id: id }).single().returns<ScreeningRow>();
+  if (error || !data) return null;
+  return toScreening(data);
+}
+
+// Gemini vision pathway only -- see docs/progress.md's 2026-08-31 entry for
+// why the CNN/text/combined pathway is deliberately not persisted here (its
+// response shape doesn't map onto this table without inventing values).
+// Field-by-field mapping, approved 2026-08-31:
+//   verdict              <- assessment.risk_level (exact enum match)
+//   score                <- Math.round(assessment.risk_score * 100)
+//   confidence           <- assessment.confidence (exact enum match)
+//   flags                <- assessment.image_quality.issues, NOT a
+//                           top-level field on the response
+//   observations/
+//   possible_indicators/
+//   limitations          <- same-named fields, direct array copies
+//   model                <- assessment.model_name, NOT .provider
+// provider, model_status, and disclaimer have no column and are dropped on
+// purpose (disclaimer is already hardcoded verbatim in ResultCard.tsx --
+// storing a copy per row would incorrectly imply it varies).
+//
+// A plain client-side .insert(), not an RPC -- screenings_insert_own_school
+// (the live RLS policy) is the actual enforcement: school_id must equal the
+// caller's own school, created_by must equal auth.uid(), and the caller
+// must be active. This runs as the signed-in user via their own session,
+// not SECURITY DEFINER, so a tampered school_id/created_by is rejected by
+// Postgres itself, not just assumed correct because the app sent it.
+//
+// Swallows a real insert failure to null, same convention as
+// markReviewed()/updateStaffMember() -- the caller (AssessmentContext's
+// attemptSave()) is responsible for making sure this failing never blocks
+// or taints the result the user already has; see its own comment for why.
+export interface SaveScreeningInput {
+  reference: string;
+  assessment: LLMVisionAssessment;
+  inputs: string[];
+  schoolId: string;
+  createdBy: string;
+}
+
+export async function saveScreening(input: SaveScreeningInput): Promise<Screening | null> {
+  if (!supabase) return null;
+  const { assessment } = input;
+  const { data, error } = await supabase
+    .from("screenings")
+    .insert({
+      school_id: input.schoolId,
+      created_by: input.createdBy,
+      reference: input.reference,
+      verdict: assessment.risk_level,
+      score: Math.round(assessment.risk_score * 100),
+      confidence: assessment.confidence,
+      inputs: input.inputs,
+      flags: assessment.image_quality.issues,
+      observations: assessment.observations,
+      possible_indicators: assessment.possible_indicators,
+      limitations: assessment.limitations,
+      model: assessment.model_name,
+    })
+    .select(SCREENING_COLUMNS)
+    .single()
+    .returns<ScreeningRow>();
   if (error || !data) return null;
   return toScreening(data);
 }

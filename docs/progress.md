@@ -107,3 +107,70 @@ positive that value sounds. Any new status chip added anywhere in this
 app, including the detail drawer, must be chosen against this vocabulary
 by what it actually renders as, not by what its label sounds like it
 should mean.
+
+## 2026-08-31 — Screening writes happen in the browser; the tamper gap this accepts is deliberate, not overlooked
+
+**Decision**: when the assessment flow persists a screening (step 13), the
+insert happens client-side, using the signed-in staff member's own
+Supabase session -- not server-side from FastAPI. This was a real choice
+between two options, not the only way to do it, and the trade-off it
+accepts needs to be on record because it will be asked about.
+
+**Why the browser, not FastAPI**: FastAPI has zero session/identity context
+today -- `postVision()`/`postCombined()` (frontend/src/api/client.ts) send
+no auth header at all, so it doesn't know who is calling or which school
+they belong to. Writing server-side would mean either forwarding the
+Supabase JWT to FastAPI and verifying it there (new middleware, a new
+dependency, new surface area, just to reconstruct what the browser's
+session already provides), or trusting a frontend-supplied user/school id
+in the request body, which is strictly worse than RLS since nothing would
+stop a client from lying about it. The browser path reuses the same
+authenticated client and the same tested RLS policy
+(`screenings_insert_own_school`) every other dashboard write already goes
+through.
+
+**The accepted limitation, stated plainly**: RLS constrains *who* can
+write and *for which school* -- it cannot and does not constrain *what*
+gets written. `screenings_insert_own_school`'s `with_check` verifies
+`school_id = current_school_id()` and `created_by = auth.uid()`; it says
+nothing about whether `verdict`/`score`/`observations` actually match what
+the model returned. A client could, in principle, alter the response in
+the browser before it's saved -- inserting a fabricated result about a
+real pupil under a real reference code. Closing that gap for real would
+require the write to happen somewhere the client can't touch it (i.e.
+server-side, with a service-role key that bypasses RLS project-wide, not
+just for this one table). That credential is a materially bigger risk
+(project-wide RLS bypass, plus a new secret to provision, rotate, and
+protect in an app that currently has no secrets-management practice at
+all beyond `.env` files) than the tampering scenario it would close, for a
+single-school pilot tool. Accepted as the right trade-off for now, not
+missed -- if this tool's deployment shape changes (multiple schools with
+adversarial incentives toward each other, or any context where a
+falsified screening result has higher stakes than it does today), this
+decision should be the first thing revisited.
+
+## 2026-08-31 — The CNN/text assessment pathway is deliberately not persisted
+
+**Decision**: only the Gemini vision pathway's results (`/assess/vision`,
+`LLMVisionAssessment`) are written to `public.screenings`. The CNN/text/
+combined pathway (`/assess/combined`, `CombinedAssessmentResponse`) is not
+persisted anywhere, on purpose -- this is not an oversight to "finish
+later" by whoever next touches this code.
+
+**Why it can't just be mapped the same way**: `CombinedAssessmentResponse`
+is a genuinely different shape, not a relabelling of the same fields.
+`confidence` is a raw float with no low/moderate/high category (`screenings.
+confidence` has a check constraint on exactly those three values);
+`risk_level` has no `insufficient_evidence` option; there is no
+`observations`, `limitations`, or `possible_indicators` anywhere in the
+response; and its `indicators: IndicatorDetail[]` (name/value/contribution/
+description, see frontend/src/types/assessment.ts) doesn't correspond to
+anything `screenings` has a column for. Persisting it honestly would mean
+first designing a real float-to-category bucketing scheme for confidence
+and deciding what, if anything, `possible_indicators` should contain for a
+pathway that never generates that concept -- both real product decisions,
+not implementation details to improvise inside an unrelated migration.
+Until that design work happens deliberately, a screening created through
+the CNN/text pathway simply isn't recorded in the dashboard at all -- the
+practitioner still sees their full result on `/results`, it just never
+reaches the Screenings page or the Review queue.

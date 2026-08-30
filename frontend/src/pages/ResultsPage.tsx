@@ -1,6 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../components/common/Button";
+import { ErrorBanner } from "../components/common/ErrorBanner";
 import { ExplanationPanel } from "../components/results/ExplanationPanel";
 import { IndicatorList } from "../components/results/IndicatorList";
 import { RiskLevelBadge } from "../components/results/RiskLevelBadge";
@@ -53,7 +54,12 @@ function ResultsBackdrop() {
 
 export function ResultsPage() {
   const navigate = useNavigate();
-  const { result, reset } = useAssessmentContext();
+  const { result, reset, saveStatus, attemptSave } = useAssessmentContext();
+  // Local, not context state: dismissing this banner is a per-view
+  // presentation choice, not something that needs to survive a page
+  // transition. reset() ("Start a new assessment") already clears
+  // saveStatus back to "idle" for the next attempt regardless.
+  const [saveBannerDismissed, setSaveBannerDismissed] = useState(false);
 
   if (!result) {
     return (
@@ -86,6 +92,21 @@ export function ResultsPage() {
           <div>
             <h1 className="text-2xl font-bold text-text-primary">Assessment Result</h1>
           </div>
+
+          {/* Non-blocking: the result above renders regardless of whether
+              this saved. Losing the record is acceptable; losing the
+              result the user waited for is not. Dismissible because,
+              unlike every other ErrorBanner use, this doesn't block
+              anything the user still needs to do. */}
+          {saveStatus === "failed" && !saveBannerDismissed && (
+            <ErrorBanner
+              message="This result wasn't saved to your school's records."
+              onRetry={() => {
+                void attemptSave();
+              }}
+              onDismiss={() => setSaveBannerDismissed(true)}
+            />
+          )}
 
           <VisionResultPanel result={result} />
 

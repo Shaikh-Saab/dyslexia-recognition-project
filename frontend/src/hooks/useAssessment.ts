@@ -3,7 +3,8 @@ import { postCombined, postVision, waitForBackendReady } from "../api/client";
 import { useAssessmentContext } from "../context/AssessmentContext";
 
 export function useAssessment() {
-  const { imageFile, textSample, setLoading, setLoadingMessage, setError, setResult } = useAssessmentContext();
+  const { imageFile, textSample, setLoading, setLoadingMessage, setError, setResult, attemptSave } =
+    useAssessmentContext();
 
   const runAssessment = useCallback(async () => {
     setLoading(true);
@@ -24,11 +25,24 @@ export function useAssessment() {
       setResult(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong while running the assessment.");
+      // Return here, not just let the function fall through -- there is no
+      // result to save, and attemptSave() below must never run off the back
+      // of a failed assessment. `finally` still runs before this returns.
+      return;
     } finally {
       setLoading(false);
       setLoadingMessage(null);
     }
-  }, [imageFile, textSample, setLoading, setLoadingMessage, setError, setResult]);
+
+    // Deliberately outside the try/catch above: attemptSave() has its own
+    // internal try/catch (AssessmentContext.tsx) specifically so a save
+    // failure can never be mistaken for an assessment failure by the catch
+    // block above, or delay/block the result the user already has -- by
+    // this point setResult() has already run and the result is already
+    // visible to whatever's watching it (AnalysisPage's navigate-on-result
+    // effect fires well before this resolves).
+    await attemptSave();
+  }, [imageFile, textSample, setLoading, setLoadingMessage, setError, setResult, attemptSave]);
 
   return { runAssessment };
 }

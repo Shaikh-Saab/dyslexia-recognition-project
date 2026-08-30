@@ -11,12 +11,19 @@ const HeroBackdrop = lazy(() => import("../components/ui/hero/HeroBackdrop"));
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+// Not enforced anywhere in the schema (screenings.reference is bare text,
+// no check constraint) -- this cap exists only so the Screenings table
+// stays readable, not to police a specific format. Every school's own
+// coding scheme is different; this deliberately doesn't validate the
+// shape, only that something was entered.
+const MAX_REFERENCE_LENGTH = 64;
+
 export function InputPage() {
   const navigate = useNavigate();
-  const { imageFile, setImageFile, textSample, setTextSample } = useAssessmentContext();
+  const { imageFile, setImageFile, textSample, setTextSample, reference, setReference } = useAssessmentContext();
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const canSubmit = imageFile !== null || textSample.trim().length > 0;
+  const canSubmit = (imageFile !== null || textSample.trim().length > 0) && reference.trim().length > 0;
 
   function fadeIn(delay: number) {
     return prefersReducedMotion
@@ -60,13 +67,31 @@ export function InputPage() {
           <TextSampleInput value={textSample} onChange={setTextSample} />
         </motion.div>
 
-        <motion.div {...fadeIn(0.3)}>
+        <motion.div {...fadeIn(0.3)} className="mt-6">
+          <h2 id="reference-code-heading" className="mb-2 text-sm font-semibold text-text-secondary">
+            Reference code
+          </h2>
+          <input
+            type="text"
+            value={reference}
+            onChange={(e) => setReference(e.target.value.slice(0, MAX_REFERENCE_LENGTH))}
+            placeholder="e.g. Y4 / 11"
+            aria-labelledby="reference-code-heading"
+            className="w-full rounded-lg border border-border bg-surface p-3 text-sm text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+          />
+          <p className="mt-1 text-xs text-text-muted">
+            Use your school's own code for this pupil. Do not enter their name. This system never stores pupil
+            names.
+          </p>
+        </motion.div>
+
+        <motion.div {...fadeIn(0.4)}>
           <Button className="mt-8 self-start" disabled={!canSubmit} onClick={() => navigate("/analysis")}>
             Run Assessment
           </Button>
           {!canSubmit && (
             <p className="mt-2 text-xs text-text-muted">
-              Add a handwriting image or a written text sample to continue.
+              Add a handwriting image or a written text sample, and a reference code, to continue.
             </p>
           )}
         </motion.div>

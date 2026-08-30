@@ -10,7 +10,7 @@ export function Header() {
     navigate("/sign-in");
   };
 
-  // Same target for both -- RequireDashboard is what actually branches to
+  // Same target for both -- RequireActiveAccount is what actually branches to
   // the holding screen for a pending/disabled account, so the link doesn't
   // need to know that itself. profile can be briefly null right after
   // sign-in (see AuthContext); hide the link rather than guess its label

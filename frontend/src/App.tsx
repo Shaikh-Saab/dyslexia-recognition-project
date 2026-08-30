@@ -5,7 +5,7 @@ import { DashboardShell } from "./components/dashboard/DashboardShell";
 import { DisclaimerBanner } from "./components/layout/DisclaimerBanner";
 import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
-import { RequireAuth, RequireDashboard, RequireRole, RedirectIfAuthenticated } from "./components/auth/RequireAuth";
+import { RequireActiveAccount, RequireAuth, RequireRole, RedirectIfAuthenticated } from "./components/auth/RequireAuth";
 import { AssessmentProvider, useAssessmentContext } from "./context/AssessmentContext";
 import { AuthProvider } from "./context/AuthContext";
 import { MotionPreferenceProvider } from "./context/MotionPreferenceContext";
@@ -59,34 +59,42 @@ function AppShell() {
       <main id="main-content" tabIndex={-1} className="relative z-10 flex flex-1 flex-col outline-none">
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          {/* RequireActiveAccount, not RequireAuth -- these three routes can
+              submit a real assessment to a third-party AI service, which
+              needs an approved account, not just a session. See
+              RequireActiveAccount's own comment in RequireAuth.tsx for why
+              this used to be dashboard-only and that was a live
+              authorization gap. Replaces RequireAuth entirely rather than
+              nesting both, matching how /dashboard already does this --
+              RequireActiveAccount does its own !user check internally. */}
           <Route
             path="/input"
             element={
-              <RequireAuth>
+              <RequireActiveAccount>
                 <RequireConsent>
                   <InputPage />
                 </RequireConsent>
-              </RequireAuth>
+              </RequireActiveAccount>
             }
           />
           <Route
             path="/analysis"
             element={
-              <RequireAuth>
+              <RequireActiveAccount>
                 <RequireConsent>
                   <AnalysisPage />
                 </RequireConsent>
-              </RequireAuth>
+              </RequireActiveAccount>
             }
           />
           <Route
             path="/results"
             element={
-              <RequireAuth>
+              <RequireActiveAccount>
                 <RequireConsent>
                   <ResultsPage />
                 </RequireConsent>
-              </RequireAuth>
+              </RequireActiveAccount>
             }
           />
           {LLM_VISION_ENABLED && (
@@ -140,17 +148,17 @@ function App() {
               {/* The dashboard has its own persistent chrome (Sidebar/TopBar,
                   see DashboardShell) -- a sibling of AppShell, not nested in
                   it, so the public site's Header/Footer/DisclaimerBanner
-                  never render alongside it. RequireDashboard on the parent
-                  covers session + active-status for every child route;
-                  /dashboard/staff additionally needs RequireRole, since
-                  RequireDashboard only guarantees an active account, not a
-                  specific one. */}
+                  never render alongside it. RequireActiveAccount on the
+                  parent covers session + active-status for every child
+                  route; /dashboard/staff additionally needs RequireRole,
+                  since RequireActiveAccount only guarantees an active
+                  account, not a specific one. */}
               <Route
                 path="/dashboard"
                 element={
-                  <RequireDashboard>
+                  <RequireActiveAccount>
                     <DashboardShell />
-                  </RequireDashboard>
+                  </RequireActiveAccount>
                 }
               >
                 <Route index element={<OverviewPage />} />

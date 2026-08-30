@@ -27,7 +27,7 @@ export function SignInPage() {
   const handleSignIn = async (email: string, password: string) => {
     await signIn(email, password);
     // Send the user back to whichever protected page redirected them here
-    // (see RequireAuth/RequireDashboard). This only works because password
+    // (see RequireAuth/RequireActiveAccount). This only works because password
     // sign-in never navigates away from the page -- a redirect-based method
     // (OAuth, magic link) would remount the app and lose this in-memory
     // round trip.
@@ -39,7 +39,7 @@ export function SignInPage() {
   const handleRequestAccess = async (input: SignUpInput) => {
     const { status } = await signUp(input);
     if (status === "signed_in") {
-      // New accounts are 'pending' -- RequireDashboard shows the holding
+      // New accounts are 'pending' -- RequireActiveAccount shows the holding
       // screen automatically, no special-casing needed here.
       navigate("/dashboard", { replace: true });
     } else {

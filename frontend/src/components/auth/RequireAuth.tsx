@@ -88,7 +88,7 @@ export function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
     // one wins used to matter, landing the user on "/" instead of the
     // dashboard they just signed in for; pointing both at the same
     // destination makes the race harmless instead of trying to eliminate it.
-    // RequireDashboard still branches correctly from here for a pending/
+    // RequireActiveAccount still branches correctly from here for a pending/
     // disabled account.
     return <Navigate to="/dashboard" replace />;
   }
@@ -96,13 +96,26 @@ export function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-// Guards everything under /dashboard. Distinct from RequireAuth above --
-// /input, /analysis, /results only need a session; the dashboard also needs
-// an approved account. Route protection is enforced here (client-side,
-// since this project is a Vite SPA with no server middleware) with RLS as
-// the real security boundary underneath -- this component is a UX gate, not
-// the access-control layer itself.
-export function RequireDashboard({ children }: { children: ReactNode }) {
+// Guards everything under /dashboard, AND /input, /analysis, /results --
+// every route that can either read school data or submit a real assessment
+// to a third-party AI service needs an approved (active) account, not just
+// a session. RequireAuth alone is deliberately kept weaker than this: it's
+// also used by /reset-password, which must work regardless of account
+// status (a locked-out pending/disabled account still needs to be able to
+// reset their password), so the active-status check can't just live there.
+//
+// This used to be dashboard-only ("RequireDashboard") on the theory that
+// /input/analysis/results only needed a session -- that was wrong. A
+// pending or disabled account could reach the full assessment flow and
+// submit a real child's handwriting sample to Gemini, because nothing
+// below RequireAuth ever checked profile.status outside of /dashboard.
+// Route protection is enforced here (client-side, since this project is a
+// Vite SPA with no server middleware) with RLS as the real security
+// boundary underneath -- this component is a UX gate, not the access-
+// control layer itself. (RLS already independently blocks a pending/
+// disabled account's screenings insert via current_user_is_active() -- this
+// fixes the UX-level hole that let them reach the point of trying.)
+export function RequireActiveAccount({ children }: { children: ReactNode }) {
   const { user, profile, loading } = useAuth();
   const location = useLocation();
   const sessionTimedOut = useTimedOut(loading, STUCK_TIMEOUT_MS);
@@ -146,8 +159,8 @@ export function RequireDashboard({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-// Nest inside RequireDashboard, which already guarantees an active account
-// by the time this runs: <RequireDashboard><RequireRole role="Administrator">.
+// Nest inside RequireActiveAccount, which already guarantees an active
+// account by the time this runs: <RequireActiveAccount><RequireRole role="Administrator">.
 // Guarding in the router is necessary but not sufficient on its own -- RLS
 // is what actually stops a Counsellor from reading Staff-only data even if
 // this check were bypassed or the nav item just hidden.

@@ -174,3 +174,39 @@ Until that design work happens deliberately, a screening created through
 the CNN/text pathway simply isn't recorded in the dashboard at all -- the
 practitioner still sees their full result on `/results`, it just never
 reaches the Screenings page or the Review queue.
+
+## 2026-08-31 — The Analysis modal's five-step pipeline is cut; the real spinner stays and gets improved instead
+
+**Decision**: the original spec's "Analysis modal" describes a five-step
+vertical timeline ("Reading sample", "Checking image quality", "Segmenting
+letterforms", "Comparing against year-group range", "Assembling
+observations") that advances as a real submission is analysed, plus the
+first real observation typing out character by character once the result
+returns. This is deliberately **not built**, and should not be picked up
+as a leftover spec item later -- it was cut on purpose, not missed.
+
+**Why**: the backend does not have five stages to report. `/analysis`
+makes exactly one API call (`postVision()` or `postCombined()` in
+`frontend/src/api/client.ts`) and waits for one response; there is no
+server-side signal for "now segmenting letterforms" versus "now comparing
+against year-group range" -- those five labels don't correspond to
+anything the backend actually does in that shape. Animating them on a
+fixed timer regardless would mean narrating work that isn't happening,
+exactly the kind of fabricated-progress pattern this project has
+consistently refused elsewhere (no invented chart values, no synthetic
+confidence buckets for a pathway that doesn't produce them -- see the
+CNN/text entry above). A five-step timeline that always completes on a
+timer, disconnected from whether the request has actually returned, is a
+lie about the tool's own internals, not an interface nicety.
+
+**What stays, and what's changing instead**: the existing single real
+spinner (`AnalysisPage.tsx`) is honest -- one call, one wait, one visible
+state -- and stays exactly that shape. What's being improved is how well
+that one honest wait state communicates during a genuinely long request:
+a real elapsed-time indicator (not a fabricated progress percentage), copy
+that describes what's actually happening rather than implying discrete
+sub-steps, and a real timeout with retry on the analysis call itself,
+which currently has none (`waitForBackendReady()` already times out at
+180s for the separate server-startup wait; `postVision()`/`postCombined()`
+do not time out at all). Proposed 2026-08-31, implementation to follow
+once confirmed.

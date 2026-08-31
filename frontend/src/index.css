@@ -22,35 +22,17 @@
   --color-flag: #c2974e;
   --color-flag-dim: #362d1c;
 
-  /* ==========================================================================
-     TRANSITIONAL ALIASES -- temporary, tracked, must reach zero.
-     Old token names kept live so components not yet touched by this
-     refactor keep resolving to a real color instead of going unstyled.
-     Do not add new class usages against the names on the left. Each row
-     is retired (deleted from this file, and every remaining class usage
-     of the old name renamed to the new one) at the point in the ORDER OF
-     WORK noted below:
-
-       --color-background        -> --color-base    | retired restyling Header/Footer/DisclaimerBanner (dashboard shell + Phase 17 public-page pass)
-       --color-surface-elevated  -> --color-raised   | retired restyling ConfidenceMeter/VisionResultPanel into ResultCard (Phase 5/6) and the input/auth forms (Phase 6, Phase 17)
-       --color-border            -> --color-line     | retired same passes as above -- every bordered surface in the app
-       --color-text-primary      -> --color-ink      | retired same passes as above
-       --color-text-secondary    -> --color-ink-2    | retired same passes as above
-       --color-text-muted        -> --color-ink-3    | retired same passes as above
-       --color-accent            -> --color-sig      | retired restyling Button.tsx and every form input's focus ring (Phase 6, Phase 17)
-       --color-accent-foreground -> --color-sig-foreground | retired alongside --color-accent (Button.tsx)
-
-     ACCEPTANCE CRITERION (Phase 17): grep the built CSS for every alias
-     name above -- zero matches. A transitional alias still present at
-     Phase 17 sign-off is a bug, not a style choice. */
-  --color-background: var(--color-base);
-  --color-surface-elevated: var(--color-raised);
-  --color-border: var(--color-line);
-  --color-text-primary: var(--color-ink);
-  --color-text-secondary: var(--color-ink-2);
-  --color-text-muted: var(--color-ink-3);
-  --color-accent: var(--color-sig);
-  --color-accent-foreground: var(--color-sig-foreground);
+  /* 2026-08-31: the transitional aliases that used to live here
+     (--color-background, --color-surface-elevated, --color-border,
+     --color-text-primary, --color-text-secondary, --color-text-muted,
+     --color-accent, --color-accent-foreground) are gone. Every consuming
+     class name across frontend/src was renamed to its --color-base /
+     --color-raised / --color-line / --color-ink / --color-ink-2 /
+     --color-ink-3 / --color-sig / --color-sig-foreground equivalent first
+     (the step 1 commitment, closed out here) and confirmed by grepping
+     both the source and the built CSS for every old name -- zero matches
+     either way. Do not reintroduce an alias here as a shortcut for a
+     component that hasn't been migrated -- there shouldn't be one left. */
 
   /* --color-warning-*, --color-risk-low-*, --color-risk-high-*,
      --color-risk-neutral-*, and --color-error-* are gone on purpose --

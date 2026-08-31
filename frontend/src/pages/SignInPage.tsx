@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useLocation, useNavigate, type Location } from "react-router-dom";
 import { Network } from "lucide-react";
 import { RequestAccessForm } from "../components/auth/RequestAccessForm";
@@ -6,20 +6,28 @@ import { ResetForm } from "../components/auth/ResetForm";
 import { SignInForm } from "../components/auth/SignInForm";
 import type { SignUpInput } from "../context/AuthContext";
 import { useAuth } from "../context/AuthContext";
+import { useMotionPreference } from "../context/MotionPreferenceContext";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+
+const HeroBackdrop = lazy(() => import("../components/ui/hero/HeroBackdrop"));
 
 type Mode = "sign-in" | "request-access" | "reset";
 type SignUpOutcome = "confirmation_required" | "email_already_registered";
 
 // Full viewport, no app chrome -- this route is rendered as a sibling of
 // AppShell in App.tsx, not inside it, so there's no Header/Footer/
-// DisclaimerBanner here by design. No ambient backdrop yet either (that's
-// ORDER OF WORK step 15) -- the left panel is plain --color-void for now,
-// which is exactly the token that color was defined for.
+// DisclaimerBanner here by design. Step 14: full-intensity HeroBackdrop,
+// same as LandingPage -- fixed behind both panels; the left panel's own
+// bg-void is gone (it used to be the whole background, now it's just the
+// Suspense-fallback colour while the backdrop itself lazy-loads), and the
+// right panel's existing bg-base/55 + backdrop-blur-[20px] already reads
+// the same backdrop through it, softened, exactly like the translucent
+// panels on the public site.
 export function SignInPage() {
   const { signIn, signUp, requestReset } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const { motionEnabled } = useMotionPreference();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [mode, setMode] = useState<Mode>("sign-in");
   const [outcome, setOutcome] = useState<SignUpOutcome | null>(null);
@@ -53,8 +61,12 @@ export function SignInPage() {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-void">
-      <div className="hidden min-[980px]:flex min-[980px]:w-[54%] flex-col justify-between bg-void px-16 py-14">
+    <div className="relative flex min-h-screen w-full bg-void">
+      <Suspense fallback={null}>
+        <HeroBackdrop intensity="full" motionEnabled={motionEnabled} className="fixed inset-0 z-0 h-full w-full" />
+      </Suspense>
+
+      <div className="relative z-10 hidden min-[980px]:flex min-[980px]:w-[54%] flex-col justify-between px-16 py-14">
         <div className="flex items-center gap-2">
           <Network className="size-5 text-sig" aria-hidden="true" />
           <div className="flex flex-col">
@@ -81,7 +93,7 @@ export function SignInPage() {
         <p className="eyebrow">Aligned with UN SDG 4 · Quality Education</p>
       </div>
 
-      <div className="flex w-full min-[980px]:w-[46%] items-center justify-center bg-base/55 px-6 py-12 backdrop-blur-[20px]">
+      <div className="relative z-10 flex w-full min-[980px]:w-[46%] items-center justify-center bg-base/55 px-6 py-12 backdrop-blur-[20px]">
         <div className="w-full max-w-[376px]">
           {mode !== "reset" && (
             <div className="mb-8 flex rounded-control border border-line bg-raised p-1" role="tablist">

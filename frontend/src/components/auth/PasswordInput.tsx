@@ -34,13 +34,13 @@ export function PasswordInput({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={ariaInvalid}
         aria-describedby={ariaDescribedBy}
-        className="w-full rounded-lg border border-border bg-surface p-3 pr-11 text-sm text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+        className="w-full rounded-lg border border-line bg-surface p-3 pr-11 text-sm text-ink focus:border-sig focus:outline-none focus:ring-2 focus:ring-sig/30"
       />
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? "Hide password" : "Show password"}
-        className="absolute inset-y-0 right-0 flex items-center px-3 text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+        className="absolute inset-y-0 right-0 flex items-center px-3 text-ink-3 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig rounded"
       >
         {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
       </button>

@@ -52,18 +52,18 @@ export function LandingPage() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[380px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-background/65 via-background/20 to-transparent blur-2xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[380px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-base/65 via-base/20 to-transparent blur-2xl"
           />
-          <h1 className="text-4xl font-bold leading-tight text-text-primary sm:text-5xl">
+          <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl">
             Early Risk Assessment System
           </h1>
-          <p className="mt-2 text-xl text-text-secondary sm:text-2xl">for Learning Disabilities</p>
+          <p className="mt-2 text-xl text-ink-2 sm:text-2xl">for Learning Disabilities</p>
 
           <motion.div
             animate={prefersReducedMotion ? { y: 0 } : { y: [0, 6, 0] }}
             transition={{ duration: 1.6, repeat: prefersReducedMotion ? 0 : Infinity, ease: "easeInOut" }}
             whileInView={{ opacity: 1 }}
-            className="mt-12 flex flex-col items-center gap-1 text-text-muted"
+            className="mt-12 flex flex-col items-center gap-1 text-ink-3"
             aria-hidden="true"
           >
             <span className="text-xs uppercase tracking-wider">Scroll</span>
@@ -73,16 +73,16 @@ export function LandingPage() {
 
         {/* Section 2: explainer */}
         <motion.section {...revealProps()} className="mx-auto flex w-full max-w-3xl flex-col px-6 py-20">
-          <div className="rounded-3xl border border-border bg-background/70 p-6 backdrop-blur-sm sm:p-10">
-            <p className="mx-auto max-w-2xl text-center text-text-secondary">
+          <div className="rounded-3xl border border-line bg-base/70 p-6 backdrop-blur-sm sm:p-10">
+            <p className="mx-auto max-w-2xl text-center text-ink-2">
               An AI-assisted preliminary screening tool that analyzes handwriting and writing samples for potential
               indicators associated with dyslexia and ADHD — helping teachers and parents identify students who may
               benefit from further professional evaluation, earlier.
             </p>
 
             <div className="mt-16 text-center">
-              <h2 className="text-2xl font-bold text-text-primary">What this tool does</h2>
-              <p className="mt-2 text-text-secondary">
+              <h2 className="text-2xl font-bold text-ink">What this tool does</h2>
+              <p className="mt-2 text-ink-2">
                 A quick look at what it is, who it's for, and where its limits are.
               </p>
             </div>
@@ -93,7 +93,7 @@ export function LandingPage() {
               </Suspense>
             </div>
 
-            <p className="mx-auto mt-16 max-w-md text-center text-sm text-text-muted">
+            <p className="mx-auto mt-16 max-w-md text-center text-sm text-ink-3">
               Aligned with UN Sustainable Development Goal 4: Quality Education.
             </p>
           </div>

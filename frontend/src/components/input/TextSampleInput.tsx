@@ -16,9 +16,9 @@ export function TextSampleInput({ value, onChange }: TextSampleInputProps) {
         rows={8}
         aria-label="Written text sample"
         placeholder="Paste or type a writing sample here (e.g. a short passage the student wrote)..."
-        className="w-full rounded-lg border border-border bg-surface p-3 text-sm text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+        className="w-full rounded-lg border border-line bg-surface p-3 text-sm text-ink focus:border-sig focus:outline-none focus:ring-2 focus:ring-sig/30"
       />
-      <p className={`mt-1 text-right text-xs ${isNearLimit ? "text-ink-3" : "text-text-muted"}`}>
+      <p className={`mt-1 text-right text-xs ${isNearLimit ? "text-ink-3" : "text-ink-3"}`}>
         {value.length} / {MAX_CHARS} characters
       </p>
     </div>

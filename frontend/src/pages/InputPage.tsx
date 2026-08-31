@@ -42,33 +42,33 @@ export function InputPage() {
       </Suspense>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-background/10 via-background/35 to-background/60"
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-base/10 via-base/35 to-base/60"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col px-6 py-12">
         <motion.div {...fadeIn(0)}>
-          <h1 className="text-2xl font-bold text-text-primary">Submit a sample</h1>
-          <p className="mt-1 text-sm text-text-secondary">
+          <h1 className="text-2xl font-bold text-ink">Submit a sample</h1>
+          <p className="mt-1 text-sm text-ink-2">
             Provide a handwriting image, a written text sample, or both. At least one is required.
           </p>
         </motion.div>
 
         <motion.div {...fadeIn(0.1)} className="mt-6">
-          <h2 id="handwriting-image-heading" className="mb-2 text-sm font-semibold text-text-secondary">
+          <h2 id="handwriting-image-heading" className="mb-2 text-sm font-semibold text-ink-2">
             Handwriting image
           </h2>
           <ImageUploader file={imageFile} onChange={setImageFile} />
         </motion.div>
 
         <motion.div {...fadeIn(0.2)} className="mt-6">
-          <h2 id="written-text-sample-heading" className="mb-2 text-sm font-semibold text-text-secondary">
+          <h2 id="written-text-sample-heading" className="mb-2 text-sm font-semibold text-ink-2">
             Written text sample
           </h2>
           <TextSampleInput value={textSample} onChange={setTextSample} />
         </motion.div>
 
         <motion.div {...fadeIn(0.3)} className="mt-6">
-          <h2 id="reference-code-heading" className="mb-2 text-sm font-semibold text-text-secondary">
+          <h2 id="reference-code-heading" className="mb-2 text-sm font-semibold text-ink-2">
             Reference code
           </h2>
           <input
@@ -77,9 +77,9 @@ export function InputPage() {
             onChange={(e) => setReference(e.target.value.slice(0, MAX_REFERENCE_LENGTH))}
             placeholder="e.g. Y4 / 11"
             aria-labelledby="reference-code-heading"
-            className="w-full rounded-lg border border-border bg-surface p-3 text-sm text-text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-lg border border-line bg-surface p-3 text-sm text-ink focus:border-sig focus:outline-none focus:ring-2 focus:ring-sig/30"
           />
-          <p className="mt-1 text-xs text-text-muted">
+          <p className="mt-1 text-xs text-ink-3">
             Use your school's own code for this pupil. Do not enter their name. This system never stores pupil
             names.
           </p>
@@ -90,7 +90,7 @@ export function InputPage() {
             Run Assessment
           </Button>
           {!canSubmit && (
-            <p className="mt-2 text-xs text-text-muted">
+            <p className="mt-2 text-xs text-ink-3">
               Add a handwriting image or a written text sample, and a reference code, to continue.
             </p>
           )}

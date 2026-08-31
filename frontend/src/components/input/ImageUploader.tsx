@@ -57,14 +57,14 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-          isDragging ? "border-accent bg-accent/10" : "border-border bg-surface hover:bg-surface-elevated"
+        className={`cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig ${
+          isDragging ? "border-sig bg-sig/10" : "border-line bg-surface hover:bg-raised"
         }`}
       >
         {previewUrl ? (
           <img src={previewUrl} alt="Handwriting sample preview" className="mx-auto max-h-56 rounded" />
         ) : (
-          <p className="text-sm text-text-secondary">
+          <p className="text-sm text-ink-2">
             Drag and drop a handwriting image here, or click to browse.
           </p>
         )}
@@ -86,7 +86,7 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
             e.stopPropagation();
             setShowCamera(true);
           }}
-          className="text-xs font-medium text-accent underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+          className="text-xs font-medium text-sig underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig rounded"
         >
           Take photo with camera
         </button>
@@ -94,14 +94,14 @@ export function ImageUploader({ file, onChange }: ImageUploaderProps) {
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="text-xs text-text-secondary underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+            className="text-xs text-ink-2 underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig rounded"
           >
             Remove image
           </button>
         )}
       </div>
 
-      <p className="mt-2 text-xs text-text-muted">
+      <p className="mt-2 text-xs text-ink-3">
         For the most reliable result, photograph a single line of handwriting with even lighting. This is a
         research prototype, not a diagnostic tool.
       </p>

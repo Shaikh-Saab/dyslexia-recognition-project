@@ -1,7 +1,7 @@
 export function Spinner() {
   return (
     <div
-      className="h-10 w-10 animate-spin rounded-full border-4 border-accent/20 border-t-accent"
+      className="h-10 w-10 animate-spin rounded-full border-4 border-sig/20 border-t-sig"
       role="status"
       aria-label="Loading"
     />

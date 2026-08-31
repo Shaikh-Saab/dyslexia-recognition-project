@@ -80,7 +80,7 @@ export function AnalysisPage() {
       </Suspense>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-background/10 via-background/35 to-background/60"
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-base/10 via-base/35 to-base/60"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
@@ -98,10 +98,10 @@ export function AnalysisPage() {
         {loading && (
           <>
             <Spinner />
-            <p className="mt-4 text-text-secondary" aria-hidden="true">
+            <p className="mt-4 text-ink-2" aria-hidden="true">
               {loadingMessage ?? "Analyzing your sample..."}
             </p>
-            <p className="mt-1 text-xs text-text-muted" aria-hidden="true">
+            <p className="mt-1 text-xs text-ink-3" aria-hidden="true">
               {formatElapsed(elapsedSeconds)} elapsed
             </p>
           </>

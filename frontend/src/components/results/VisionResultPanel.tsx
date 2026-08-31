@@ -24,12 +24,12 @@ function LlmRiskBadge({ level }: { level: LLMRiskLevel }) {
 
 function StringList({ items, title, emptyText }: { items: string[]; title: string; emptyText?: string }) {
   if (items.length === 0) {
-    return emptyText ? <p className="text-sm text-text-muted">{emptyText}</p> : null;
+    return emptyText ? <p className="text-sm text-ink-3">{emptyText}</p> : null;
   }
   return (
     <div>
-      <h3 className="mb-2 text-sm font-semibold text-text-primary">{title}</h3>
-      <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary">
+      <h3 className="mb-2 text-sm font-semibold text-ink">{title}</h3>
+      <ul className="list-disc space-y-1 pl-5 text-sm text-ink-2">
         {items.map((item, i) => (
           <li key={i}>{item}</li>
         ))}
@@ -41,10 +41,10 @@ function StringList({ items, title, emptyText }: { items: string[]; title: strin
 export function VisionResultPanel({ result }: { result: LLMVisionAssessment }) {
   return (
     <div className="flex flex-col gap-4">
-      <section className="rounded-lg border border-border bg-surface p-4">
+      <section className="rounded-lg border border-line bg-surface p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-text-primary">Result</h2>
-          <span className="rounded-full border border-border bg-surface-elevated px-2.5 py-1 text-xs text-text-muted">
+          <h2 className="text-sm font-semibold text-ink">Result</h2>
+          <span className="rounded-full border border-line bg-raised px-2.5 py-1 text-xs text-ink-3">
             {result.provider} / {result.model_name}
           </span>
         </div>
@@ -55,7 +55,7 @@ export function VisionResultPanel({ result }: { result: LLMVisionAssessment }) {
             confidence is a separate, plain-text categorical value below. */}
         <div className="mt-3">
           <IndicatorBand score={result.risk_score} verdict={result.risk_level} />
-          <p className="mt-1 text-xs text-text-muted">Uncalibrated. Not a probability, and not comparable between pupils.</p>
+          <p className="mt-1 text-xs text-ink-3">Uncalibrated. Not a probability, and not comparable between pupils.</p>
         </div>
         <div className="mt-2">
           <ConfidenceMeter value={result.confidence} />
@@ -76,10 +76,10 @@ export function VisionResultPanel({ result }: { result: LLMVisionAssessment }) {
 
         <div className="mt-4 flex flex-col gap-4">
           <StringList items={result.observations} title="Observations" emptyText="No specific observations returned." />
-          <div className="border-t border-border pt-4">
+          <div className="border-t border-line pt-4">
             <StringList items={result.possible_indicators} title="Possible indicators" emptyText="None flagged." />
           </div>
-          <div className="border-t border-border pt-4">
+          <div className="border-t border-line pt-4">
             <StringList items={result.limitations} title="Limitations" />
           </div>
         </div>

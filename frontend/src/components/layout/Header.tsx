@@ -18,14 +18,14 @@ export function Header() {
   const dashboardLinkLabel = profile?.status === "active" ? "Dashboard" : "Account status";
 
   return (
-    <header className="relative z-20 w-full border-b border-border bg-surface px-6 py-4">
+    <header className="relative z-20 w-full border-b border-line bg-surface px-6 py-4">
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
         <Link
           to="/"
-          className="flex flex-col rounded no-underline transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="flex flex-col rounded no-underline transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig"
         >
-          <span className="font-semibold text-text-primary">Early Risk Assessment System</span>
-          <span className="text-xs text-text-muted">for Learning Disabilities &middot; SDG 4</span>
+          <span className="font-semibold text-ink">Early Risk Assessment System</span>
+          <span className="text-xs text-ink-3">for Learning Disabilities &middot; SDG 4</span>
         </Link>
         <nav className="flex items-center gap-4 text-sm">
           {user ? (
@@ -33,14 +33,14 @@ export function Header() {
               {profile && (
                 <Link
                   to="/dashboard"
-                  className="font-medium text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                  className="font-medium text-ink-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig rounded"
                 >
                   {dashboardLinkLabel}
                 </Link>
               )}
               <button
                 onClick={handleSignOut}
-                className="font-medium text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                className="font-medium text-ink-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig rounded"
               >
                 Log out
               </button>
@@ -49,7 +49,7 @@ export function Header() {
             <>
               <Link
                 to="/sign-in"
-                className="font-medium text-accent hover:text-accent/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                className="font-medium text-sig hover:text-sig/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig rounded"
               >
                 Practitioner sign in
               </Link>

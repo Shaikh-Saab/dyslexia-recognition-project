@@ -19,7 +19,7 @@ export function ErrorBanner({ message, onRetry, onDismiss }: ErrorBannerProps) {
           <button
             onClick={onDismiss}
             aria-label="Dismiss"
-            className="shrink-0 rounded text-flag hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="shrink-0 rounded text-flag hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig"
           >
             ×
           </button>
@@ -28,7 +28,7 @@ export function ErrorBanner({ message, onRetry, onDismiss }: ErrorBannerProps) {
       {onRetry && (
         <button
           onClick={onRetry}
-          className="mt-2 text-sm font-medium underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+          className="mt-2 text-sm font-medium underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig rounded"
         >
           Try again
         </button>

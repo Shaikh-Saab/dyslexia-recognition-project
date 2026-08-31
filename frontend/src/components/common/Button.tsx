@@ -7,10 +7,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-accent text-accent-foreground hover:bg-accent/90 disabled:bg-accent/40",
+  primary: "bg-sig text-sig-foreground hover:bg-sig/90 disabled:bg-sig/40",
   secondary:
-    "bg-surface text-text-primary border border-border hover:bg-surface-elevated disabled:text-text-muted disabled:hover:bg-surface",
-  ghost: "bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-elevated disabled:text-text-muted",
+    "bg-surface text-ink border border-line hover:bg-raised disabled:text-ink-3 disabled:hover:bg-surface",
+  ghost: "bg-transparent text-ink-2 hover:text-ink hover:bg-raised disabled:text-ink-3",
 };
 
 export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {
@@ -25,7 +25,7 @@ export function Button({ variant = "primary", className = "", ...props }: Button
       // Neutralised automatically under prefers-reduced-motion (index.css's
       // global transition-duration override) -- the 1px shift still
       // happens on press, just instantly instead of animated.
-      className={`min-h-11 px-5 py-2.5 rounded-lg font-medium text-sm transition-[color,background-color,translate] duration-[120ms] active:translate-y-px disabled:cursor-not-allowed disabled:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${variantClasses[variant]} ${className}`}
+      className={`min-h-11 px-5 py-2.5 rounded-lg font-medium text-sm transition-[color,background-color,translate] duration-[120ms] active:translate-y-px disabled:cursor-not-allowed disabled:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig focus-visible:ring-offset-2 focus-visible:ring-offset-base ${variantClasses[variant]} ${className}`}
       {...props}
     />
   );

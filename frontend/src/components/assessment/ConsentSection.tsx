@@ -22,8 +22,8 @@ export function ConsentSection({ ctaLabel, onSubmit }: ConsentSectionProps) {
   const [checked, setChecked] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-border bg-surface-elevated/80 p-8 backdrop-blur-md">
-      <h2 className="text-2xl font-bold text-text-primary">Before you continue</h2>
+    <div className="rounded-2xl border border-line bg-raised/80 p-8 backdrop-blur-md">
+      <h2 className="text-2xl font-bold text-ink">Before you continue</h2>
       <div className="mt-4 space-y-3 rounded-lg border border-line bg-raised p-4 text-sm text-ink-2">
         <p>
           This tool provides an <strong>AI-generated preliminary risk screening</strong>, based on handwriting
@@ -38,19 +38,19 @@ export function ConsentSection({ ctaLabel, onSubmit }: ConsentSectionProps) {
           default.
         </p>
       </div>
-      <label className="mt-6 flex items-start gap-2 text-sm text-text-secondary">
+      <label className="mt-6 flex items-start gap-2 text-sm text-ink-2">
         <input
           type="checkbox"
           checked={checked}
           onChange={(e) => setChecked(e.target.checked)}
-          className="mt-1 h-5 w-5 rounded border-border bg-surface text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="mt-1 h-5 w-5 rounded border-line bg-surface text-sig focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig"
         />
         I understand this is not a diagnosis, and I consent to submitting a sample for AI-based screening.
       </label>
       <Button className="mt-6 self-start" disabled={!checked} onClick={onSubmit}>
         {ctaLabel}
       </Button>
-      {!checked && <p className="mt-2 text-xs text-text-muted">Check the box above to enable the {ctaLabel} button.</p>}
+      {!checked && <p className="mt-2 text-xs text-ink-3">Check the box above to enable the {ctaLabel} button.</p>}
     </div>
   );
 }

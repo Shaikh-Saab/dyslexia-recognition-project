@@ -198,8 +198,8 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
       // observer's first (always-asynchronous) callback fires.
       const drawStaticFrame = () => {
         const { width, height } = dimensionsRef.current;
-        const backgroundColor = readTokenColor("--color-background", "#0a0b0f");
-        const nodeChannels = hexToRgbChannels(readTokenColor("--color-text-primary", "#f2f3f5"));
+        const backgroundColor = readTokenColor("--color-base", "#0a0b0f");
+        const nodeChannels = hexToRgbChannels(readTokenColor("--color-ink", "#f2f3f5"));
 
         ctx.fillStyle = backgroundColor;
         ctx.fillRect(0, 0, width, height);
@@ -288,9 +288,9 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
         const pointer = pointerRef.current;
         const config = configRef.current;
 
-        const backgroundColor = readTokenColor("--color-background", "#0a0b0f");
-        const nodeChannels = hexToRgbChannels(readTokenColor("--color-text-primary", "#f2f3f5"));
-        const accentChannels = hexToRgbChannels(readTokenColor("--color-accent", "#6d7bf7"));
+        const backgroundColor = readTokenColor("--color-base", "#0a0b0f");
+        const nodeChannels = hexToRgbChannels(readTokenColor("--color-ink", "#f2f3f5"));
+        const accentChannels = hexToRgbChannels(readTokenColor("--color-sig", "#6d7bf7"));
 
         ctx.fillStyle = backgroundColor;
         ctx.fillRect(0, 0, width, height);
@@ -435,7 +435,7 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
       <div
         ref={containerRef}
         aria-hidden="true"
-        className={`pointer-events-none select-none overflow-hidden bg-background ${className}`}
+        className={`pointer-events-none select-none overflow-hidden bg-base ${className}`}
       >
         <canvas ref={canvasRef} className="block h-full w-full" />
       </div>

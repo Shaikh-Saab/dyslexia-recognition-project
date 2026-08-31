@@ -13,8 +13,8 @@ export function IndicatorList({ indicators, title }: { indicators: IndicatorDeta
 
   return (
     <div>
-      <h3 className="mb-2 text-sm font-semibold text-text-secondary">{title}</h3>
-      <div className="rounded-xl border border-border bg-background px-4 py-8">
+      <h3 className="mb-2 text-sm font-semibold text-ink-2">{title}</h3>
+      <div className="rounded-xl border border-line bg-base px-4 py-8">
         <CircularCarousel items={items} autoPlayInterval={5000} />
       </div>
     </div>

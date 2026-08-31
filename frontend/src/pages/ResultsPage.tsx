@@ -25,8 +25,8 @@ const MODEL_STATUS_LABELS: Record<string, string> = {
 // of value each pathway returns, not an inconsistency to unify later.
 function ModelConfidence({ value }: { value: number }) {
   return (
-    <p className="text-xs text-text-muted">
-      Model confidence: <span className="font-medium text-text-secondary">{Math.round(value * 100)}%</span>
+    <p className="text-xs text-ink-3">
+      Model confidence: <span className="font-medium text-ink-2">{Math.round(value * 100)}%</span>
     </p>
   );
 }
@@ -46,7 +46,7 @@ function ResultsBackdrop() {
       </Suspense>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-background/10 via-background/35 to-background/60"
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-base/10 via-base/35 to-base/60"
       />
     </>
   );
@@ -66,7 +66,7 @@ export function ResultsPage() {
       <div className="relative flex flex-1 flex-col">
         <ResultsBackdrop />
         <div className="relative z-10 mx-auto flex max-w-2xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-          <p className="text-text-secondary">No result to show yet.</p>
+          <p className="text-ink-2">No result to show yet.</p>
           <Button className="mt-4" onClick={() => navigate("/input")}>
             Start an assessment
           </Button>
@@ -90,7 +90,7 @@ export function ResultsPage() {
           aria-atomic="true"
         >
           <div>
-            <h1 className="text-2xl font-bold text-text-primary">Assessment Result</h1>
+            <h1 className="text-2xl font-bold text-ink">Assessment Result</h1>
           </div>
 
           {/* Non-blocking: the result above renders regardless of whether
@@ -130,7 +130,7 @@ export function ResultsPage() {
         aria-atomic="true"
       >
         <div>
-          <h1 className="text-2xl font-bold text-text-primary">Assessment Result</h1>
+          <h1 className="text-2xl font-bold text-ink">Assessment Result</h1>
           <div className="mt-3 flex items-center gap-3">
             <RiskLevelBadge level={result.risk_level} />
           </div>
@@ -142,13 +142,13 @@ export function ResultsPage() {
         <ExplanationPanel explanation={result.fusion_explanation} />
 
         {result.handwriting && (
-          <section className="rounded-lg border border-border bg-surface p-4">
+          <section className="rounded-lg border border-line bg-surface p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-text-primary">Handwriting Analysis</h2>
-              <span className="text-xs text-text-muted">{MODEL_STATUS_LABELS[result.handwriting.model_status]}</span>
+              <h2 className="text-sm font-semibold text-ink">Handwriting Analysis</h2>
+              <span className="text-xs text-ink-3">{MODEL_STATUS_LABELS[result.handwriting.model_status]}</span>
             </div>
             <RiskLevelBadge level={result.handwriting.risk_level} />
-            <p className="mt-2 text-xs text-text-muted">
+            <p className="mt-2 text-xs text-ink-3">
               Model predicted class: <span className="font-mono">{result.handwriting.predicted_class}</span>
             </p>
             <div className="mt-3">
@@ -161,10 +161,10 @@ export function ResultsPage() {
         )}
 
         {result.text && (
-          <section className="rounded-lg border border-border bg-surface p-4">
+          <section className="rounded-lg border border-line bg-surface p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-text-primary">Text Analysis</h2>
-              <span className="text-xs text-text-muted">{MODEL_STATUS_LABELS[result.text.model_status]}</span>
+              <h2 className="text-sm font-semibold text-ink">Text Analysis</h2>
+              <span className="text-xs text-ink-3">{MODEL_STATUS_LABELS[result.text.model_status]}</span>
             </div>
             <RiskLevelBadge level={result.text.risk_level} />
             <div className="mt-3">

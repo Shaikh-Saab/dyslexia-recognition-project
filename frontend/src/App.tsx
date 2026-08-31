@@ -47,10 +47,10 @@ function RequireConsent({ children }: { children: ReactNode }) {
 
 function AppShell() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-base">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-sig focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-sig-foreground"
       >
         Skip to content
       </a>

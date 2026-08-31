@@ -62,6 +62,41 @@ interface IntensityConfig {
   nodeBoost: number;
 }
 
+// 2026-08-31: each node used to breathe on its own randomized sine phase
+// (pulsePhase, below) regardless of the cursor -- every node in the
+// lattice independently growing/shrinking by up to this many pixels,
+// forever, is exactly the "parts of the mesh far from the cursor animate
+// on their own" effect this constant now controls. 0 means fully still
+// until the cursor actually disturbs a node; try 0.0625 (a quarter of the
+// original 0.25) for a much-reduced version instead of none. This is the
+// only place in the render loop where a node's own state changes without
+// the cursor or a shockwave touching it -- at 0, the stillAnimating check
+// further down render() can genuinely detect "nothing is happening" and
+// let the loop go idle;
+// at any nonzero value, every node is permanently mid-motion, so the loop
+// always has real work to do and idling never triggers. That trade-off is
+// inherent, not a bug: visible perpetual drift and an idling loop are
+// mutually exclusive by definition.
+const IDLE_NODE_DRIFT_AMPLITUDE = 0;
+
+// 2026-08-31: a second, independent source of cursor-unrelated deformation,
+// separate from IDLE_NODE_DRIFT_AMPLITUDE above -- every few frames (see
+// pulseChance in each IntensityConfig below), a shockwave spawns from a
+// RANDOM node and ripples outward across the mesh, regardless of where the
+// cursor is or whether it's moving at all. This turned out to be the
+// dominant reason the loop could never idle: an isolated simulation of a
+// single node's own spring/damping physics confirms velocity genuinely
+// converges to zero within 2-3 seconds on its own, but with this spawner
+// live, some part of the mesh is essentially always mid-ripple, so
+// "nothing is happening" was never actually true. False matches "the
+// deformation should come from my cursor and nothing else" literally, and
+// is what lets the idle optimization engage during ordinary, static use --
+// not just in the narrow instant the cursor happens to be mid-transit. Set
+// true to restore the original always-on ambient atmosphere effect (the
+// mesh will then never fully idle, by design, same trade-off as a nonzero
+// drift amplitude above).
+const AMBIENT_SHOCKWAVES_ENABLED = false;
+
 // "full" is tuned for the Home hero, which backs its body text with
 // translucent panels (see LandingPage.tsx) -- it assumes that protection
 // and is brighter than is safe for unprotected body copy elsewhere.
@@ -128,6 +163,10 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
     const isIntersectingRef = useRef(true);
     const isTabVisibleRef = useRef(true);
     const isRunningRef = useRef(true);
+    // Populated by the render-loop effect below; lets the imperative handle
+    // (pulse/setRunning) restart a paused loop -- pushing a shockwave or
+    // flipping setRunning(true) while idle must not silently do nothing.
+    const wakeLoopRef = useRef<() => void>(() => {});
 
     const nodesRef = useRef<MatrixNode[]>([]);
     const shockwavesRef = useRef<Shockwave[]>([]);
@@ -177,9 +216,11 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
           maxRadius: Math.max(width, height) * 0.85,
           power: 1.2,
         });
+        wakeLoopRef.current();
       },
       setRunning: (running: boolean) => {
         isRunningRef.current = running;
+        if (running) wakeLoopRef.current();
       },
     }));
 
@@ -231,6 +272,19 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
 
           if (prefersReducedMotion) {
             drawStaticFrame();
+          } else {
+            // buildLattice() runs asynchronously relative to the render
+            // loop's own first frame (ResizeObserver callbacks fire on a
+            // later tick than the initial requestAnimationFrame scheduled
+            // on mount) -- without this, that first frame can render
+            // against an empty nodesRef.current, correctly find nothing to
+            // animate, and idle immediately, leaving the canvas blank
+            // until the cursor first moves. Also covers a real window
+            // resize landing after the loop had already gone idle: the
+            // freshly-rebuilt lattice needs one guaranteed redraw rather
+            // than waiting on the next pointer move. wake() is a no-op if
+            // the loop is already running.
+            wakeLoopRef.current();
           }
         }
       });
@@ -272,6 +326,13 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
 
       let animId = 0;
       let lastTime = performance.now();
+      // Whether a frame is currently scheduled. The isRunning/isIntersecting/
+      // isTabVisible branch just below has its own, separate reason to keep
+      // polling (waiting to become visible/running again) and always
+      // re-schedules regardless of this flag -- untouched, not what this is
+      // for. This only turns false once the field has genuinely settled
+      // (see stillAnimating below), and wake() is what starts it again.
+      let loopActive = true;
 
       const render = (now: number) => {
         const dt = Math.min((now - lastTime) / 1000, 0.033);
@@ -306,6 +367,9 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
 
         const SPRING_K = 26;
         const DAMPING = 0.85;
+        // Tracked during the same pass that already visits every node --
+        // no separate scan needed to decide whether to idle afterward.
+        let anyNodeInMotion = false;
 
         for (const n of nodes) {
           n.pulsePhase += dt * 3.2;
@@ -349,9 +413,25 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
           n.y += n.vy * dt * 60;
 
           n.tension = Math.max(0, n.tension - dt * 0.9);
+
+          // Deliberately velocity-only: tension is a cosmetic glow value,
+          // not actual pixel movement. While the pointer rests stationary
+          // within pointerRadius of a node, tension gets re-boosted every
+          // single frame (the decay above is far slower than the boost a
+          // few lines up), so it would stay pinned near its ceiling
+          // indefinitely even after the node's position has fully
+          // converged to a stable, motionless equilibrium -- gating on it
+          // here would mean a merely-stationary (not moved-away) cursor
+          // can never let the loop idle. Velocity genuinely settles to
+          // ~0 under the spring/damping above regardless of whether the
+          // pointer is still nearby, so it alone is the correct "is
+          // anything actually moving" signal.
+          if (Math.abs(n.vx) > 0.001 || Math.abs(n.vy) > 0.001) {
+            anyNodeInMotion = true;
+          }
         }
 
-        if (Math.random() < config.pulseChance * dt * 30) {
+        if (AMBIENT_SHOCKWAVES_ENABLED && Math.random() < config.pulseChance * dt * 30) {
           const idx = Math.floor(Math.random() * nodes.length);
           shockwaves.push({
             x: nodes[idx]?.x ?? 0,
@@ -387,7 +467,7 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
 
           const currentRadius = isNear
             ? n.radius * 2.2 + n.tension * 1.5
-            : n.radius + Math.sin(n.pulsePhase) * 0.25;
+            : n.radius + Math.sin(n.pulsePhase) * IDLE_NODE_DRIFT_AMPLITUDE;
 
           if (isNear || n.tension > 0.1) {
             ctx.fillStyle = `rgba(${accentChannels}, ${Math.min(config.haloCap, config.haloBase + n.tension * config.haloSlope)})`;
@@ -405,30 +485,78 @@ export const HeroBackdrop = forwardRef<HeroBackdropHandle, HeroBackdropProps>(
           ctx.fill();
         }
 
+        // Idle when there's genuinely nothing left to animate: no
+        // shockwaves in flight, no node still easing back toward rest, and
+        // no perpetual per-node drift (IDLE_NODE_DRIFT_AMPLITUDE > 0 would
+        // mean there always is, by design -- see its own comment). Draws
+        // this fully-settled frame, then simply stops scheduling more -- a
+        // motionless canvas has no business redrawing an unchanging image
+        // 40 times a second. wake() (below) restarts it the instant the
+        // cursor actually disturbs something again.
+        const stillAnimating = IDLE_NODE_DRIFT_AMPLITUDE > 0 || shockwaves.length > 0 || anyNodeInMotion;
+        if (!stillAnimating) {
+          loopActive = false;
+          return;
+        }
+
         animId = requestAnimationFrame(render);
       };
 
+      const wake = () => {
+        if (loopActive) return;
+        loopActive = true;
+        lastTime = performance.now(); // avoid a large dt on the first frame back
+        animId = requestAnimationFrame(render);
+      };
+      wakeLoopRef.current = wake;
+
       animId = requestAnimationFrame(render);
-      return () => cancelAnimationFrame(animId);
-    }, [prefersReducedMotion]);
 
-    // The container is `pointer-events-none` (it must never intercept clicks
-    // meant for real UI above it), which also means it's invisible to hit
-    // testing -- a React onMouseMove prop here would simply never fire. A
-    // window-level listener tracks the cursor regardless of what's on top.
-    useEffect(() => {
-      if (prefersReducedMotion) return;
-
+      // The container is `pointer-events-none` (it must never intercept
+      // clicks meant for real UI above it), which also means it's
+      // invisible to hit testing -- a React onMouseMove prop here would
+      // simply never fire. A window-level listener tracks the cursor
+      // regardless of what's on top. Merged into this same effect (rather
+      // than a separate one, as before) specifically so it can call wake()
+      // directly instead of needing its own ref plumbing to reach it.
       const handlePointerMove = (event: PointerEvent) => {
         const container = containerRef.current;
         if (!container) return;
         const rect = container.getBoundingClientRect();
         pointerRef.current.x = event.clientX - rect.left;
         pointerRef.current.y = event.clientY - rect.top;
+        wake();
       };
-
       window.addEventListener("pointermove", handlePointerMove);
-      return () => window.removeEventListener("pointermove", handlePointerMove);
+
+      // Without this, the pointer's last in-page coordinate never clears --
+      // pointerRef.current simply stays wherever it was when pointermove
+      // last fired. If the cursor exits the browser viewport entirely
+      // (easily the most common "demo left alone" case: the mouse isn't
+      // touching the window at all), any node that was near that stale
+      // coordinate would keep receiving repulsion force and tension
+      // top-ups forever, so it would neither return to its true rest
+      // position nor let the loop idle. `mouseleave` on `document`
+      // reliably fires only when the pointer truly leaves the viewport
+      // (unlike `mouseout`, which also bubbles for element-to-element
+      // boundaries within the page), so moving across ordinary page
+      // content never triggers this. Restoring the original off-canvas
+      // resting coordinate (matching pointerRef's own initial value)
+      // lets the spring pull every disturbed node the rest of the way
+      // home, then wake() ensures those final easing frames actually run.
+      const handlePointerLeave = () => {
+        pointerRef.current.x = -2000;
+        pointerRef.current.y = -2000;
+        wake();
+      };
+      document.addEventListener("mouseleave", handlePointerLeave);
+
+      return () => {
+        cancelAnimationFrame(animId);
+        window.removeEventListener("pointermove", handlePointerMove);
+        document.removeEventListener("mouseleave", handlePointerLeave);
+        wakeLoopRef.current = () => {};
+      };
     }, [prefersReducedMotion]);
 
     return (

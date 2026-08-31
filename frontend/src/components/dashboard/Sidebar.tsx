@@ -1,12 +1,24 @@
-import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ClipboardList, LayoutDashboard, Network, Settings, Users, type LucideIcon } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { useDashboardResource } from "../../hooks/useDashboardResource";
 import { getOverviewStats, getScreeningsCount } from "../../lib/dashboardData";
 import { cn, getInitials } from "../../lib/utils";
 
-function padCount(n: number | null): string {
-  return n === null ? "--" : String(n).padStart(2, "0");
+interface CountDisplay {
+  text: string;
+  // Styled distinctly from both the loading dashes and a real number --
+  // "00" and "a count that failed to load" must not look identical. No
+  // retry affordance here (unlike LoadFailure elsewhere): there's no room
+  // for a button next to a nav item's count, so the failed state is purely
+  // informational -- navigating away and back retries it naturally.
+  failed?: boolean;
+}
+
+function formatCount(data: number | null, error: boolean): CountDisplay {
+  if (error) return { text: "—", failed: true };
+  if (data === null) return { text: "--" };
+  return { text: String(data).padStart(2, "0") };
 }
 
 interface NavItemProps {
@@ -14,7 +26,7 @@ interface NavItemProps {
   end?: boolean;
   icon: LucideIcon;
   label: string;
-  count?: string;
+  count?: CountDisplay;
 }
 
 function NavItem({ to, end, icon: Icon, label, count }: NavItemProps) {
@@ -34,7 +46,14 @@ function NavItem({ to, end, icon: Icon, label, count }: NavItemProps) {
           {isActive && <span className="absolute inset-y-0 left-0 w-[2px] bg-sig" aria-hidden="true" />}
           <Icon className={cn("size-4", isActive ? "text-sig" : "text-ink-3")} aria-hidden="true" />
           <span className="flex-1">{label}</span>
-          {count !== undefined && <span className="font-mono text-[11px] text-ink-3">{count}</span>}
+          {count && (
+            <span
+              className={cn("font-mono text-[11px]", count.failed ? "text-flag" : "text-ink-3")}
+              title={count.failed ? "Couldn't load this count" : undefined}
+            >
+              {count.text}
+            </span>
+          )}
         </>
       )}
     </NavLink>
@@ -44,28 +63,17 @@ function NavItem({ to, end, icon: Icon, label, count }: NavItemProps) {
 // Sidebar counts are fetched here, not passed as constants: Overview shows
 // the unreviewed backlog (getOverviewStats().awaitingReview), Screenings
 // shows the all-time total (getScreeningsCount()) -- both real queries
-// through the data layer, both RLS-scoped to the caller's school. Staff
-// and Settings have no count per spec.
+// through the data layer, both RLS-scoped to the caller's school, and both
+// independent of OverviewPage's own separate calls to the same functions
+// (a failure here doesn't imply one there, or vice versa). Staff and
+// Settings have no count per spec.
 //
 // Below 980px this is hidden entirely (see the min-[980px]:flex below) --
 // a mobile nav is out of scope for this task.
 export function Sidebar() {
   const { profile } = useAuth();
-  const [unreviewedCount, setUnreviewedCount] = useState<number | null>(null);
-  const [totalCount, setTotalCount] = useState<number | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    getOverviewStats().then((stats) => {
-      if (!cancelled) setUnreviewedCount(stats.awaitingReview);
-    });
-    getScreeningsCount().then((count) => {
-      if (!cancelled) setTotalCount(count);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { data: stats, error: statsError } = useDashboardResource(getOverviewStats);
+  const { data: totalCount, error: totalCountError } = useDashboardResource(getScreeningsCount);
 
   const displayName = profile?.fullName || profile?.username || "";
 
@@ -83,8 +91,19 @@ export function Sidebar() {
       </Link>
 
       <nav className="flex flex-1 flex-col gap-1 p-3">
-        <NavItem to="/dashboard" end icon={LayoutDashboard} label="Overview" count={padCount(unreviewedCount)} />
-        <NavItem to="/dashboard/screenings" icon={ClipboardList} label="Screenings" count={padCount(totalCount)} />
+        <NavItem
+          to="/dashboard"
+          end
+          icon={LayoutDashboard}
+          label="Overview"
+          count={formatCount(stats?.awaitingReview ?? null, statsError)}
+        />
+        <NavItem
+          to="/dashboard/screenings"
+          icon={ClipboardList}
+          label="Screenings"
+          count={formatCount(totalCount, totalCountError)}
+        />
         {/* Hidden, not disabled, for non-Administrators -- route itself is
             also guarded (RequireRole in App.tsx), a hidden link alone is
             not access control. */}

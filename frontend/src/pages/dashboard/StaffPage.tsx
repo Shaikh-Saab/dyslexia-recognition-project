@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "../../components/common/Button";
 import { Chip, type ChipTone } from "../../components/shared/Chip";
+import { LoadFailure } from "../../components/shared/LoadFailure";
 import { useAuth, type AccountStatus, type StaffRole } from "../../context/AuthContext";
 import { getStaff, updateStaffMember, type StaffMember } from "../../lib/dashboardData";
 import { getInitials } from "../../lib/utils";
@@ -186,12 +187,7 @@ export function StaffPage() {
 
       <div className="card-surface p-5">
         {error ? (
-          <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
-            <p className="text-body text-ink-2">Couldn't load this.</p>
-            <Button variant="ghost" onClick={() => setReloadToken((t) => t + 1)}>
-              Try again
-            </Button>
-          </div>
+          <LoadFailure onRetry={() => setReloadToken((t) => t + 1)} />
         ) : !staff ? (
           <div className="flex flex-col gap-2" aria-hidden="true">
             {Array.from({ length: 4 }, (_, i) => (

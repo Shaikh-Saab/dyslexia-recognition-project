@@ -6,6 +6,7 @@ import { ScreeningDrawer } from "../../components/dashboard/ScreeningDrawer";
 import { Chip } from "../../components/shared/Chip";
 import { ConfidenceMeter } from "../../components/shared/ConfidenceMeter";
 import { IndicatorBand } from "../../components/shared/IndicatorBand";
+import { LoadFailure } from "../../components/shared/LoadFailure";
 import {
   getScreenings,
   type Screening,
@@ -115,12 +116,7 @@ export function ScreeningsPage() {
 
       <div className="card-surface p-5">
         {error ? (
-          <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
-            <p className="text-body text-ink-2">Couldn't load this.</p>
-            <Button variant="ghost" onClick={() => setReloadToken((t) => t + 1)}>
-              Try again
-            </Button>
-          </div>
+          <LoadFailure onRetry={() => setReloadToken((t) => t + 1)} />
         ) : !screenings ? (
           <div className="flex flex-col gap-2" aria-hidden="true">
             {Array.from({ length: 5 }, (_, i) => (

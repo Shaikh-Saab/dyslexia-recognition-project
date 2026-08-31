@@ -1,23 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/common/Button";
 import { ScreeningDrawer } from "../../components/dashboard/ScreeningDrawer";
 import { ConfidenceMeter } from "../../components/shared/ConfidenceMeter";
 import { Chip } from "../../components/shared/Chip";
 import { IndicatorBand } from "../../components/shared/IndicatorBand";
+import { LoadFailure } from "../../components/shared/LoadFailure";
 import { StatTile } from "../../components/shared/StatTile";
 import { Trend } from "../../components/shared/Trend";
+import { useDashboardResource } from "../../hooks/useDashboardResource";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
-import {
-  getConfidenceAndFlagSummary,
-  getOverviewStats,
-  getReviewQueue,
-  getWeeklyTrend,
-  type ConfidenceAndFlagSummary,
-  type OverviewStats,
-  type Screening,
-  type WeeklyTrendPoint,
-} from "../../lib/dashboardData";
+import { getConfidenceAndFlagSummary, getOverviewStats, getReviewQueue, getWeeklyTrend, type Screening } from "../../lib/dashboardData";
 import { getVerdictLabel } from "../../lib/verdictLabels";
 
 function formatDate(iso: string): string {
@@ -40,33 +33,27 @@ function LiveDot() {
 // Trend's empty state (12 weeks, all zero), and getConfidenceAndFlagSummary()
 // needs its own empty state below, reusing the original spec's
 // DomainProfile empty copy since it's replacing that slot and the message
-// ("no aggregate signal yet") applies just as well to this card.
+// ("no aggregate signal yet") applies just as well to this card. It's also
+// checked against a FAILED fetch for each of the four cards below
+// (FORCE_DASHBOARD_READ_FAILURES in dashboardData.ts) -- an empty school
+// and a failed request must never look the same. Each card here fails
+// independently: one failing must not blank the page.
 export function OverviewPage() {
   const navigate = useNavigate();
-  const [stats, setStats] = useState<OverviewStats | null>(null);
-  const [queue, setQueue] = useState<Screening[] | null>(null);
-  const [trend, setTrend] = useState<WeeklyTrendPoint[] | null>(null);
-  const [confidenceSummary, setConfidenceSummary] = useState<ConfidenceAndFlagSummary | null>(null);
+  const { data: stats, error: statsError, retry: retryStats } = useDashboardResource(getOverviewStats);
+  const {
+    data: queue,
+    setData: setQueue,
+    error: queueError,
+    retry: retryQueue,
+  } = useDashboardResource(getReviewQueue);
+  const { data: trend, error: trendError, retry: retryTrend } = useDashboardResource(getWeeklyTrend);
+  const {
+    data: confidenceSummary,
+    error: confidenceError,
+    retry: retryConfidence,
+  } = useDashboardResource(getConfidenceAndFlagSummary);
   const [openScreeningId, setOpenScreeningId] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    getOverviewStats().then((s) => {
-      if (!cancelled) setStats(s);
-    });
-    getReviewQueue().then((q) => {
-      if (!cancelled) setQueue(q);
-    });
-    getWeeklyTrend().then((t) => {
-      if (!cancelled) setTrend(t);
-    });
-    getConfidenceAndFlagSummary().then((c) => {
-      if (!cancelled) setConfidenceSummary(c);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const handleRunScreening = () => {
     // Straight to /input: RequireConsent (App.tsx) renders the consent
@@ -107,21 +94,27 @@ export function OverviewPage() {
           its own header -- see the "{n} open" chip, reading the same
           stats.awaitingReview value. These three tiles are now genuinely a
           matched set: all this week, no exceptions. */}
-      <div className="grid grid-cols-1 gap-[1px] bg-line-soft sm:grid-cols-3">
-        <StatTile label="Submitted" value={stats?.submitted ?? 0} caption="since Monday" loading={!stats} />
-        <StatTile
-          label="Suggest follow-up"
-          value={stats?.suggestFollowUp ?? 0}
-          caption="this week, one or more indicators"
-          loading={!stats}
-        />
-        <StatTile
-          label="Quality flags"
-          value={stats?.qualityFlags ?? 0}
-          caption="this week, sample unusable or degraded"
-          loading={!stats}
-        />
-      </div>
+      {statsError ? (
+        <div className="card-surface">
+          <LoadFailure onRetry={retryStats} />
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-[1px] bg-line-soft sm:grid-cols-3">
+          <StatTile label="Submitted" value={stats?.submitted ?? 0} caption="since Monday" loading={!stats} />
+          <StatTile
+            label="Suggest follow-up"
+            value={stats?.suggestFollowUp ?? 0}
+            caption="this week, one or more indicators"
+            loading={!stats}
+          />
+          <StatTile
+            label="Quality flags"
+            value={stats?.qualityFlags ?? 0}
+            caption="this week, sample unusable or degraded"
+            loading={!stats}
+          />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
         <div className="card-surface p-5">
@@ -129,15 +122,21 @@ export function OverviewPage() {
             <h2 className="text-heading-section font-bold text-ink">Last 12 weeks</h2>
             <LiveDot />
           </div>
-          <Trend
-            data={(trend ?? []).map((p) => ({ label: p.weekStart, value: p.submissions }))}
-            loading={!trend}
-          />
+          {trendError ? (
+            <LoadFailure onRetry={retryTrend} />
+          ) : (
+            <Trend
+              data={(trend ?? []).map((p) => ({ label: p.weekStart, value: p.submissions }))}
+              loading={!trend}
+            />
+          )}
         </div>
 
         <div className="card-surface p-5">
           <h2 className="text-heading-section font-bold text-ink">Confidence &amp; flags</h2>
-          {!confidenceSummary ? (
+          {confidenceError ? (
+            <LoadFailure onRetry={retryConfidence} />
+          ) : !confidenceSummary ? (
             <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
               {Array.from({ length: 4 }, (_, i) => (
                 <div key={i} className="h-5 w-full animate-pulse rounded-[2px] bg-raised" />
@@ -178,7 +177,9 @@ export function OverviewPage() {
           {queue && <Chip tone="sig">{queue.length} open</Chip>}
         </div>
 
-        {!queue ? (
+        {queueError ? (
+          <LoadFailure onRetry={retryQueue} />
+        ) : !queue ? (
           <div className="flex flex-col gap-2" aria-hidden="true">
             {Array.from({ length: 3 }, (_, i) => (
               <div key={i} className="h-12 w-full animate-pulse rounded-[2px] bg-raised" />

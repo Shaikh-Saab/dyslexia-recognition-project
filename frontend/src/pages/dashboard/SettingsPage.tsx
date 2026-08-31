@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Chip } from "../../components/shared/Chip";
+import { LoadFailure } from "../../components/shared/LoadFailure";
 import { useMotionPreference } from "../../context/MotionPreferenceContext";
+import { useDashboardResource } from "../../hooks/useDashboardResource";
 import { getCurrentModel } from "../../lib/dashboardData";
 
 type Retention = "discard" | "keep-30-days";
@@ -91,29 +93,30 @@ function MotionCard() {
   );
 }
 
-function ModelCard() {
-  const [model, setModel] = useState<string | null | undefined>(undefined);
+// Wraps getCurrentModel()'s own nullable success value (null = genuinely no
+// screenings yet, a real answer) so useDashboardResource's `data` slot --
+// itself null while loading -- can tell the two apart. Without this, "still
+// loading" and "loaded, no screenings yet" would collapse into the same
+// `null` and the loading skeleton would never render.
+async function fetchModelCard(signal?: AbortSignal): Promise<{ model: string | null }> {
+  return { model: await getCurrentModel(signal) };
+}
 
-  useEffect(() => {
-    let cancelled = false;
-    getCurrentModel().then((value) => {
-      if (!cancelled) setModel(value);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+function ModelCard() {
+  const { data, error, retry } = useDashboardResource(fetchModelCard);
 
   return (
     <div className="card-surface p-5">
       <h2 className="text-heading-section font-bold text-ink">Model</h2>
       <div className="mt-4">
-        {model === undefined ? (
+        {error ? (
+          <LoadFailure onRetry={retry} />
+        ) : !data ? (
           <div className="h-6 w-40 animate-pulse rounded-[2px] bg-raised" aria-hidden="true" />
-        ) : model === null ? (
+        ) : data.model === null ? (
           <p className="text-hint text-ink-3">No screenings yet -- the model in use will show here once one runs.</p>
         ) : (
-          <Chip>{model}</Chip>
+          <Chip>{data.model}</Chip>
         )}
       </div>
     </div>

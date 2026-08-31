@@ -201,10 +201,34 @@ function toScreeningWithSubmitter(row: ScreeningWithSubmitterRow): ScreeningWith
 const SCREENING_COLUMNS =
   "id, reference, verdict, score, confidence, inputs, flags, possible_indicators, observations, limitations, model, reviewed_at, reviewed_by, created_at";
 
-export async function getOverviewStats(): Promise<OverviewStats> {
+// TEMPORARY -- flip to true, reload the dashboard, and verify every one of
+// the six surfaces below (Overview's four cards, both Sidebar counts,
+// Settings' model chip) independently shows "Couldn't load this" / a
+// visibly-not-a-number sidebar count, rather than a quietly empty
+// dashboard. Set back to false (or delete this block and the six checks
+// that reference it) once verified -- never leave this true.
+const FORCE_DASHBOARD_READ_FAILURES = false;
+
+function throwIfForced(): void {
+  if (FORCE_DASHBOARD_READ_FAILURES) throw new Error("Forced failure (FORCE_DASHBOARD_READ_FAILURES)");
+}
+
+// 2026-08-31: this and the next five functions used to swallow a real
+// query error to an empty/zero value -- the exact shape that already
+// caused the get_staff() incident, just not yet reported here. A genuinely
+// empty school (no screenings yet) and a failed request both rendered as
+// "00" tiles / an empty queue / "no aggregate signal yet", indistinguishable
+// to the person looking at it. All six now throw on a real error instead,
+// same convention as getStaff()/getScreenings() -- callers are responsible
+// for a loading/empty/failed three-way state, not just loading/empty.
+export async function getOverviewStats(signal?: AbortSignal): Promise<OverviewStats> {
   if (!supabase) return EMPTY_OVERVIEW_STATS;
-  const { data, error } = await supabase.rpc("get_overview_stats").single().returns<OverviewStatsRow>();
-  if (error || !data) return EMPTY_OVERVIEW_STATS;
+  throwIfForced();
+  let query = supabase.rpc("get_overview_stats");
+  if (signal) query = query.abortSignal(signal);
+  const { data, error } = await query.single().returns<OverviewStatsRow>();
+  throwIfError(error, signal);
+  if (!data) throw new Error("get_overview_stats returned no row");
   return {
     submitted: Number(data.submitted),
     awaitingReview: Number(data.awaiting_review),
@@ -217,12 +241,16 @@ export async function getOverviewStats(): Promise<OverviewStats> {
 // getOverviewStats(), whose fields are either unreviewed-backlog or
 // current-week. A plain count-only select: RLS (screenings_select_school)
 // scopes it to the caller's school, and Postgres computes the count
-// server-side (count: "exact", head: true fetches no rows).
-export async function getScreeningsCount(): Promise<number> {
+// server-side (count: "exact", head: true fetches no rows). A real,
+// successful zero is a valid `count` value -- only `error` means failure.
+export async function getScreeningsCount(signal?: AbortSignal): Promise<number> {
   if (!supabase) return 0;
-  const { count, error } = await supabase.from("screenings").select("id", { count: "exact", head: true });
-  if (error || count === null) return 0;
-  return count;
+  throwIfForced();
+  let query = supabase.from("screenings").select("id", { count: "exact", head: true });
+  if (signal) query = query.abortSignal(signal);
+  const { count, error } = await query;
+  throwIfError(error, signal);
+  return count ?? 0;
 }
 
 // The model name shown on the Settings page's "Model" card. There is no
@@ -232,33 +260,34 @@ export async function getScreeningsCount(): Promise<number> {
 // display, this sources the name from the most recent real screening,
 // which is the actual model that most recently ran. RLS
 // (screenings_select_school, current_user_is_active()) scopes it exactly
-// like getScreeningsCount(). Returns null with zero screenings -- the card
-// shows its own empty state rather than a fabricated default.
-export async function getCurrentModel(): Promise<string | null> {
+// like getScreeningsCount(). maybeSingle() returns { data: null, error: null }
+// for a genuinely empty school (zero screenings, not a failure) -- only a
+// truthy `error` means the query itself failed.
+export async function getCurrentModel(signal?: AbortSignal): Promise<string | null> {
   if (!supabase) return null;
-  const { data, error } = await supabase
-    .from("screenings")
-    .select("model")
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle<{ model: string }>();
-  if (error || !data) return null;
-  return data.model;
+  throwIfForced();
+  let query = supabase.from("screenings").select("model").order("created_at", { ascending: false }).limit(1);
+  if (signal) query = query.abortSignal(signal);
+  const { data, error } = await query.maybeSingle<{ model: string }>();
+  throwIfError(error, signal);
+  return data?.model ?? null;
 }
 
 // Unreviewed records only, no staff-name join -- the Overview's queue
 // table doesn't show a submitter column (unlike the Screenings page's
 // table, which does -- see getScreenings below).
-export async function getReviewQueue(): Promise<Screening[]> {
+export async function getReviewQueue(signal?: AbortSignal): Promise<Screening[]> {
   if (!supabase) return [];
-  const { data, error } = await supabase
+  throwIfForced();
+  let query = supabase
     .from("screenings")
     .select(SCREENING_COLUMNS)
     .is("reviewed_at", null)
-    .order("created_at", { ascending: false })
-    .returns<ScreeningRow[]>();
-  if (error || !data) return [];
-  return data.map(toScreening);
+    .order("created_at", { ascending: false });
+  if (signal) query = query.abortSignal(signal);
+  const { data, error } = await query.returns<ScreeningRow[]>();
+  throwIfError(error, signal);
+  return (data ?? []).map(toScreening);
 }
 
 // Calls get_screening() (20260829000000), not a plain .select() -- a plain
@@ -396,20 +425,24 @@ export async function saveScreening(input: SaveScreeningInput): Promise<Screenin
   return toScreening(data);
 }
 
-export async function getWeeklyTrend(): Promise<WeeklyTrendPoint[]> {
+export async function getWeeklyTrend(signal?: AbortSignal): Promise<WeeklyTrendPoint[]> {
   if (!supabase) return [];
-  const { data, error } = await supabase.rpc("get_weekly_trend");
-  if (error || !data) return [];
+  throwIfForced();
+  let query = supabase.rpc("get_weekly_trend");
+  if (signal) query = query.abortSignal(signal);
+  const { data, error } = await query;
+  throwIfError(error, signal);
   return (data as WeeklyTrendRow[]).map((row) => ({ weekStart: row.week_start, submissions: Number(row.submissions) }));
 }
 
-export async function getConfidenceAndFlagSummary(): Promise<ConfidenceAndFlagSummary> {
+export async function getConfidenceAndFlagSummary(signal?: AbortSignal): Promise<ConfidenceAndFlagSummary> {
   if (!supabase) return EMPTY_CONFIDENCE_SUMMARY;
-  const { data, error } = await supabase
-    .rpc("get_confidence_and_flag_summary")
-    .single()
-    .returns<ConfidenceSummaryRow>();
-  if (error || !data) return EMPTY_CONFIDENCE_SUMMARY;
+  throwIfForced();
+  let query = supabase.rpc("get_confidence_and_flag_summary");
+  if (signal) query = query.abortSignal(signal);
+  const { data, error } = await query.single().returns<ConfidenceSummaryRow>();
+  throwIfError(error, signal);
+  if (!data) throw new Error("get_confidence_and_flag_summary returned no row");
   return {
     lowConfidence: Number(data.low_confidence),
     moderateConfidence: Number(data.moderate_confidence),

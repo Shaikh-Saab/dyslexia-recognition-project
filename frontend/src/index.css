@@ -117,12 +117,37 @@ body {
   html {
     scroll-behavior: auto;
   }
+  /* transition-duration alone, not animation-*: a transition is always
+     triggered by a state change (hover, focus, press) and has no
+     "infinite" concept -- forcing it near-zero just makes the correct end
+     state (focused, hovered, pressed) appear instantly instead of eased.
+     Nothing is lost. */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* 2026-08-31: this block used to also force animation-duration to
+     0.01ms and animation-iteration-count to 1 on every element, universal
+     selector included. That's correct for a one-shot decorative
+     animation, but this codebase has none -- every native CSS animation
+     in use (animate-spin, animate-pulse) is Tailwind's `infinite` variant,
+     used as a functional liveness signal. Forcing iteration-count to 1
+     collapsed "spin forever" into "complete one rotation in 0.01
+     milliseconds, then freeze" -- a spinner frozen mid-rotation looks like
+     a crashed process, not calm motion, and was the only signal a 90-
+     second request was still alive. Reduced motion means reducing
+     vestibular-triggering motion (parallax, large movement, autoplay) --
+     not deleting the only feedback an ongoing process has. Slowed here
+     instead, deliberately per-utility rather than via the same kind of
+     blanket rule that caused this: iteration-count is left alone
+     (infinite stays infinite), only the rotation speed changes. Tailwind's
+     animate-pulse needs no equivalent entry -- its default 2s opacity
+     cycle is already gentle enough that simply not forcing it to 1
+     iteration (as removing the block above already does) is sufficient. */
+  .animate-spin {
+    animation-duration: 3s;
   }
 }

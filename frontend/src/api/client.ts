@@ -20,6 +20,36 @@ async function handleResponse<T>(response: Response): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+// 2026-08-31: every assess/* call below used to be a plain fetch() with no
+// timeout at all -- a hung Gemini call (or any other backend hang) spun
+// forever, with no way out short of reloading the tab. This wraps every
+// one of them the same way, not just the pathway that got reported.
+// Deliberately a distinct mechanism from waitForBackendReady()'s own
+// 180s deadline above: that's a polling loop that expects individual
+// connection attempts to fail fast while the server is still starting, not
+// a single long-running request -- wrapping it in this too would fight
+// its own retry cadence.
+const ASSESS_TIMEOUT_MS = 90000;
+
+async function fetchWithTimeout(input: string, init: RequestInit): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), ASSESS_TIMEOUT_MS);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } catch (err) {
+    // Distinguishing "we gave up waiting" from a genuine network failure
+    // (DNS, connection refused, ...) by whether OUR controller fired, not
+    // by inspecting the thrown error's shape -- more reliable across fetch
+    // implementations, same reasoning as dashboardData.ts's throwIfError().
+    if (controller.signal.aborted) {
+      throw new Error("This is taking longer than expected. The model may be slow to respond right now.");
+    }
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 const HEALTH_POLL_INTERVAL_MS = 1000;
 // CNN + DistilBERT + EasyOCR all load into memory on every fresh backend
 // process start (not just downloaded once) -- on CPU-only hardware that
@@ -64,7 +94,7 @@ export async function waitForBackendReady(): Promise<void> {
 export async function postHandwriting(file: File): Promise<HandwritingAssessmentResponse> {
   const formData = new FormData();
   formData.append("file", file);
-  const response = await fetch(`${API_BASE_URL}/assess/handwriting`, {
+  const response = await fetchWithTimeout(`${API_BASE_URL}/assess/handwriting`, {
     method: "POST",
     body: formData,
   });
@@ -77,7 +107,7 @@ export async function postHandwriting(file: File): Promise<HandwritingAssessment
 export async function postHandwritingLlm(file: File): Promise<LLMVisionAssessment> {
   const formData = new FormData();
   formData.append("file", file);
-  const response = await fetch(`${API_BASE_URL}/assess/handwriting-llm`, {
+  const response = await fetchWithTimeout(`${API_BASE_URL}/assess/handwriting-llm`, {
     method: "POST",
     body: formData,
   });
@@ -91,7 +121,7 @@ export async function postHandwritingLlm(file: File): Promise<LLMVisionAssessmen
 export async function postVision(file: File): Promise<LLMVisionAssessment> {
   const formData = new FormData();
   formData.append("file", file);
-  const response = await fetch(`${API_BASE_URL}/assess/vision`, {
+  const response = await fetchWithTimeout(`${API_BASE_URL}/assess/vision`, {
     method: "POST",
     body: formData,
   });
@@ -99,7 +129,7 @@ export async function postVision(file: File): Promise<LLMVisionAssessment> {
 }
 
 export async function postText(text: string): Promise<TextAssessmentResponse> {
-  const response = await fetch(`${API_BASE_URL}/assess/text`, {
+  const response = await fetchWithTimeout(`${API_BASE_URL}/assess/text`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text }),
@@ -111,7 +141,7 @@ export async function postCombined(file: File | null, text: string | null): Prom
   const formData = new FormData();
   if (file) formData.append("file", file);
   if (text) formData.append("text", text);
-  const response = await fetch(`${API_BASE_URL}/assess/combined`, {
+  const response = await fetchWithTimeout(`${API_BASE_URL}/assess/combined`, {
     method: "POST",
     body: formData,
   });

@@ -118,10 +118,44 @@ export function ScreeningDrawer({ screeningId, onClose, onReviewed }: ScreeningD
     return () => cancelAnimationFrame(raf);
   }, [screeningId, prefersReducedMotion]);
 
+  // Escape closes; Tab/Shift+Tab is trapped inside the panel. Without the
+  // trap, tabbing past the last control (or back past the first) lands on
+  // whatever's behind the overlay -- the underlying table is still live in
+  // the DOM, just visually covered, so a keyboard user could reach and
+  // activate rows/buttons they can't see. Queried fresh on every keypress
+  // rather than cached once, since the panel's content genuinely changes
+  // (loading skeleton -> loaded ResultCard with its own action buttons, or
+  // the load-failed card's single "Close" button) and a stale element list
+  // would silently stop trapping correctly after that swap.
   useEffect(() => {
     if (!screeningId) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) {
+        e.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", handleKey);
     return () => document.removeEventListener("keydown", handleKey);

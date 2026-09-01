@@ -93,6 +93,7 @@ export function ScreeningsPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search by record, reference, or staff name"
+            aria-label="Search screenings"
             className="w-full rounded-control border border-line bg-raised py-2 pl-9 pr-3 text-small text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig"
           />
         </div>

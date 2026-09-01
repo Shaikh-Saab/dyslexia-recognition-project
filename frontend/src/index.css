@@ -12,11 +12,38 @@
 
   --color-ink: #e8ebef;
   --color-ink-2: #a2abb5;
-  --color-ink-3: #69727c;
+  /* 2026-08-31: was #69727c (4.01:1 on base, 3.78 on surface, 3.50 on
+     raised) -- failed WCAG AA (4.5:1) as body text everywhere it's used,
+     which is most secondary/hint text app-wide. Same hue and saturation
+     (H212/S8%), lightness raised 44.9%->52.5% -- the palette isn't
+     recolored, just re-tuned. Now 5.16/4.87/4.51 on base/surface/raised
+     respectively (raised is the binding constraint, since it's the
+     lightest of the three). Checked against --color-ink-2 too so the text
+     hierarchy survives the lift: ink-2 stays at 7.35:1 on raised vs. this
+     token's 4.51:1 -- still a clear step down, not a collision. */
+  --color-ink-3: #7c8690;
 
   --color-sig: #7b96d4;
-  --color-sig-dim: #2c3750;
-  --color-sig-foreground: #ffffff;
+  /* 2026-08-31: was #2c3750 (text-sig on this background measured 4.04:1,
+     failing AA). Same hue/saturation (H222/S29%), lightness darkened
+     24.3%->20.4% rather than touching --color-sig itself (which is a live
+     text/icon/ring color elsewhere, already passing AA there -- darkening
+     it to fix this one pairing would have meant re-verifying all of
+     those). Now 4.61:1. ink-on-this-background, already strong, improves
+     further (9.92 -> 11.33). */
+  --color-sig-dim: #252e43;
+  /* 2026-08-31: was #ffffff -- white on --color-sig measured 2.93:1,
+     failing AA badly (this is Button.tsx's primary variant and the
+     skip-link's focus state, so effectively every primary CTA in the
+     app). Darkening the text rather than lightening --color-sig for the
+     same reason as sig-dim above: --color-sig is load-bearing as text/
+     icon/ring color elsewhere. Reuses the existing --color-void token
+     rather than inventing a new hex -- near-black on this periwinkle
+     reads as a deliberate pairing, not a patch, and it's 6.86:1 (hover
+     state bg-sig/90 improves further, to 5.73). Disabled state
+     (bg-sig/40) is untouched on purpose -- WCAG 1.4.3 excludes inactive
+     UI components. */
+  --color-sig-foreground: var(--color-void);
   --color-pulse: #6fc7be;
   --color-pulse-dim: #1e3a38;
   --color-flag: #c2974e;

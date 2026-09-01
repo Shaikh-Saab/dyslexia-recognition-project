@@ -116,26 +116,44 @@ export function CircularCarousel({
         role="region"
         aria-label="Circular carousel"
         aria-roledescription="carousel"
-        className={cn("flex flex-col gap-4 outline-none", className)}
+        // 2026-08-31: outline-none alone left this, the one tabIndex={0}
+        // stop on the whole widget, with zero visible focus indicator --
+        // confirmed live (diffed focused vs. a never-focused baseline, not
+        // just "is any box-shadow present", since the option cards below
+        // already carry a permanent decorative one). Matches the ring
+        // style this component's own prev/next buttons already use.
+        className={cn(
+          "flex flex-col gap-4 outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-2xl",
+          className,
+        )}
       >
-        {items.map((item, i) => (
-          <div
-            key={item.id}
-            role="option"
-            aria-selected={i === activeIndex}
-            className="flex flex-col items-start justify-between rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-800/90 to-zinc-900/90 p-4 backdrop-blur-sm"
-          >
-            {item.tag && (
-              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/70">
-                {item.tag}
-              </span>
-            )}
-            <div className="w-full">
-              <h3 className="mt-1 text-base font-semibold leading-tight text-white">{item.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-white/60">{item.description}</p>
+        {/* role="option" requires a listbox/group ancestor (ARIA 4.1.2 --
+            axe flags its absence as critical); this was missing here, so a
+            screen reader had no reliable way to announce these as a set or
+            trust aria-selected at all. display:contents keeps it invisible
+            to layout -- the outer element still needs `flex flex-col gap-4`
+            to apply directly to these children, not to one wrapper around
+            all of them. */}
+        <div role="listbox" aria-label="Carousel items" className="contents">
+          {items.map((item, i) => (
+            <div
+              key={item.id}
+              role="option"
+              aria-selected={i === activeIndex}
+              className="flex flex-col items-start justify-between rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-800/90 to-zinc-900/90 p-4 backdrop-blur-sm"
+            >
+              {item.tag && (
+                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/70">
+                  {item.tag}
+                </span>
+              )}
+              <div className="w-full">
+                <h3 className="mt-1 text-base font-semibold leading-tight text-white">{item.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-white/60">{item.description}</p>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     );
   }
@@ -151,13 +169,21 @@ export function CircularCarousel({
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsFocused(true)}
       onBlur={() => setIsFocused(false)}
+      // Same missing-focus-indicator fix as the static-fallback branch
+      // above -- this container has an identical tabIndex={0}/outline-none
+      // combination, so it reproduced the same bug.
       className={cn(
-        "relative flex flex-col items-center justify-center gap-8 outline-none",
+        "relative flex flex-col items-center justify-center gap-8 outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-2xl",
         className,
       )}
     >
-      {/* Circular track */}
-      <div className="relative h-[280px] w-full max-w-lg">
+      {/* Circular track -- already the immediate DOM parent of every
+          role="option" button below, so it only needs the missing
+          role="listbox" added (see the static-fallback branch above for
+          why the parent was missing entirely: axe flags this as a
+          critical ARIA 4.1.2 violation). Purely positional otherwise;
+          adding a role here doesn't change its layout behavior. */}
+      <div className="relative h-[280px] w-full max-w-lg" role="listbox" aria-label="Carousel items">
         <AnimatePresence mode="popLayout">
           {items.map((item, i) => {
             const pos = getItemPosition(i, activeIndex, total);

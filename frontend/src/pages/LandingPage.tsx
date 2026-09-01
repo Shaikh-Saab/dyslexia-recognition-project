@@ -52,7 +52,18 @@ export function LandingPage() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[380px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-base/65 via-base/20 to-transparent blur-2xl"
+            // 2026-08-31: was a bare w-[640px] -- fine on desktop, but wider
+            // than any viewport wider than that (or, this being centered
+            // via -translate-x-1/2, "off either edge") and this container's
+            // own overflow was never clipping it -- at 390px it pushed
+            // document.documentElement.scrollWidth to 515px, giving the
+            // whole page real horizontal scroll for a purely decorative,
+            // pointer-events-none glow. max-w-[100vw] caps it at the
+            // viewport width without touching the 640px it already has
+            // room for on anything wider; the translate-centering math is
+            // unaffected since transform percentages resolve against the
+            // element's own (now-capped) box.
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[380px] w-[640px] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-base/65 via-base/20 to-transparent blur-2xl"
           />
           <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl">
             Early Risk Assessment System

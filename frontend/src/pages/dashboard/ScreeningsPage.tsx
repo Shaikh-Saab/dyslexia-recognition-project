@@ -138,14 +138,25 @@ export function ScreeningsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-small">
               <thead>
+                {/* 2026-09-01: pb-2 alone left zero horizontal gap between
+                    adjacent <th> cells -- harmless wherever a column's own
+                    body content (IndicatorBand, a Chip) is wide enough to
+                    force the table's auto layout apart regardless, but
+                    Confidence and Status both render short, narrow content
+                    (ConfidenceMeter with label="" is just "Moderate"; a
+                    Chip is a few characters), so nothing forced a gap
+                    between those two specifically -- rendered as
+                    "ConfidenceStatus" with no space. pr-4 on every header
+                    guarantees a minimum gap regardless of what's under any
+                    given column; checked all eight pairs at 1440/1024/390. */}
                 <tr className="border-b border-line-soft text-hint text-ink-3">
-                  <th className="pb-2 font-normal">Reference</th>
-                  <th className="pb-2 font-normal">Submitted by</th>
-                  <th className="pb-2 font-normal">Result</th>
-                  <th className="pb-2 font-normal">Indicator</th>
-                  <th className="pb-2 font-normal">Confidence</th>
-                  <th className="pb-2 font-normal">Status</th>
-                  <th className="pb-2 font-normal">Observations</th>
+                  <th className="pb-2 pr-4 font-normal">Reference</th>
+                  <th className="pb-2 pr-4 font-normal">Submitted by</th>
+                  <th className="pb-2 pr-4 font-normal">Result</th>
+                  <th className="pb-2 pr-4 font-normal">Indicator</th>
+                  <th className="pb-2 pr-4 font-normal">Confidence</th>
+                  <th className="pb-2 pr-4 font-normal">Status</th>
+                  <th className="pb-2 pr-4 font-normal">Observations</th>
                   <th className="pb-2 font-normal">Submitted</th>
                 </tr>
               </thead>
@@ -165,14 +176,14 @@ export function ScreeningsPage() {
                       }}
                       className="cursor-pointer border-b border-line-soft transition-colors last:border-b-0 hover:bg-raised/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sig focus-visible:ring-inset"
                     >
-                      <td className="py-3">
+                      <td className="py-3 pr-4">
                         <div className="flex flex-col">
                           <span className="font-mono text-hint text-ink-3">{screening.id.slice(0, 8)}</span>
                           <span className="text-ink">{screening.reference}</span>
                         </div>
                       </td>
-                      <td className="py-3 text-ink-2">{screening.createdByName}</td>
-                      <td className="py-3">
+                      <td className="py-3 pr-4 text-ink-2">{screening.createdByName}</td>
+                      <td className="py-3 pr-4">
                         <div className="flex flex-col gap-1">
                           <span className="text-ink">{verdict.label}</span>
                           {screening.flags.length > 0 && (
@@ -186,13 +197,27 @@ export function ScreeningsPage() {
                           )}
                         </div>
                       </td>
-                      <td className="py-3">
+                      {/* 2026-09-01: pr-4 added to every data cell below,
+                          matching the header row fix above -- the header fix
+                          alone wasn't enough. At 390px specifically, the
+                          Indicator column's IndicatorBand (fixed-width bars
+                          + a flex-laid-out number, not wrappable text) got
+                          squeezed by the table's auto layout until its own
+                          content overflowed into Confidence's column,
+                          rendering as "55Moderate"/"70High" with zero visible
+                          gap -- a body-row instance of the same "nothing
+                          guarantees a minimum gap between columns" root
+                          cause as the header collision, just needing a
+                          tighter column squeeze to actually show up.
+                          Confirmed fixed at 390px in an isolated
+                          reproduction before applying here. */}
+                      <td className="py-3 pr-4">
                         <IndicatorBand score={screening.score} verdict={screening.verdict} />
                       </td>
-                      <td className="py-3">
+                      <td className="py-3 pr-4">
                         <ConfidenceMeter value={screening.confidence} label="" />
                       </td>
-                      <td className="py-3">
+                      <td className="py-3 pr-4">
                         {screening.reviewedAt ? (
                           // neutral, not pulse -- "reviewed" is a settled
                           // state, not a "good" one, per docs/progress.md.
@@ -201,18 +226,34 @@ export function ScreeningsPage() {
                           <Chip tone="sig">Awaiting</Chip>
                         )}
                       </td>
-                      <td className="max-w-xs py-3">
-                        {/* Deliberately not truncated -- the point of this
-                            column right now is to see how real observation
-                            text actually behaves in a table cell (a single
-                            ~400-character entry vs. three shorter ones),
-                            not to make every row a uniform height. Wraps
-                            within max-w-xs; the row grows to fit. */}
+                      <td className="py-3 pr-4">
+                        {/* 2026-09-01: was unclamped -- deliberately so at
+                            first, to see how real observation text actually
+                            behaves in a table cell (this is where the
+                            ~400-char seed row and the three-observations
+                            seed row were built specifically to check that).
+                            Confirmed the answer: badly -- one cell forced a
+                            ~500px row height while every other column sat
+                            nearly empty. The drawer this row already opens
+                            shows every observation in full, so a second
+                            place to read them in full (a popup) would just
+                            be a redundant, nested click target -- this is a
+                            preview only. First observation, clamped to two
+                            lines; "+N more" (styled as ink-3 metadata, not
+                            a link, since it isn't independently clickable --
+                            the row it's in already opens the drawer) covers
+                            the rest. max-w-[220px] on the wrapper, not just
+                            the <td>, since max-width on a table cell isn't
+                            reliably what constrains column width under auto
+                            layout -- a div is. */}
                         {screening.observations.length > 0 ? (
-                          <div className="flex flex-col gap-1 text-ink-2">
-                            {screening.observations.map((observation, i) => (
-                              <p key={i}>{observation}</p>
-                            ))}
+                          <div className="max-w-[220px] text-ink-2">
+                            <p className="line-clamp-2">{screening.observations[0]}</p>
+                            {screening.observations.length > 1 && (
+                              <p className="mt-0.5 text-hint text-ink-3">
+                                +{screening.observations.length - 1} more
+                              </p>
+                            )}
                           </div>
                         ) : (
                           <span className="text-ink-3">None noted.</span>

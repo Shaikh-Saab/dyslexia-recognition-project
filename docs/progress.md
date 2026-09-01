@@ -210,3 +210,31 @@ which currently has none (`waitForBackendReady()` already times out at
 180s for the separate server-startup wait; `postVision()`/`postCombined()`
 do not time out at all). Proposed 2026-08-31, implementation to follow
 once confirmed.
+
+## 2026-08-31 — `--color-ink-3` on `--color-sig-dim` is a known-unsafe token pairing
+
+**Decision**: don't pair `text-ink-3` with `bg-sig-dim`. Measured contrast
+is 3.66:1 -- below the 4.5:1 body-text threshold (it clears the 3.0 floor
+for large text/UI components only). This is not a defect in anything
+currently built: grepped `Chip.tsx`, `Sidebar.tsx`, and everywhere else
+`sig-dim` backs text, and nothing pairs it with `ink-3` today -- every
+current use of `sig-dim` as a background pairs it with `text-sig` (4.61:1,
+fixed alongside `text-ink-3` itself in the 2026-08-31 token pass below) or
+`text-ink` (11.33:1). This entry exists so it stays that way: `ink-3` reads
+as a safe default against every *flat* surface token (`base`/`surface`/
+`raised`, all >=4.51:1 as of the same pass), which makes it easy to assume
+it's safe against any dim/tinted background too. It isn't -- `sig-dim` is
+darker than those three, and `ink-3`'s new lightness was tuned against the
+surfaces it's actually used on, not against every token in the palette.
+
+**Why it wasn't just fixed instead**: darkening `sig-dim` further (to bring
+`ink-3` up to 4.5:1 against it) would overshoot what `text-sig` on the same
+background needs, and lightening `ink-3` further to compensate would start
+closing the gap with `--color-ink-2` (7.35:1 on `raised`) that the
+2026-08-31 contrast pass deliberately preserved so the text hierarchy
+(ink > ink-2 > ink-3) stays legible as a hierarchy, not just individually
+AA-compliant. Fixing a pairing nothing uses would trade a real, checked
+property (the hierarchy) for a hypothetical one. If a future component
+does need `ink-3` text on a `sig-dim` background, treat it as a new
+constraint to solve then -- likely a one-off darker text color for that
+spot, not another global token change.
